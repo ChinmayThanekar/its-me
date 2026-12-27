@@ -34,12 +34,13 @@ function sendFile(res, filePath, isDownload = false) {
       return;
     }
 
+    const noCacheExts = new Set(['.html', '.css', '.js', '.mjs']);
     const headers = {
       'Content-Type': contentType,
       'Content-Length': stats.size,
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': noCacheExts.has(ext) ? 'no-cache, must-revalidate' : 'public, max-age=3600',
     };
 
     if (isDownload && ext === '.pdf') {

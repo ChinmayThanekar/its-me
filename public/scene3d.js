@@ -1,6 +1,6 @@
 import * as THREE from '/vendor/three/three.module.js';
 
-const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReduced = false;
 
 function createVisibilityTracker(el) {
   let visible = true;

@@ -333,11 +333,13 @@
       const x = Math.sin(theta) * radius;
       const z = (Math.cos(theta) - 1) * (radius * 0.78);
       const rotY = -theta * (180 / Math.PI) * 0.72;
+      const cosT = Math.cos(theta);
       const isFront = i === frontIdx && Math.abs(delta) < 0.45;
-      const opacity = Math.max(0.16, Math.cos(theta) * 0.65 + 0.42);
+      const opacity = cosT < 0.08 ? 0 : Math.min(0.92, cosT * 0.72 + 0.25);
 
       card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg)`;
       card.style.opacity = isFront ? '1' : opacity.toFixed(2);
+      card.style.pointerEvents = cosT < 0.08 ? 'none' : 'auto';
       card.style.zIndex = String(Math.round(100 + z));
       card.classList.toggle('is-front', isFront);
       if (!isFront) card.classList.remove('is-flipped');
