@@ -188,17 +188,30 @@
     `;
   }
 
+  function setActiveStageUI(stageKey) {
+    stageButtons.forEach((b) => {
+      const isMatch = b.dataset.stage === stageKey;
+      b.classList.toggle('is-active', isMatch);
+      b.setAttribute('aria-selected', String(isMatch));
+    });
+    renderStage(stageKey);
+  }
+
   stageButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      stageButtons.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
-      renderStage(btn.dataset.stage);
+      const stageKey = btn.dataset.stage;
+      setActiveStageUI(stageKey);
+      window.dispatchEvent(new CustomEvent('lakehouse:selectStage', { detail: { stage: stageKey } }));
     });
   });
+
+  window.addEventListener('lakehouse:nodeClicked', (e) => {
+    const stageKey = e.detail?.stage;
+    if (stageKey) {
+      setActiveStageUI(stageKey);
+    }
+  });
+
   renderStage('ingestion');
 
   // Render Case Studies

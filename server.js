@@ -5,11 +5,13 @@ const path = require('path');
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const THREE_BUILD_DIR = path.join(__dirname, 'node_modules', 'three', 'build');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -66,6 +68,19 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Serve local Three.js ES modules without external CDN dependency
+  if (pathname.startsWith('/vendor/three/')) {
+    const fileName = path.basename(pathname);
+    const resolvedVendor = path.join(THREE_BUILD_DIR, fileName);
+    if (!resolvedVendor.startsWith(THREE_BUILD_DIR)) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Forbidden');
+      return;
+    }
+    sendFile(res, resolvedVendor);
+    return;
+  }
+
   if (pathname === '/') {
     pathname = '/index.html';
   }
@@ -83,7 +98,6 @@ const server = http.createServer((req, res) => {
 
   fs.access(resolvedPath, fs.constants.F_OK, (err) => {
     if (err) {
-      // Fallback to index.html for clean routes without file extension
       if (!path.extname(pathname)) {
         sendFile(res, path.join(PUBLIC_DIR, 'index.html'));
         return;

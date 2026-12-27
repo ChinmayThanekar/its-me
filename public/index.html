@@ -66,6 +66,7 @@
   <main>
     <!-- Hero Section -->
     <section class="hero">
+      <canvas id="heroCanvas3D" class="hero-canvas-3d" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="status-pill">
@@ -232,12 +233,26 @@
     <section class="section section-alt" id="architecture">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">02 // INTERACTIVE PIPELINE BLUEPRINT</span>
-          <h2>Lakehouse Architecture Explorer</h2>
-          <p>Select any stage in the production data flow to inspect the architecture patterns, tools, and verified impact delivered at that layer.</p>
+          <span class="eyebrow">02 // INTERACTIVE 3D PIPELINE BLUEPRINT</span>
+          <h2>3D Lakehouse Architecture Explorer</h2>
+          <p>Drag to orbit 360°, click any glowing 3D node in the scene (or a stage below) to fly the camera in and inspect the architecture patterns, tools, and verified production impact.</p>
         </div>
 
         <div class="pipeline-shell">
+          <div class="viewport-3d-wrap" id="viewport3DWrap">
+            <canvas id="lakehouseCanvas3D" class="lakehouse-canvas-3d" aria-label="Interactive 3D Lakehouse Pipeline Architecture"></canvas>
+            <div class="hud-top-left">
+              <span class="hud-badge"><span class="pulse-dot" aria-hidden="true"></span> LIVE 3D VIEWPORT</span>
+              <span class="hud-hint">Drag to orbit · Click any 3D node</span>
+            </div>
+            <div class="hud-controls" role="group" aria-label="3D Viewport Controls">
+              <button type="button" class="hud-btn" id="btn3DOverview">Overview</button>
+              <button type="button" class="hud-btn" id="btn3DAutoOrbit" aria-pressed="true">Auto-Orbit: On</button>
+              <button type="button" class="hud-btn" id="btn3DFlowBoost" aria-pressed="false">Flow Speed: 1×</button>
+            </div>
+            <div class="hud-hover-label" id="canvas3DHoverLabel" hidden></div>
+          </div>
+
           <div class="pipeline-stages" role="tablist" aria-label="Lakehouse Architecture Stages">
             <button type="button" class="stage-node is-active" role="tab" aria-selected="true" data-stage="ingestion">
               <span class="stage-index">01</span>
@@ -468,5 +483,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="/app.js"></script>
+  <script type="module" src="/scene3d.js"></script>
 </body>
 </html>
