@@ -9,9 +9,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0908' stroke='%23f97316' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f2ed' font-family='monospace' font-size='22' font-weight='700'%3ECT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body>
+  <!-- ========================================================================
+       PRESS-AND-HOLD MECHANICAL ROTOR IGNITION GATE
+       ======================================================================== -->
+  <div class="rotor-overlay" id="rotorOverlay" role="dialog" aria-modal="true" aria-label="Lakehouse Core Ignition">
+    <div class="rotor-inner">
+      <p class="rotor-eyebrow">CHINMAY THANEKAR // LAKEHOUSE WORKSHOP v2.0</p>
+
+      <button type="button" class="rotor-machine" id="rotorTrigger" aria-label="Press and hold to ignite Lakehouse Core">
+        <svg class="rotor-svg" viewBox="0 0 260 260" aria-hidden="true">
+          <circle class="rotor-track" cx="130" cy="130" r="112" />
+          <circle class="rotor-progress" id="rotorProgress" cx="130" cy="130" r="112" />
+          <g class="rotor-blades" id="rotorBlades">
+            <circle cx="130" cy="130" r="84" fill="none" stroke="rgba(249,115,22,0.28)" stroke-width="1" stroke-dasharray="6 6" />
+            <line x1="130" y1="30" x2="130" y2="62" stroke="#f97316" stroke-width="2.5" />
+            <line x1="130" y1="198" x2="130" y2="230" stroke="#f97316" stroke-width="2.5" />
+            <line x1="30" y1="130" x2="62" y2="130" stroke="#f97316" stroke-width="2.5" />
+            <line x1="198" y1="130" x2="230" y2="130" stroke="#f97316" stroke-width="2.5" />
+            <line x1="59" y1="59" x2="82" y2="82" stroke="#22d3ee" stroke-width="2" />
+            <line x1="178" y1="178" x2="201" y2="201" stroke="#22d3ee" stroke-width="2" />
+            <line x1="201" y1="59" x2="178" y2="82" stroke="#22d3ee" stroke-width="2" />
+            <line x1="82" y1="178" x2="59" y2="201" stroke="#22d3ee" stroke-width="2" />
+            <polygon points="130,86 168,108 168,152 130,174 92,152 92,108" fill="rgba(249,115,22,0.08)" stroke="#f97316" stroke-width="1.8" />
+          </g>
+        </svg>
+        <span class="rotor-center-label">
+          <strong id="rotorPct">HOLD</strong>
+          <span id="rotorSub">TO IGNITE</span>
+        </span>
+      </button>
+
+      <div class="rotor-telemetry">
+        <span id="rotorRpm">TURBINE: 0 RPM</span>
+        <span>·</span>
+        <span id="rotorVoltage">BUS: 0.0 kV</span>
+      </div>
+
+      <button type="button" class="rotor-skip" id="rotorSkip">SKIP IGNITION →</button>
+    </div>
+  </div>
+
+  <!-- Breaker-Trip Flicker Overlay -->
+  <div class="breaker-flash" id="breakerFlash" aria-hidden="true"></div>
+
   <!-- Ambient Workshop Glows -->
   <div class="workshop-glow glow-main" aria-hidden="true"></div>
   <div class="workshop-glow glow-secondary" aria-hidden="true"></div>
@@ -54,13 +97,17 @@
   <header class="workshop-header">
     <div class="header-left">
       <a href="#start" class="monogram-circle" aria-label="Chinmay Thanekar Home">C T</a>
-      <a href="#contact" class="availability-tag">
+      <a href="#contact" class="availability-tag" data-decode="AVAILABLE — DATA ENGINEER · PUNE, INDIA">
         <span class="avail-dot" aria-hidden="true"></span>
-        <span>AVAILABLE — DATA ENGINEER · PUNE, INDIA</span>
+        <span class="decode-target">AVAILABLE — DATA ENGINEER · PUNE, INDIA</span>
       </a>
     </div>
 
     <div class="header-right">
+      <button type="button" class="header-pdf-pill" id="replayRotorBtn" title="Replay Rotor Ignition">
+        <span>IGNITE</span>
+      </button>
+
       <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="header-pdf-pill" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf" title="Download Resume PDF">
         <span>CV · PDF</span>
       </a>
@@ -86,15 +133,14 @@
 
   <main>
     <!-- ======================================================================
-         00 · START — THE PARTICLE CORE (12,000-POINT WEBGL WAKE)
+         00 · START — 35,000-POINT GPU GLSL LAKEHOUSE REACTOR CORE
          ====================================================================== -->
     <section class="w-section hero-section" id="start" data-index="00">
       <canvas id="heroParticleCanvas" class="full-canvas" aria-hidden="true"></canvas>
 
       <div class="w-container hero-inner">
-        <div class="section-marker">
-          <span class="marker-node"></span>
-          <span class="marker-branch"></span>
+        <div class="section-marker is-ignited" data-marker="start">
+          <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">00</span>
           <span class="marker-line"></span>
           <span class="marker-name">START</span>
@@ -109,15 +155,15 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#work" class="btn-workshop btn-amber">
-            <span>ENTER WORKSHOP</span>
+          <a href="#work" class="btn-workshop btn-amber" data-decode="ENTER WORKSHOP">
+            <span class="decode-target">ENTER WORKSHOP</span>
             <span class="btn-arrow">↓</span>
           </a>
-          <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-workshop btn-outline">
-            <span>VIEW RESUME PDF</span>
+          <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-workshop btn-outline" data-decode="VIEW RESUME PDF">
+            <span class="decode-target">VIEW RESUME PDF</span>
           </a>
-          <a href="#contact" class="btn-workshop btn-ghost-w">
-            <span>DIRECT CHANNELS</span>
+          <a href="#contact" class="btn-workshop btn-ghost-w" data-decode="DIRECT CHANNELS">
+            <span class="decode-target">DIRECT CHANNELS</span>
           </a>
         </div>
 
@@ -142,28 +188,27 @@
 
         <p class="hero-gesture-hint">
           <span class="hint-dot"></span>
-          MOVE CURSOR TO SCATTER 3D PARTICLE CORE &nbsp;·&nbsp; HOLD ANYWHERE FOR RADIAL MENU
+          35,000-POINT GPU CURL-NOISE REACTOR &nbsp;·&nbsp; SWEEP CURSOR TO PERTURB FIELD &nbsp;·&nbsp; HOLD ANYWHERE FOR RADIAL MENU
         </p>
       </div>
     </section>
 
     <!-- ======================================================================
-         01 · WORK — THE 3D MAGNETIC RING
+         01 · WORK — THE 3D MAGNETIC RING WITH LIVE PROCEDURAL CARD ART
          ====================================================================== -->
     <section class="w-section work-section" id="work" data-index="01">
       <canvas id="magneticFieldCanvas" class="section-bg-canvas" aria-hidden="true"></canvas>
 
       <div class="w-container">
-        <div class="section-marker">
-          <span class="marker-node"></span>
-          <span class="marker-branch"></span>
+        <div class="section-marker" data-marker="work">
+          <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">01</span>
           <span class="marker-line"></span>
           <span class="marker-name">WORK</span>
         </div>
 
         <h2 class="section-display">Four years engineered.</h2>
-        <p class="section-sub">Seven production case studies &amp; research milestones on one 3D magnetic ring. Drag to spin, or turn a card over to inspect how it was built.</p>
+        <p class="section-sub">Seven production case studies &amp; research milestones on one 3D magnetic ring. Spin hard to trigger supply overload, or turn a card over to inspect how it was built.</p>
 
         <div class="public-work-row">
           <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="public-work-link">
@@ -171,6 +216,7 @@
             <span>PUBLIC WORK</span>
             <strong>github.com/ChinmayThanekar ↗</strong>
           </a>
+          <span class="overload-badge" id="overloadBadge" hidden>⚡ SUPPLY OVERLOAD — ALL CARDS FLIPPED</span>
         </div>
 
         <!-- Discipline Filter Bar with Orange Reticle -->
@@ -195,7 +241,7 @@
 
         <div class="ring-controls">
           <button type="button" class="ring-nav-btn" id="ringPrev" aria-label="Previous card">‹</button>
-          <span class="ring-hint">DRAG OR THROW RING · CLICK CARD TO CENTER · TURN OVER FOR BREAKDOWN</span>
+          <span class="ring-hint">DRAG OR THROW HARD FOR OVERLOAD · CLICK SIDE CARD TO CENTER · TURN OVER FOR DOSSIER</span>
           <button type="button" class="ring-nav-btn" id="ringNext" aria-label="Next card">›</button>
         </div>
       </div>
@@ -206,9 +252,8 @@
          ====================================================================== -->
     <section class="w-section exp-section" id="experience" data-index="02">
       <div class="w-container">
-        <div class="section-marker">
-          <span class="marker-node"></span>
-          <span class="marker-branch"></span>
+        <div class="section-marker" data-marker="experience">
+          <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">02</span>
           <span class="marker-line"></span>
           <span class="marker-name">EXPERIENCE</span>
@@ -218,7 +263,6 @@
         <p class="section-sub">Scroll to drive the 3D dual-stream pipeline helix. Every milestone forged across cloud lakehouses, regulated pipelines, and applied research.</p>
 
         <div class="exp-workshop-grid">
-          <!-- Indexed Vertical Spine Timeline -->
           <div class="timeline-spine" id="timelineSpine">
             <article class="tl-item">
               <div class="tl-diamond" aria-hidden="true"></div>
@@ -276,13 +320,12 @@
             </article>
           </div>
 
-          <!-- Sticky 3D Welded Helix Viewport -->
           <div class="helix-sticky-wrap">
             <div class="helix-frame">
               <canvas id="helixCanvas3D" class="helix-canvas" aria-label="3D Welded Pipeline Double Helix"></canvas>
               <div class="helix-hud-top">
                 <span>WELDED HELIX // LIVE SCROLL TORCH</span>
-                <span class="helix-rpm" id="helixSpeedTag">ARC: IDLE</span>
+                <span class="helix-rpm" id="helixSpeedTag">ARC: STANDBY</span>
               </div>
               <div class="helix-hud-bottom">
                 <span>4.4 YEARS · 27 APPS · 10–20 GXP PIPELINES</span>
@@ -294,13 +337,12 @@
     </section>
 
     <!-- ======================================================================
-         03 · STACK — THE INTERACTIVE HEX SKILL BOARD
+         03 · STACK — TRUE RADIAL INTERLOCKING HONEYCOMB SKILL TREE
          ====================================================================== -->
     <section class="w-section stack-section" id="stack" data-index="03">
       <div class="w-container">
-        <div class="section-marker">
-          <span class="marker-node"></span>
-          <span class="marker-branch"></span>
+        <div class="section-marker" data-marker="stack">
+          <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">03</span>
           <span class="marker-line"></span>
           <span class="marker-name">STACK</span>
@@ -308,14 +350,14 @@
 
         <div class="stack-header-row">
           <div>
-            <h2 class="section-display">Skill matrix online.</h2>
-            <p class="section-sub">Click the central <strong>LOAD SKILLS</strong> core to cascade points across 6 engineering sectors. Left-click any hex to allocate; right-click to refund.</p>
+            <h2 class="section-display">Honeycomb skill tree.</h2>
+            <p class="section-sub">Click the central <strong>LOAD SKILLS</strong> hexagon to cascade power along the radial conduits into all 6 sectors. Left-click any hex to allocate; right-click to refund.</p>
           </div>
 
           <div class="stack-controls">
             <div class="skill-pool-badge">
               <span class="pool-label">SKILL POINTS</span>
-              <strong id="skillPointsVal">120</strong>
+              <strong id="skillPointsVal">150</strong>
             </div>
             <button type="button" class="btn-workshop btn-outline btn-xs" id="hexReplayBtn">REPLAY</button>
             <button type="button" class="btn-workshop btn-ghost-w btn-xs" id="hexClearBtn">CLEAR</button>
@@ -323,14 +365,17 @@
         </div>
 
         <div class="hex-legend">
-          <span><i class="leg-dot leg-amber"></i> Mastered Production (5/5)</span>
-          <span><i class="leg-dot leg-cyan"></i> Cloud / Architecture Spec</span>
-          <span><i class="leg-dot leg-dim"></i> Click to Allocate · Right-Click to Refund</span>
+          <span><i class="leg-dot leg-amber"></i> Mastered Production (5/5 ★)</span>
+          <span><i class="leg-dot leg-cyan"></i> Lakehouse / Cloud Spec</span>
+          <span><i class="leg-dot leg-dim"></i> Left-Click Allocate · Right-Click Refund</span>
         </div>
 
-        <div class="hex-board-shell">
-          <div class="hex-board" id="hexBoard" role="region" aria-label="Interactive Hexagonal Skill Tree">
-            <!-- Populated by app.js -->
+        <div class="honeycomb-viewport">
+          <div class="honeycomb-stage" id="honeycombStage" role="region" aria-label="Radial Interlocking Hexagonal Skill Tree">
+            <svg class="honeycomb-traces" id="honeycombTraces" viewBox="0 0 920 680" aria-hidden="true"></svg>
+            <div class="honeycomb-nodes" id="honeycombNodes">
+              <!-- Positioned via true axial hex math in app.js -->
+            </div>
           </div>
         </div>
       </div>
@@ -341,9 +386,8 @@
          ====================================================================== -->
     <section class="w-section method-section" id="method" data-index="04">
       <div class="w-container">
-        <div class="section-marker">
-          <span class="marker-node"></span>
-          <span class="marker-branch"></span>
+        <div class="section-marker" data-marker="method">
+          <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">04</span>
           <span class="marker-line"></span>
           <span class="marker-name">METHOD</span>
@@ -385,15 +429,14 @@
     </section>
 
     <!-- ======================================================================
-         05 · CONTACT — THE GRAVITATIONAL LENS & DIRECT CHANNELS
+         05 · CONTACT — GLSL GRAVITATIONAL LENS & TILE VORTEX DISPATCH
          ====================================================================== -->
     <section class="w-section contact-section" id="contact" data-index="05">
       <canvas id="vortexCanvas3D" class="section-bg-canvas" aria-hidden="true"></canvas>
 
       <div class="w-container">
-        <div class="section-marker">
-          <span class="marker-node"></span>
-          <span class="marker-branch"></span>
+        <div class="section-marker" data-marker="contact">
+          <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">05</span>
           <span class="marker-line"></span>
           <span class="marker-name">CONTACT</span>
@@ -448,38 +491,41 @@
           </div>
 
           <div class="contact-right">
-            <form class="workshop-form" id="contactForm">
-              <div class="form-field">
-                <label for="cName">NAME <span class="req">*</span></label>
-                <input id="cName" name="name" type="text" required placeholder="Your name or organization" />
-              </div>
-
-              <div class="form-field">
-                <label for="cEmail">EMAIL <span class="req">*</span></label>
-                <input id="cEmail" name="email" type="email" required placeholder="you@company.com" />
-              </div>
-
-              <div class="form-field">
-                <label>WHAT YOU NEED</label>
-                <div class="chip-group" id="needChips">
-                  <button type="button" class="chip-opt is-selected" data-val="Full-Time Role">Full-Time Role</button>
-                  <button type="button" class="chip-opt" data-val="Lakehouse Architecture">Lakehouse Architecture</button>
-                  <button type="button" class="chip-opt" data-val="Performance Tuning">Performance Tuning</button>
-                  <button type="button" class="chip-opt" data-val="Collaboration">Collaboration</button>
+            <div class="form-vortex-wrap">
+              <canvas id="formTileCanvas" class="form-tile-canvas" aria-hidden="true"></canvas>
+              <form class="workshop-form" id="contactForm">
+                <div class="form-field">
+                  <label for="cName">NAME <span class="req">*</span></label>
+                  <input id="cName" name="name" type="text" required placeholder="Your name or organization" />
                 </div>
-              </div>
 
-              <div class="form-field">
-                <label for="cMessage">BRIEF</label>
-                <textarea id="cMessage" name="message" rows="3" placeholder="Tell me about the team, role, or data challenge..."></textarea>
-              </div>
+                <div class="form-field">
+                  <label for="cEmail">EMAIL <span class="req">*</span></label>
+                  <input id="cEmail" name="email" type="email" required placeholder="you@company.com" />
+                </div>
 
-              <button type="submit" class="btn-workshop btn-amber form-submit-btn" id="formSubmitBtn">
-                <span>SEND IT THROUGH THE LENS</span>
-                <span>→</span>
-              </button>
-              <p class="form-note">Launches a gravitational lens dispatch &amp; opens your email client pre-addressed to Chinmay.</p>
-            </form>
+                <div class="form-field">
+                  <label>WHAT YOU NEED</label>
+                  <div class="chip-group" id="needChips">
+                    <button type="button" class="chip-opt is-selected" data-val="Full-Time Role">Full-Time Role</button>
+                    <button type="button" class="chip-opt" data-val="Lakehouse Architecture">Lakehouse Architecture</button>
+                    <button type="button" class="chip-opt" data-val="Performance Tuning">Performance Tuning</button>
+                    <button type="button" class="chip-opt" data-val="Collaboration">Collaboration</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="cMessage">BRIEF</label>
+                  <textarea id="cMessage" name="message" rows="3" placeholder="Tell me about the team, role, or data challenge..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-workshop btn-amber form-submit-btn" id="formSubmitBtn" data-decode="SEND IT THROUGH THE LENS">
+                  <span class="decode-target">SEND IT THROUGH THE LENS</span>
+                  <span>→</span>
+                </button>
+                <p class="form-note">Slices this form into glowing tiles, spirals them into the GLSL black hole, &amp; opens your email client pre-addressed to Chinmay.</p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -510,7 +556,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/app.js?v=4"></script>
-  <script type="module" src="/scene3d.js?v=4"></script>
+  <script src="/app.js?v=5"></script>
+  <script type="module" src="/scene3d.js?v=5"></script>
 </body>
 </html>

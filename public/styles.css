@@ -1580,3 +1580,417 @@ a.dc-val:hover { color: var(--amber); }
   .mobile-radial-fab { display: grid; place-items: center; }
   .footer-hint { display: none; }
 }
+
+/* ============================================================================
+   V2 UPGRADE: MECHANICAL ROTOR INTRO, BREAKER-TRIP FLICKER, VOLTAGE ARCS,
+   LIVE CARD ART FRAMES, TRUE RADIAL HONEYCOMB & TILE VORTEX
+   ============================================================================ */
+.rotor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: radial-gradient(circle at 50% 45%, rgba(249, 115, 22, 0.12), #070605 68%);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.rotor-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rotor-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.rotor-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+}
+
+.rotor-machine {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+.rotor-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 22px rgba(249, 115, 22, 0.28));
+}
+
+.rotor-track {
+  fill: none;
+  stroke: rgba(245, 242, 237, 0.1);
+  stroke-width: 4;
+}
+
+.rotor-progress {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 704;
+  stroke-dashoffset: 704;
+  transform: rotate(-90deg);
+  transform-origin: 130px 130px;
+  filter: drop-shadow(0 0 10px var(--amber));
+}
+
+.rotor-blades {
+  transform-origin: 130px 130px;
+}
+
+.rotor-center-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rotor-center-label strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+}
+
+.rotor-center-label span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--amber-bright);
+  margin-top: 0.15rem;
+}
+
+.rotor-telemetry {
+  display: flex;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.rotor-skip {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.48rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.rotor-skip:hover {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+}
+
+/* Breaker-Trip Voltage Flicker */
+.breaker-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(251, 146, 60, 0.85), rgba(249, 115, 22, 0.25) 45%, #0a0908 100%);
+}
+
+.breaker-flash.is-tripping {
+  animation: breakerTrip 0.55s steps(2, end) forwards;
+}
+
+@keyframes breakerTrip {
+  0% { opacity: 0.95; }
+  20% { opacity: 0.12; }
+  40% { opacity: 0.85; }
+  65% { opacity: 0.08; }
+  85% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+/* Conductor Horizontal Voltage Arc Igniter */
+.voltage-arc {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  width: 58px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--amber), rgba(249, 115, 22, 0.15));
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.section-marker.is-ignited .voltage-arc {
+  transform: scaleX(1);
+  opacity: 1;
+  box-shadow: 0 0 12px var(--amber);
+}
+
+.section-marker.is-ignited .marker-box {
+  box-shadow: 0 0 16px var(--amber-glow);
+}
+
+/* Live Procedural Visual Art inside 3D Work Ring Cards */
+.ring-stage {
+  height: 490px;
+}
+
+.ring-carousel {
+  width: 346px;
+  height: 448px;
+}
+
+.rc-art-frame {
+  position: relative;
+  width: 100%;
+  height: 124px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(249, 115, 22, 0.22);
+  background: #080706;
+  margin-bottom: 0.9rem;
+  flex-shrink: 0;
+}
+
+.rc-art-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rc-art-badge {
+  position: absolute;
+  bottom: 0.45rem;
+  right: 0.55rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 4px;
+  background: rgba(10, 9, 8, 0.82);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--amber-bright);
+}
+
+.overload-badge {
+  margin-left: 1rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.2);
+  border: 1px solid var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--amber-bright);
+  animation: pulseAmber 0.45s infinite;
+}
+
+.ring-stage.is-overloaded {
+  animation: overloadShake 0.45s ease;
+}
+
+@keyframes overloadShake {
+  0%, 100% { filter: brightness(1); }
+  25% { filter: brightness(1.45) contrast(1.15); }
+  55% { filter: brightness(0.75); }
+  80% { filter: brightness(1.3); }
+}
+
+/* True Radial Interlocking Honeycomb Skill Tree */
+.honeycomb-viewport {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1rem 0.5rem 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.07), var(--surface) 65%);
+  backdrop-filter: blur(10px);
+}
+
+.honeycomb-stage {
+  position: relative;
+  width: 920px;
+  height: 680px;
+  margin-inline: auto;
+}
+
+.honeycomb-traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.trace-line {
+  stroke: rgba(245, 242, 237, 0.1);
+  stroke-width: 1.4;
+  fill: none;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.trace-line.is-lit {
+  stroke: rgba(249, 115, 22, 0.68);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.7));
+}
+
+.trace-line.is-lit-cyan {
+  stroke: rgba(34, 211, 238, 0.72);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7));
+}
+
+.honeycomb-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.h-hex {
+  position: absolute;
+  width: 96px;
+  height: 84px;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(25% 3%, 75% 3%, 98% 50%, 75% 97%, 25% 97%, 2% 50%);
+  border: none;
+  padding: 0 0.4rem;
+  background: linear-gradient(145deg, #1b1815, #100e0c);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.16s ease, filter 0.2s ease, background 0.25s ease, color 0.2s ease;
+  filter: drop-shadow(0 0 1px rgba(245, 242, 237, 0.35));
+}
+
+[data-theme='light'] .h-hex {
+  background: linear-gradient(145deg, #ffffff, #ece6dd);
+  filter: drop-shadow(0 0 1.5px rgba(23, 21, 19, 0.28));
+}
+
+.h-hex:hover {
+  transform: translate(-50%, -50%) scale(1.09);
+  z-index: 6;
+  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.65));
+}
+
+.h-hex.is-core {
+  width: 118px;
+  height: 104px;
+  background: linear-gradient(135deg, #fb923c, #c2410c);
+  color: #0a0908;
+  font-weight: 700;
+  z-index: 5;
+  filter: drop-shadow(0 0 22px rgba(249, 115, 22, 0.7));
+}
+
+.h-hex.is-core .h-name {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.h-hex.is-mastered {
+  background: linear-gradient(145deg, #c2410c, #7c2d12 55%, #431407);
+  color: #fff7ed;
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.55));
+}
+
+.h-hex.is-partial {
+  background: linear-gradient(145deg, #3b1f10, #1a120d);
+  color: #fed7aa;
+  filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.35));
+}
+
+.h-hex.is-cyan.is-mastered {
+  background: linear-gradient(145deg, #0e7490, #164e63 55%, #082f49);
+  color: #ecfeff;
+  filter: drop-shadow(0 0 9px rgba(34, 211, 238, 0.6));
+}
+
+.h-hex.is-cyan.is-partial {
+  background: linear-gradient(145deg, #102b36, #0b1820);
+  color: #a5f3fc;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.38));
+}
+
+.h-name {
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 0.14rem;
+}
+
+.h-lvl {
+  font-size: 0.58rem;
+  opacity: 0.88;
+}
+
+.sector-tag-float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Gravitational Lens Tile Vortex Overlay */
+.form-vortex-wrap {
+  position: relative;
+}
+
+.form-tile-canvas {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.workshop-form.is-vanished {
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (max-width: 680px) {
+  .ring-carousel {
+    width: 300px;
+    height: 448px;
+  }
+}
