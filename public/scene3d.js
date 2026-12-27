@@ -1,12 +1,26 @@
 import * as THREE from '/vendor/three/three.module.js';
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function createVisibilityTracker(el) {
+  let visible = true;
+  if ('IntersectionObserver' in window && el) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(el);
+  }
+  return () => visible && !document.hidden;
+}
 
 /* ============================================================================
-   1. HERO AMBIENT 3D CONSTELLATION & LAKEHOUSE CORE
+   MACHINE 00: 12,000-POINT 3D PARTICLE CORE WITH CURSOR WAKE REPULSION
    ============================================================================ */
-function initHero3D() {
-  const canvas = document.getElementById('heroCanvas3D');
+function initHeroParticleCore() {
+  const canvas = document.getElementById('heroParticleCanvas');
   if (!canvas) return;
 
   let renderer;
@@ -15,629 +29,701 @@ function initHero3D() {
   } catch {
     return;
   }
-
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.set(0, 0, 9.5);
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100);
+  camera.position.set(0, 0, 10.5);
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0x94a3b8, 0.9));
-  const cyanLight = new THREE.PointLight(0x22d3ee, 28, 30);
-  cyanLight.position.set(5, 4, 6);
-  scene.add(cyanLight);
+  const isMobile = window.innerWidth < 768;
+  const COUNT = isMobile ? 5500 : 12000;
 
-  const amberLight = new THREE.PointLight(0xf59e0b, 18, 25);
-  amberLight.position.set(-6, -3, 5);
-  scene.add(amberLight);
+  const basePositions = new Float32Array(COUNT * 3);
+  const curPositions = new Float32Array(COUNT * 3);
+  const velocities = new Float32Array(COUNT * 3);
+  const colors = new Float32Array(COUNT * 3);
 
-  // Floating Lakehouse Core Group (subtle backdrop sculpture)
-  const coreGroup = new THREE.Group();
-  coreGroup.position.set(2.8, 0.15, -1.5);
-  scene.add(coreGroup);
-
-  const innerGeo = new THREE.OctahedronGeometry(1.15, 0);
-  const innerMat = new THREE.MeshStandardMaterial({
-    color: 0x0e7490,
-    emissive: 0x083344,
-    metalness: 0.75,
-    roughness: 0.2,
-    flatShading: true,
-  });
-  const innerCore = new THREE.Mesh(innerGeo, innerMat);
-  coreGroup.add(innerCore);
-
-  const wireGeo = new THREE.IcosahedronGeometry(1.75, 1);
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x22d3ee,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.18,
-  });
-  const outerCage = new THREE.Mesh(wireGeo, wireMat);
-  coreGroup.add(outerCage);
-
-  // Gyroscopic data rings
-  const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(2.35, 0.018, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.38 })
-  );
-  ring1.rotation.x = Math.PI * 0.38;
-  coreGroup.add(ring1);
-
-  const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(2.85, 0.014, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.26 })
-  );
-  ring2.rotation.x = -Math.PI * 0.28;
-  ring2.rotation.y = Math.PI * 0.25;
-  coreGroup.add(ring2);
-
-  // 3D Starfield / Telemetry Particles
-  const particleCount = 300;
-  const positions = new Float32Array(particleCount * 3);
-  const colors = new Float32Array(particleCount * 3);
+  const cAmber = new THREE.Color(0xf97316);
+  const cHot = new THREE.Color(0xfde68a);
   const cCyan = new THREE.Color(0x22d3ee);
-  const cAmber = new THREE.Color(0xf59e0b);
-  const cSlate = new THREE.Color(0x94a3b8);
 
-  for (let i = 0; i < particleCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 22;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
+  // Build sculptural 3D Torus-Knot + Core Lakehouse Shell point cloud
+  for (let i = 0; i < COUNT; i++) {
+    let x, y, z;
+    if (i < COUNT * 0.72) {
+      // Sculptural (2,3) torus knot shell
+      const t = (i / (COUNT * 0.72)) * Math.PI * 2 * 3;
+      const p = 2;
+      const q = 3;
+      const r = 2.0 + 0.75 * Math.cos(q * t);
+      const spread = (Math.random() - 0.5) * 0.65;
+      const spreadY = (Math.random() - 0.5) * 0.65;
+      const spreadZ = (Math.random() - 0.5) * 0.65;
+      x = r * Math.cos(p * t) + spread;
+      y = r * Math.sin(p * t) + spreadY;
+      z = 0.9 * Math.sin(q * t) + spreadZ;
+    } else {
+      // Surrounding telemetry halo sphere
+      const u = Math.random();
+      const v = Math.random();
+      const theta = u * 2.0 * Math.PI;
+      const phi = Math.acos(2.0 * v - 1.0);
+      const rad = 3.2 + Math.random() * 2.6;
+      x = rad * Math.sin(phi) * Math.cos(theta);
+      y = rad * Math.sin(phi) * Math.sin(theta);
+      z = rad * Math.cos(phi);
+    }
 
-    const pick = Math.random();
-    const col = pick < 0.55 ? cCyan : pick < 0.78 ? cSlate : cAmber;
+    basePositions[i * 3] = x;
+    basePositions[i * 3 + 1] = y;
+    basePositions[i * 3 + 2] = z;
+    curPositions[i * 3] = x;
+    curPositions[i * 3 + 1] = y;
+    curPositions[i * 3 + 2] = z;
+
+    const rPick = Math.random();
+    const col = rPick < 0.66 ? cAmber : rPick < 0.84 ? cHot : cCyan;
     colors[i * 3] = col.r;
     colors[i * 3 + 1] = col.g;
     colors[i * 3 + 2] = col.b;
   }
 
-  const starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(curPositions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-  const starMat = new THREE.PointsMaterial({
-    size: 0.055,
+  const mat = new THREE.PointsMaterial({
+    size: isMobile ? 0.048 : 0.042,
     vertexColors: true,
     transparent: true,
-    opacity: 0.72,
-    sizeAttenuation: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
   });
-  const stars = new THREE.Points(starGeo, starMat);
-  scene.add(stars);
 
-  let targetMX = 0;
-  let targetMY = 0;
-  let curMX = 0;
-  let curMY = 0;
+  const points = new THREE.Points(geo, mat);
+  points.position.set(2.8, 0.1, -0.5);
+  scene.add(points);
+
+  const mouse3D = new THREE.Vector3(999, 999, 0);
+  const pointer = new THREE.Vector2(99, 99);
+  const rayPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0.5);
+  const raycaster = new THREE.Raycaster();
+  let hasPointer = false;
 
   window.addEventListener('pointermove', (e) => {
-    targetMX = (e.clientX / window.innerWidth - 0.5) * 2;
-    targetMY = -(e.clientY / window.innerHeight - 0.5) * 2;
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientY < rect.top || e.clientY > rect.bottom) {
+      hasPointer = false;
+      return;
+    }
+    hasPointer = true;
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    raycaster.ray.intersectPlane(rayPlane, mouse3D);
   }, { passive: true });
 
   function resize() {
     const parent = canvas.parentElement;
     if (!parent) return;
     const w = parent.clientWidth || window.innerWidth;
-    const h = parent.clientHeight || 560;
+    const h = parent.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    coreGroup.position.x = w < 900 ? 0.2 : 3.0;
+    points.position.x = w < 900 ? 0.2 : 2.95;
   }
-
   resize();
   window.addEventListener('resize', resize);
 
+  const isVisible = createVisibilityTracker(canvas.parentElement);
   const clock = new THREE.Clock();
-  let isVisible = true;
-  document.addEventListener('visibilitychange', () => {
-    isVisible = !document.hidden;
-  });
 
   function animate() {
     requestAnimationFrame(animate);
-    if (!isVisible) return;
+    if (!isVisible()) return;
 
     const t = clock.getElapsedTime();
-    curMX += (targetMX - curMX) * 0.04;
-    curMY += (targetMY - curMY) * 0.04;
-
-    if (!prefersReducedMotion) {
-      innerCore.rotation.y = t * 0.35;
-      innerCore.rotation.x = Math.sin(t * 0.25) * 0.3;
-      outerCage.rotation.y = -t * 0.14;
-      outerCage.rotation.z = t * 0.08;
-      ring1.rotation.z = t * 0.22;
-      ring2.rotation.z = -t * 0.16;
-      stars.rotation.y = t * 0.018;
+    if (!prefersReduced) {
+      points.rotation.y = t * 0.14;
+      points.rotation.x = Math.sin(t * 0.11) * 0.18;
     }
 
-    camera.position.x = curMX * 0.65;
-    camera.position.y = curMY * 0.42;
-    camera.lookAt(0.5, 0, -1.5);
+    // Transform world mouse into local point-cloud space for crisp cursor wake
+    const localMouse = mouse3D.clone();
+    if (hasPointer) {
+      points.worldToLocal(localMouse);
+    }
 
+    const posArr = geo.attributes.position.array;
+    const radiusSq = 2.2 * 2.2;
+
+    for (let i = 0; i < COUNT; i++) {
+      const idx = i * 3;
+      const bx = basePositions[idx];
+      const by = basePositions[idx + 1];
+      const bz = basePositions[idx + 2];
+
+      let px = posArr[idx];
+      let py = posArr[idx + 1];
+      let pz = posArr[idx + 2];
+
+      let vx = velocities[idx];
+      let vy = velocities[idx + 1];
+      let vz = velocities[idx + 2];
+
+      if (hasPointer && !prefersReduced) {
+        const dx = px - localMouse.x;
+        const dy = py - localMouse.y;
+        const dz = pz - localMouse.z;
+        const distSq = dx * dx + dy * dy + dz * dz;
+        if (distSq < radiusSq && distSq > 0.0001) {
+          const force = (1 - distSq / radiusSq) * 0.14;
+          const invDist = 1 / Math.sqrt(distSq);
+          // Outward repulsion + slight curl swirl
+          vx += (dx * invDist - dy * invDist * 0.35) * force;
+          vy += (dy * invDist + dx * invDist * 0.35) * force;
+          vz += dz * invDist * force;
+        }
+      }
+
+      // Spring back to sculptural base
+      vx += (bx - px) * 0.045;
+      vy += (by - py) * 0.045;
+      vz += (bz - pz) * 0.045;
+
+      vx *= 0.88;
+      vy *= 0.88;
+      vz *= 0.88;
+
+      posArr[idx] = px + vx;
+      posArr[idx + 1] = py + vy;
+      posArr[idx + 2] = pz + vz;
+
+      velocities[idx] = vx;
+      velocities[idx + 1] = vy;
+      velocities[idx + 2] = vz;
+    }
+
+    geo.attributes.position.needsUpdate = true;
     renderer.render(scene, camera);
   }
   animate();
 }
 
 /* ============================================================================
-   2. INTERACTIVE 3D LAKEHOUSE ARCHITECTURE VIEWPORT
+   MACHINE 01: 3D MAGNETIC FIELD LINES BEHIND WORK RING
    ============================================================================ */
-function initLakehouse3D() {
-  const canvas = document.getElementById('lakehouseCanvas3D');
-  const wrap = document.getElementById('viewport3DWrap');
-  const hoverLabel = document.getElementById('canvas3DHoverLabel');
-  const btnOverview = document.getElementById('btn3DOverview');
-  const btnOrbit = document.getElementById('btn3DAutoOrbit');
-  const btnSpeed = document.getElementById('btn3DFlowBoost');
-
-  if (!canvas || !wrap) return;
+function initMagneticField() {
+  const canvas = document.getElementById('magneticFieldCanvas');
+  if (!canvas) return;
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   } catch {
-    wrap.classList.add('webgl-fallback');
     return;
   }
-
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x070b12, 0.032);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 80);
+  camera.position.set(0, 1.2, 11);
 
-  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
+  const fieldGroup = new THREE.Group();
+  scene.add(fieldGroup);
 
-  // Lighting
-  scene.add(new THREE.AmbientLight(0xbcd3e8, 0.85));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-  keyLight.position.set(6, 10, 8);
-  scene.add(keyLight);
-
-  const cyanFill = new THREE.PointLight(0x22d3ee, 24, 24);
-  cyanFill.position.set(-5, 3, 4);
-  scene.add(cyanFill);
-
-  const amberFill = new THREE.PointLight(0xf59e0b, 20, 24);
-  amberFill.position.set(6, 2.5, 4);
-  scene.add(amberFill);
-
-  // Subtle holographic floor grid
-  const grid = new THREE.GridHelper(22, 22, 0x22d3ee, 0x1e293b);
-  grid.position.y = -1.65;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.24;
-  scene.add(grid);
-
-  // 4 Interactive 3D Lakehouse Stages
-  const STAGE_DEFS = [
-    {
-      key: 'ingestion',
-      label: '01 · Ingestion & Hydration (40× JDBC)',
-      color: 0x22d3ee,
-      pos: new THREE.Vector3(-4.8, 0.15, 0.4),
-    },
-    {
-      key: 'lakehouse',
-      label: '02 · Lakehouse & Compute (27 Apps · Delta Lake)',
-      color: 0x38bdf8,
-      pos: new THREE.Vector3(-1.6, 0.45, -0.5),
-    },
-    {
-      key: 'governance',
-      label: '03 · Governance & Ops (GxP · Airflow · IaC)',
-      color: 0x10b981,
-      pos: new THREE.Vector3(1.6, 0.45, -0.5),
-    },
-    {
-      key: 'warehouse',
-      label: '04 · Warehouse & Analytics (30–50% Faster SQL)',
-      color: 0xf59e0b,
-      pos: new THREE.Vector3(4.8, 0.15, 0.4),
-    },
-  ];
-
-  const stageObjects = {};
-  const pickTargets = [];
-
-  function createStageSculpture(def) {
-    const group = new THREE.Group();
-    group.position.copy(def.pos);
-    group.userData.stageKey = def.key;
-
-    const accentMat = new THREE.MeshStandardMaterial({
-      color: def.color,
-      emissive: def.color,
-      emissiveIntensity: 0.28,
-      metalness: 0.65,
-      roughness: 0.22,
-      flatShading: true,
-    });
-
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: def.color,
-      wireframe: true,
+  // 20 golden-angle magnetic dipole field loops
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < 20; i++) {
+    const pts = [];
+    const loopR = 2.6 + (i % 4) * 0.95;
+    for (let s = 0; s <= 40; s++) {
+      const a = (s / 40) * Math.PI * 2;
+      const x = Math.sin(a) * loopR;
+      const y = Math.cos(a) * (loopR * 0.55);
+      const z = Math.sin(a * 2) * 0.65;
+      pts.push(new THREE.Vector3(x, y, z));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(48));
+    const mat = new THREE.LineBasicMaterial({
+      color: i % 4 === 0 ? 0x22d3ee : 0xf97316,
       transparent: true,
-      opacity: 0.35,
+      opacity: i % 4 === 0 ? 0.16 : 0.22,
     });
-
-    const spinner = new THREE.Group();
-    group.add(spinner);
-
-    if (def.key === 'ingestion') {
-      // Parallel partitioned JDBC shard ring (8 shards)
-      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.95, 6), accentMat);
-      spinner.add(core);
-      for (let i = 0; i < 8; i++) {
-        const angle = (i / 8) * Math.PI * 2;
-        const shard = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.55, 0.14), accentMat);
-        shard.position.set(Math.cos(angle) * 0.85, Math.sin(angle * 2) * 0.12, Math.sin(angle) * 0.85);
-        spinner.add(shard);
-      }
-    } else if (def.key === 'lakehouse') {
-      // Delta Lake stacked crystal prism + Spark orbital rings
-      const topPrism = new THREE.Mesh(new THREE.ConeGeometry(0.72, 0.85, 4), accentMat);
-      topPrism.position.y = 0.42;
-      const botPrism = new THREE.Mesh(new THREE.ConeGeometry(0.72, 0.85, 4), accentMat);
-      botPrism.rotation.x = Math.PI;
-      botPrism.position.y = -0.42;
-      spinner.add(topPrism, botPrism);
-
-      const orbitA = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.028, 12, 64), wireMat);
-      orbitA.rotation.x = Math.PI * 0.35;
-      const orbitB = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.02, 12, 64), wireMat);
-      orbitB.rotation.y = Math.PI * 0.4;
-      orbitB.rotation.x = -Math.PI * 0.25;
-      spinner.add(orbitA, orbitB);
-    } else if (def.key === 'governance') {
-      // Shielded GxP icosahedron + geodesic security cage
-      const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 0), accentMat);
-      const shield = new THREE.Mesh(new THREE.IcosahedronGeometry(1.02, 1), wireMat);
-      spinner.add(inner, shield);
-    } else {
-      // Tuned Warehouse analytics monolith cluster
-      const heights = [0.55, 0.95, 1.32, 0.78];
-      const offsets = [
-        [-0.36, -0.32],
-        [0.36, -0.32],
-        [-0.36, 0.32],
-        [0.36, 0.32],
-      ];
-      heights.forEach((h, idx) => {
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.46, h, 0.46), accentMat);
-        bar.position.set(offsets[idx][0], h / 2 - 0.55, offsets[idx][1]);
-        spinner.add(bar);
-      });
-    }
-
-    // Glowing base selection ring
-    const baseRing = new THREE.Mesh(
-      new THREE.RingGeometry(1.05, 1.24, 48),
-      new THREE.MeshBasicMaterial({
-        color: def.color,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.22,
-      })
-    );
-    baseRing.rotation.x = -Math.PI / 2;
-    baseRing.position.y = -1.15;
-    group.add(baseRing);
-
-    // Invisible larger hit sphere for effortless raycast picking
-    const hitSphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.35, 12, 12),
-      new THREE.MeshBasicMaterial({ visible: false })
-    );
-    hitSphere.userData.stageKey = def.key;
-    hitSphere.userData.label = def.label;
-    group.add(hitSphere);
-    pickTargets.push(hitSphere);
-
-    scene.add(group);
-    stageObjects[def.key] = { group, spinner, baseRing, accentMat, def };
+    const line = new THREE.Line(geo, mat);
+    line.rotation.y = i * golden;
+    line.rotation.x = (i % 3) * 0.22;
+    fieldGroup.add(line);
   }
 
-  STAGE_DEFS.forEach(createStageSculpture);
-
-  // Curved 3D Pipeline Tubes & Streaming Data Packets
-  const curves = [];
-  for (let i = 0; i < STAGE_DEFS.length - 1; i++) {
-    const start = STAGE_DEFS[i].pos;
-    const end = STAGE_DEFS[i + 1].pos;
-    const mid = start.clone().lerp(end, 0.5);
-    mid.y += 0.55;
-    mid.z += i === 1 ? -0.45 : 0.25;
-
-    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-    curves.push(curve);
-
-    const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.035, 8, false);
-    const tubeMat = new THREE.MeshBasicMaterial({
-      color: 0x22d3ee,
-      transparent: true,
-      opacity: 0.3,
-    });
-    scene.add(new THREE.Mesh(tubeGeo, tubeMat));
-  }
-
-  const packets = [];
-  const packetGeo = new THREE.SphereGeometry(0.085, 10, 10);
-  curves.forEach((curve, curveIdx) => {
-    const color = curveIdx === 2 ? 0xf59e0b : curveIdx === 1 ? 0x10b981 : 0x22d3ee;
-    const packetMat = new THREE.MeshBasicMaterial({ color });
-    for (let j = 0; j < 14; j++) {
-      const mesh = new THREE.Mesh(packetGeo, packetMat);
-      scene.add(mesh);
-      packets.push({ mesh, curve, offset: j / 14 });
-    }
+  let ringSpinBoost = 0;
+  window.addEventListener('workshop:ringVelocity', (e) => {
+    ringSpinBoost = Math.min(2.5, Math.abs(e.detail?.velocity || 0) * 0.08);
   });
-
-  // Camera orbit + fly-to state
-  let activeStage = 'ingestion';
-  let autoOrbit = !prefersReducedMotion;
-  let flowBoost = 1;
-
-  // Spherical coordinates around target
-  const camTarget = new THREE.Vector3(0, 0.15, 0);
-  const desiredTarget = new THREE.Vector3(0, 0.15, 0);
-  let yaw = 0;
-  let desiredYaw = 0;
-  let pitch = 0.24;
-  let desiredPitch = 0.24;
-  let radius = 12.2;
-  let desiredRadius = 12.2;
-
-  function focusStage(stageKey, shouldFly = true) {
-    activeStage = stageKey;
-    Object.entries(stageObjects).forEach(([key, obj]) => {
-      const isSelected = key === stageKey;
-      obj.baseRing.material.opacity = isSelected ? 0.85 : 0.18;
-      obj.accentMat.emissiveIntensity = isSelected ? 0.62 : 0.22;
-    });
-
-    if (shouldFly && stageObjects[stageKey]) {
-      const p = stageObjects[stageKey].def.pos;
-      desiredTarget.set(p.x * 0.72, p.y, p.z);
-      desiredRadius = 7.4;
-      desiredPitch = 0.22;
-      desiredYaw = p.x * 0.06;
-    }
-  }
-
-  function resetOverview() {
-    desiredTarget.set(0, 0.15, 0);
-    desiredRadius = 12.2;
-    desiredPitch = 0.24;
-    desiredYaw = 0;
-  }
-
-  focusStage('ingestion', false);
-
-  // Sync with external UI stage buttons
-  window.addEventListener('lakehouse:selectStage', (e) => {
-    const key = e.detail?.stage;
-    if (key && stageObjects[key]) {
-      focusStage(key, true);
-    }
-  });
-
-  // HUD control buttons
-  if (btnOverview) {
-    btnOverview.addEventListener('click', () => {
-      resetOverview();
-    });
-  }
-
-  if (btnOrbit) {
-    btnOrbit.setAttribute('aria-pressed', String(autoOrbit));
-    btnOrbit.addEventListener('click', () => {
-      autoOrbit = !autoOrbit;
-      btnOrbit.setAttribute('aria-pressed', String(autoOrbit));
-      btnOrbit.textContent = autoOrbit ? 'Auto-Orbit: On' : 'Auto-Orbit: Off';
-    });
-  }
-
-  if (btnSpeed) {
-    btnSpeed.addEventListener('click', () => {
-      flowBoost = flowBoost === 1 ? 3 : 1;
-      btnSpeed.setAttribute('aria-pressed', String(flowBoost > 1));
-      btnSpeed.textContent = flowBoost > 1 ? 'Flow Speed: 3×' : 'Flow Speed: 1×';
-    });
-  }
-
-  // Pointer drag orbit + raycast hover & click
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-  let isDragging = false;
-  let dragMoved = false;
-  let prevX = 0;
-  let prevY = 0;
-  let hoveredKey = null;
-
-  function updatePointerCoords(e) {
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-  }
-
-  canvas.addEventListener('pointerdown', (e) => {
-    isDragging = true;
-    dragMoved = false;
-    prevX = e.clientX;
-    prevY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
-  });
-
-  canvas.addEventListener('pointermove', (e) => {
-    updatePointerCoords(e);
-
-    if (isDragging) {
-      const dx = e.clientX - prevX;
-      const dy = e.clientY - prevY;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
-      prevX = e.clientX;
-      prevY = e.clientY;
-      desiredYaw -= dx * 0.0075;
-      desiredPitch = Math.max(-0.25, Math.min(0.85, desiredPitch + dy * 0.0055));
-      return;
-    }
-
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(pickTargets, false);
-    if (hits.length > 0) {
-      const hit = hits[0].object;
-      hoveredKey = hit.userData.stageKey;
-      canvas.style.cursor = 'pointer';
-      if (hoverLabel) {
-        hoverLabel.textContent = hit.userData.label;
-        hoverLabel.hidden = false;
-      }
-    } else {
-      hoveredKey = null;
-      canvas.style.cursor = 'grab';
-      if (hoverLabel) hoverLabel.hidden = true;
-    }
-  });
-
-  canvas.addEventListener('pointerup', (e) => {
-    isDragging = false;
-    if (!dragMoved) {
-      updatePointerCoords(e);
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(pickTargets, false);
-      if (hits.length > 0) {
-        const selectedKey = hits[0].object.userData.stageKey;
-        focusStage(selectedKey, true);
-        window.dispatchEvent(new CustomEvent('lakehouse:nodeClicked', { detail: { stage: selectedKey } }));
-      }
-    }
-  });
-
-  canvas.addEventListener('pointerleave', () => {
-    isDragging = false;
-    hoveredKey = null;
-    if (hoverLabel) hoverLabel.hidden = true;
-  });
-
-  canvas.addEventListener('wheel', (e) => {
-    if (!e.ctrlKey && !e.shiftKey) return;
-    e.preventDefault();
-    desiredRadius = Math.max(5.5, Math.min(16, desiredRadius + e.deltaY * 0.01));
-  }, { passive: false });
 
   function resize() {
-    const w = wrap.clientWidth || 800;
-    const h = wrap.clientHeight || 360;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    const p = canvas.parentElement;
+    if (!p) return;
+    renderer.setSize(p.clientWidth, p.clientHeight, false);
+    camera.aspect = p.clientWidth / p.clientHeight;
     camera.updateProjectionMatrix();
   }
   resize();
   window.addEventListener('resize', resize);
 
-  const clock = new THREE.Clock();
-  let isVisible = true;
-  document.addEventListener('visibilitychange', () => {
-    isVisible = !document.hidden;
-  });
+  const isVisible = createVisibilityTracker(canvas.parentElement);
 
   function animate() {
     requestAnimationFrame(animate);
-    if (!isVisible) return;
-
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const t = clock.getElapsedTime();
-
-    if (autoOrbit && !isDragging) {
-      desiredYaw += dt * 0.14;
+    if (!isVisible()) return;
+    ringSpinBoost *= 0.94;
+    if (!prefersReduced) {
+      fieldGroup.rotation.y += 0.0025 + ringSpinBoost * 0.018;
+      fieldGroup.rotation.z += 0.0008;
     }
-
-    // Smooth camera interpolation
-    yaw += (desiredYaw - yaw) * 0.07;
-    pitch += (desiredPitch - pitch) * 0.07;
-    radius += (desiredRadius - radius) * 0.07;
-    camTarget.lerp(desiredTarget, 0.07);
-
-    camera.position.x = camTarget.x + Math.sin(yaw) * Math.cos(pitch) * radius;
-    camera.position.y = camTarget.y + Math.sin(pitch) * radius;
-    camera.position.z = camTarget.z + Math.cos(yaw) * Math.cos(pitch) * radius;
-    camera.lookAt(camTarget);
-
-    // Animate stage sculptures
-    Object.entries(stageObjects).forEach(([key, obj], idx) => {
-      const isSelected = key === activeStage;
-      const isHovered = key === hoveredKey;
-      const targetScale = isSelected ? 1.14 : isHovered ? 1.07 : 0.96;
-      obj.group.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.1);
-
-      if (!prefersReducedMotion) {
-        obj.spinner.rotation.y += dt * (isSelected ? 0.85 : 0.42);
-        obj.group.position.y = obj.def.pos.y + Math.sin(t * 1.4 + idx * 1.2) * 0.1;
-        obj.baseRing.rotation.z = t * (isSelected ? 0.6 : 0.2);
-      }
-    });
-
-    // Stream 3D data packets along curves
-    if (!prefersReducedMotion) {
-      packets.forEach((p) => {
-        p.offset = (p.offset + dt * 0.24 * flowBoost) % 1;
-        p.curve.getPointAt(p.offset, p.mesh.position);
-      });
-    }
-
     renderer.render(scene, camera);
   }
-
   animate();
 }
 
 /* ============================================================================
-   3. HARDWARE-ACCELERATED 3D CARD TILT & SPECULAR SPOTLIGHT
+   MACHINE 02: SCROLL-DRIVEN WELDED 3D DOUBLE-HELIX
    ============================================================================ */
-function init3DCardTilt() {
-  if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+function initWeldedHelix() {
+  const canvas = document.getElementById('helixCanvas3D');
+  const speedTag = document.getElementById('helixSpeedTag');
+  if (!canvas) return;
 
-  function attachTilt(el) {
-    if (el.dataset.tiltBound === '1') return;
-    el.dataset.tiltBound = '1';
-    el.classList.add('tilt-3d');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch {
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-    el.addEventListener('pointermove', (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      const rotY = (x - 0.5) * 9;
-      const rotX = (0.5 - y) * 9;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
+  camera.position.set(0, 0, 8.8);
 
-      el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-      el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-      el.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
-    });
+  scene.add(new THREE.AmbientLight(0x9a938b, 0.9));
+  const torchLight = new THREE.PointLight(0xf97316, 22, 18);
+  torchLight.position.set(1.8, 0, 3.2);
+  scene.add(torchLight);
 
-    el.addEventListener('pointerleave', () => {
-      el.style.transform = '';
-    });
+  const cyanLight = new THREE.PointLight(0x22d3ee, 14, 18);
+  cyanLight.position.set(-2.5, 1.5, 3);
+  scene.add(cyanLight);
+
+  const helixGroup = new THREE.Group();
+  scene.add(helixGroup);
+
+  const strandA = [];
+  const strandB = [];
+  const RUNGS = 34;
+
+  const rungMat = new THREE.MeshStandardMaterial({
+    color: 0xf97316,
+    emissive: 0x9a3412,
+    metalness: 0.7,
+    roughness: 0.25,
+  });
+
+  for (let i = 0; i < RUNGS; i++) {
+    const t = i * 0.42;
+    const y = (i - RUNGS / 2) * 0.28;
+    const r = 1.45;
+    const pA = new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r);
+    const pB = new THREE.Vector3(Math.cos(t + Math.PI) * r, y, Math.sin(t + Math.PI) * r);
+    strandA.push(pA);
+    strandB.push(pB);
+
+    // Welded cross-rung
+    const rungGeo = new THREE.CylinderGeometry(0.032, 0.032, r * 2, 8);
+    const rung = new THREE.Mesh(rungGeo, rungMat);
+    rung.position.set(0, y, 0);
+    rung.rotation.z = Math.PI / 2;
+    rung.rotation.y = -t;
+    helixGroup.add(rung);
+
+    // Node beads
+    const beadA = new THREE.Mesh(
+      new THREE.SphereGeometry(0.095, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xf97316 })
+    );
+    beadA.position.copy(pA);
+    const beadB = new THREE.Mesh(
+      new THREE.SphereGeometry(0.095, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee })
+    );
+    beadB.position.copy(pB);
+    helixGroup.add(beadA, beadB);
   }
 
-  function scanCards() {
-    document.querySelectorAll('.kpi-card, .case-card, .telemetry-card, .cred-card').forEach(attachTilt);
-  }
+  const tubeA = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandA), 90, 0.05, 8, false),
+    new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x7c2d12, metalness: 0.6, roughness: 0.25 })
+  );
+  const tubeB = new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandB), 90, 0.05, 8, false),
+    new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, metalness: 0.6, roughness: 0.25 })
+  );
+  helixGroup.add(tubeA, tubeB);
 
-  scanCards();
-
-  // Re-bind when case study filters re-render cards
-  const caseGrid = document.getElementById('caseGrid');
-  if (caseGrid) {
-    new MutationObserver(scanCards).observe(caseGrid, { childList: true });
+  // Welding spark particles
+  const SPARKS = 90;
+  const sparkPos = new Float32Array(SPARKS * 3);
+  const sparkVel = [];
+  for (let i = 0; i < SPARKS; i++) {
+    sparkVel.push(new THREE.Vector3((Math.random() - 0.5) * 0.12, (Math.random() - 0.5) * 0.12, (Math.random() - 0.5) * 0.12));
   }
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+  const sparkMesh = new THREE.Points(
+    sparkGeo,
+    new THREE.PointsMaterial({ color: 0xfde68a, size: 0.08, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+  );
+  scene.add(sparkMesh);
+
+  let lastScrollY = window.scrollY;
+  let scrollVel = 0;
+
+  window.addEventListener('scroll', () => {
+    const dy = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    scrollVel = Math.min(3.5, Math.abs(dy) * 0.05 + scrollVel * 0.5);
+  }, { passive: true });
+
+  function resize() {
+    const p = canvas.parentElement;
+    if (!p) return;
+    renderer.setSize(p.clientWidth, p.clientHeight, false);
+    camera.aspect = p.clientWidth / p.clientHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const isVisible = createVisibilityTracker(canvas.parentElement);
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible()) return;
+
+    const t = clock.getElapsedTime();
+    scrollVel *= 0.92;
+
+    if (!prefersReduced) {
+      helixGroup.rotation.y = t * 0.35 + window.scrollY * 0.003;
+      helixGroup.rotation.z = Math.sin(t * 0.3) * 0.14;
+    }
+
+    // Arc brightness scales with scroll velocity
+    torchLight.intensity = 18 + scrollVel * 28;
+    torchLight.position.y = Math.sin(t * 2.2) * 1.4;
+
+    if (speedTag) {
+      speedTag.textContent = scrollVel > 0.25 ? `ARC: WELDING (${(scrollVel * 120).toFixed(0)}W)` : 'ARC: STANDBY';
+    }
+
+    const arr = sparkGeo.attributes.position.array;
+    for (let i = 0; i < SPARKS; i++) {
+      const idx = i * 3;
+      arr[idx] += sparkVel[i].x * (0.4 + scrollVel * 1.6);
+      arr[idx + 1] += sparkVel[i].y * (0.4 + scrollVel * 1.6) - 0.015;
+      arr[idx + 2] += sparkVel[i].z * (0.4 + scrollVel * 1.6);
+
+      if (Math.abs(arr[idx]) > 2.4 || Math.abs(arr[idx + 1]) > 2.6) {
+        arr[idx] = Math.cos(t * 3 + i) * 1.45;
+        arr[idx + 1] = torchLight.position.y;
+        arr[idx + 2] = Math.sin(t * 3 + i) * 1.45;
+      }
+    }
+    sparkGeo.attributes.position.needsUpdate = true;
+
+    renderer.render(scene, camera);
+  }
+  animate();
 }
 
-initHero3D();
-initLakehouse3D();
-init3DCardTilt();
+/* ============================================================================
+   MACHINE 04: INTERACTIVE 3D WIRED LATTICE (HOVER LIFT, CLICK LOCK, SHATTER)
+   ============================================================================ */
+function initWiredLattice() {
+  const canvas = document.getElementById('latticeCanvas3D');
+  const counterEl = document.getElementById('latticeCounter');
+  const resetBtn = document.getElementById('latticeResetBtn');
+  if (!canvas) return;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch {
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+  camera.position.set(0, 6.2, 7.6);
+  camera.lookAt(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+  const dir = new THREE.DirectionalLight(0xf97316, 1.8);
+  dir.position.set(4, 8, 5);
+  scene.add(dir);
+
+  const latticeGroup = new THREE.Group();
+  scene.add(latticeGroup);
+
+  const cells = [];
+  const GRID = 6;
+  const GAP = 1.05;
+  const boxGeo = new THREE.BoxGeometry(0.84, 0.24, 0.84);
+  const edgeGeo = new THREE.EdgesGeometry(boxGeo);
+
+  for (let gx = 0; gx < GRID; gx++) {
+    for (let gz = 0; gz < GRID; gz++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x1c1917,
+        emissive: 0x0a0908,
+        metalness: 0.55,
+        roughness: 0.3,
+        transparent: true,
+        opacity: 0.9,
+      });
+      const mesh = new THREE.Mesh(boxGeo, mat);
+      const wire = new THREE.LineSegments(
+        edgeGeo,
+        new THREE.LineBasicMaterial({ color: 0x57534e, transparent: true, opacity: 0.7 })
+      );
+      mesh.add(wire);
+
+      const bx = (gx - (GRID - 1) / 2) * GAP;
+      const bz = (gz - (GRID - 1) / 2) * GAP;
+      mesh.position.set(bx, 0, bz);
+      mesh.userData = { bx, bz, locked: false, wire, shatterVel: new THREE.Vector3() };
+
+      latticeGroup.add(mesh);
+      cells.push(mesh);
+    }
+  }
+
+  let lockedCount = 0;
+  let shattered = false;
+  let hoveredCell = null;
+
+  function updateCounter() {
+    if (counterEl) {
+      counterEl.textContent = shattered
+        ? 'TELEMETRY SHATTER COMPLETE · REFORMING...'
+        : `LOCKED NODES: ${lockedCount} / 8`;
+    }
+  }
+
+  function resetLattice() {
+    shattered = false;
+    lockedCount = 0;
+    cells.forEach((c) => {
+      c.userData.locked = false;
+      c.material.color.setHex(0x1c1917);
+      c.material.emissive.setHex(0x0a0908);
+      c.userData.wire.material.color.setHex(0x57534e);
+      c.rotation.set(0, 0, 0);
+    });
+    updateCounter();
+  }
+
+  if (resetBtn) resetBtn.addEventListener('click', resetLattice);
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+
+  canvas.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(cells, false);
+    hoveredCell = hits.length > 0 ? hits[0].object : null;
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    hoveredCell = null;
+  });
+
+  canvas.addEventListener('click', () => {
+    if (!hoveredCell || shattered) return;
+    const cell = hoveredCell;
+    if (!cell.userData.locked) {
+      cell.userData.locked = true;
+      lockedCount += 1;
+      cell.material.color.setHex(0xf97316);
+      cell.material.emissive.setHex(0x9a3412);
+      cell.userData.wire.material.color.setHex(0xfde68a);
+      window.dispatchEvent(new CustomEvent('workshop:sfx', { detail: { type: 'lock' } }));
+
+      if (lockedCount >= 8) {
+        shattered = true;
+        window.dispatchEvent(new CustomEvent('workshop:sfx', { detail: { type: 'shatter' } }));
+        cells.forEach((c) => {
+          c.userData.shatterVel.set(
+            (Math.random() - 0.5) * 0.25,
+            0.14 + Math.random() * 0.22,
+            (Math.random() - 0.5) * 0.25
+          );
+        });
+        setTimeout(resetLattice, 2400);
+      }
+      updateCounter();
+    }
+  });
+
+  function resize() {
+    const p = canvas.parentElement;
+    if (!p) return;
+    renderer.setSize(p.clientWidth, p.clientHeight, false);
+    camera.aspect = p.clientWidth / p.clientHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const isVisible = createVisibilityTracker(canvas.parentElement);
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible()) return;
+    const t = clock.getElapsedTime();
+
+    if (!prefersReduced) {
+      latticeGroup.rotation.y = Math.sin(t * 0.25) * 0.22;
+    }
+
+    cells.forEach((c) => {
+      if (shattered) {
+        c.position.add(c.userData.shatterVel);
+        c.userData.shatterVel.y -= 0.008;
+        c.rotation.x += 0.06;
+        c.rotation.z += 0.05;
+      } else {
+        const wave = Math.sin(t * 1.4 + c.userData.bx * 0.7 + c.userData.bz * 0.7) * 0.08;
+        const targetY = c.userData.locked ? 0.62 : c === hoveredCell ? 0.42 : wave;
+        c.position.x += (c.userData.bx - c.position.x) * 0.12;
+        c.position.z += (c.userData.bz - c.position.z) * 0.12;
+        c.position.y += (targetY - c.position.y) * 0.14;
+      }
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+/* ============================================================================
+   MACHINE 05: GRAVITATIONAL LENS VORTEX IN CONTACT
+   ============================================================================ */
+function initVortexLens() {
+  const canvas = document.getElementById('vortexCanvas3D');
+  if (!canvas) return;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch {
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 80);
+  camera.position.set(0, 1.5, 9.5);
+  camera.lookAt(0, 0, 0);
+
+  const COUNT = 1400;
+  const pos = new Float32Array(COUNT * 3);
+  const cols = new Float32Array(COUNT * 3);
+  const radii = new Float32Array(COUNT);
+  const angles = new Float32Array(COUNT);
+  const cAmber = new THREE.Color(0xf97316);
+  const cCyan = new THREE.Color(0x22d3ee);
+
+  for (let i = 0; i < COUNT; i++) {
+    const r = 1.6 + Math.random() * 5.2;
+    const a = Math.random() * Math.PI * 2;
+    radii[i] = r;
+    angles[i] = a;
+    pos[i * 3] = Math.cos(a) * r;
+    pos[i * 3 + 1] = (Math.random() - 0.5) * 0.45;
+    pos[i * 3 + 2] = Math.sin(a) * r;
+
+    const c = Math.random() < 0.78 ? cAmber : cCyan;
+    cols[i * 3] = c.r;
+    cols[i * 3 + 1] = c.g;
+    cols[i * 3 + 2] = c.b;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+
+  const disk = new THREE.Points(
+    geo,
+    new THREE.PointsMaterial({
+      size: 0.055,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+    })
+  );
+  disk.rotation.x = 0.42;
+  scene.add(disk);
+
+  let warpBoost = 1;
+  window.addEventListener('workshop:vortexWarp', () => {
+    warpBoost = 9;
+  });
+
+  function resize() {
+    const p = canvas.parentElement;
+    if (!p) return;
+    renderer.setSize(p.clientWidth, p.clientHeight, false);
+    camera.aspect = p.clientWidth / p.clientHeight;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const isVisible = createVisibilityTracker(canvas.parentElement);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isVisible()) return;
+    warpBoost += (1 - warpBoost) * 0.03;
+
+    if (!prefersReduced) {
+      const arr = geo.attributes.position.array;
+      for (let i = 0; i < COUNT; i++) {
+        angles[i] += (0.012 / (radii[i] * 0.45)) * warpBoost;
+        arr[i * 3] = Math.cos(angles[i]) * radii[i];
+        arr[i * 3 + 2] = Math.sin(angles[i]) * radii[i];
+      }
+      geo.attributes.position.needsUpdate = true;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+initHeroParticleCore();
+initMagneticField();
+initWeldedHelix();
+initWiredLattice();
+initVortexLens();

@@ -1,484 +1,512 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chinmay Thanekar — Data Engineer | Cloud Lakehouse &amp; PySpark</title>
-  <meta name="description" content="Chinmay Thanekar — Data Engineer with 4.4 years of experience architecting scalable cloud data platforms, Databricks &amp; Delta Lake lakehouses, PySpark ETL/ELT pipelines, and GxP-compliant AWS infrastructure." />
-  <meta property="og:title" content="Chinmay Thanekar — Data Engineer" />
-  <meta property="og:description" content="AWS Cloud · Databricks · Delta Lake · PySpark · Python · SQL — 40× Oracle extraction speedup, 30–50% warehouse tuning, 27 enterprise apps." />
-  <meta property="og:type" content="website" />
+  <title>Chinmay Thanekar. — Data Engineer | 3D Interactive Workshop</title>
+  <meta name="description" content="Chinmay Thanekar — Data Engineer (4.4 yrs) architecting AWS Cloud Lakehouses, Databricks &amp; Delta Lake pipelines, 40× JDBC extraction, and GxP-compliant data platforms." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070B12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2322D3EE' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F1F5F9' font-family='monospace' font-size='26' font-weight='700'%3ECT%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0908' stroke='%23f97316' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f2ed' font-family='monospace' font-size='22' font-weight='700'%3ECT%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-cyan" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-amber" aria-hidden="true"></div>
+  <!-- Ambient Workshop Glows -->
+  <div class="workshop-glow glow-main" aria-hidden="true"></div>
+  <div class="workshop-glow glow-secondary" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Chinmay Thanekar Home">
-        <span class="brand-mark">CT</span>
-        <span class="brand-text">
-          <strong>Chinmay Thanekar</strong>
-          <span class="brand-sub">IT'S ME · DATA ENGINEER</span>
-        </span>
+  <!-- Left-Edge Conductor Cable -->
+  <div class="conductor-rail" aria-hidden="true">
+    <div class="conductor-wire"></div>
+    <div class="conductor-pulse" id="conductorPulse"></div>
+  </div>
+
+  <!-- Right-Edge Section Rail -->
+  <nav class="section-rail" id="sectionRail" aria-label="Section navigation">
+    <a href="#start" class="rail-item is-active" data-section="start">
+      <span class="rail-label">00 · START</span>
+      <span class="rail-tick"></span>
+    </a>
+    <a href="#work" class="rail-item" data-section="work">
+      <span class="rail-label">01 · WORK</span>
+      <span class="rail-tick"></span>
+    </a>
+    <a href="#experience" class="rail-item" data-section="experience">
+      <span class="rail-label">02 · EXPERIENCE</span>
+      <span class="rail-tick"></span>
+    </a>
+    <a href="#stack" class="rail-item" data-section="stack">
+      <span class="rail-label">03 · STACK</span>
+      <span class="rail-tick"></span>
+    </a>
+    <a href="#method" class="rail-item" data-section="method">
+      <span class="rail-label">04 · METHOD</span>
+      <span class="rail-tick"></span>
+    </a>
+    <a href="#contact" class="rail-item" data-section="contact">
+      <span class="rail-label">05 · CONTACT</span>
+      <span class="rail-tick"></span>
+    </a>
+  </nav>
+
+  <!-- Minimal Fixed Top Header -->
+  <header class="workshop-header">
+    <div class="header-left">
+      <a href="#start" class="monogram-circle" aria-label="Chinmay Thanekar Home">C T</a>
+      <a href="#contact" class="availability-tag">
+        <span class="avail-dot" aria-hidden="true"></span>
+        <span>AVAILABLE — DATA ENGINEER · PUNE, INDIA</span>
       </a>
-
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#impact">Impact</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#case-studies">Case Studies</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#research">Research</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="btn btn-primary btn-sm" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Resume PDF
-        </a>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
     </div>
 
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#impact">Impact</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#case-studies">Case Studies</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
-      <a href="#contact">Contact</a>
-      <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="mobile-resume-link" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf">Download Resume (PDF)</a>
+    <div class="header-right">
+      <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="header-pdf-pill" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf" title="Download Resume PDF">
+        <span>CV · PDF</span>
+      </a>
+
+      <button type="button" class="pill-toggle" id="audioToggle" aria-pressed="false" title="Toggle Web Audio Synth">
+        <span class="pill-knob">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="pill-toggle" id="themeToggle" aria-pressed="false" title="Toggle Dark / Light Workshop">
+        <span class="pill-knob">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+      </button>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <canvas id="heroCanvas3D" class="hero-canvas-3d" aria-hidden="true"></canvas>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>PUNE, INDIA</span>
-            <span class="sep">·</span>
-            <span>4.4 YRS EXPERIENCE</span>
-            <span class="sep">·</span>
-            <span>AWS CERTIFIED</span>
+    <!-- ======================================================================
+         00 · START — THE PARTICLE CORE (12,000-POINT WEBGL WAKE)
+         ====================================================================== -->
+    <section class="w-section hero-section" id="start" data-index="00">
+      <canvas id="heroParticleCanvas" class="full-canvas" aria-hidden="true"></canvas>
+
+      <div class="w-container hero-inner">
+        <div class="section-marker">
+          <span class="marker-node"></span>
+          <span class="marker-branch"></span>
+          <span class="marker-box">00</span>
+          <span class="marker-line"></span>
+          <span class="marker-name">START</span>
+        </div>
+
+        <p class="hero-eyebrow">DATA ENGINEERING &nbsp;·&nbsp; CLOUD LAKEHOUSE &nbsp;·&nbsp; DATABRICKS &nbsp;·&nbsp; PYSPARK &nbsp;·&nbsp; AWS</p>
+
+        <h1 class="hero-display">Chinmay Thanekar<span class="accent-dot">.</span></h1>
+
+        <p class="hero-lead">
+          Data Engineer with <strong>4.4 years</strong> building scalable cloud data platforms, Delta Lake lakehouses across <strong>27 enterprise apps</strong>, and regulated GxP pipelines—turning 2-hour Oracle loads into <strong>3-minute pipelines (40×)</strong> and cutting warehouse runtimes by <strong>30–50%</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn-workshop btn-amber">
+            <span>ENTER WORKSHOP</span>
+            <span class="btn-arrow">↓</span>
+          </a>
+          <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-workshop btn-outline">
+            <span>VIEW RESUME PDF</span>
+          </a>
+          <a href="#contact" class="btn-workshop btn-ghost-w">
+            <span>DIRECT CHANNELS</span>
+          </a>
+        </div>
+
+        <div class="hero-telemetry-bar">
+          <div class="ht-item">
+            <span class="ht-val">40×</span>
+            <span class="ht-label">ORACLE JDBC SPEEDUP</span>
           </div>
-
-          <h1 class="hero-title">
-            Chinmay <span class="gradient-text">Thanekar</span>
-          </h1>
-
-          <p class="hero-role">
-            Data Engineer &nbsp;<span class="role-divider">|</span>&nbsp; AWS Cloud · Databricks · Delta Lake · PySpark · Python · SQL
-          </p>
-
-          <p class="hero-summary">
-            Designing, scaling, and optimizing enterprise cloud data platforms, lakehouse architectures, and batch &amp; event-driven ETL/ELT pipelines. Proven track record turning <strong>2-hour bottlenecks into 3-minute pipelines (40×)</strong>, cutting warehouse query runtimes by <strong>30–50%</strong>, and delivering regulated <strong>GxP-compliant</strong> data ecosystems across <strong>27 enterprise applications</strong>.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#case-studies" class="btn btn-primary">
-              Explore Case Studies
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              View Resume PDF
-            </a>
-            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          <div class="ht-item">
+            <span class="ht-val">30–50%</span>
+            <span class="ht-label">SQL RUNTIME CUT</span>
           </div>
-
-          <div class="hero-links">
-            <a href="mailto:chinmaythanekar.work@gmail.com" class="quick-link">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              chinmaythanekar.work@gmail.com
-            </a>
-            <a href="tel:+919850778933" class="quick-link">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              +91-9850778933
-            </a>
-            <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="quick-link">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="quick-link">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              GitHub
-            </a>
+          <div class="ht-item">
+            <span class="ht-val">27</span>
+            <span class="ht-label">ENTERPRISE APPS</span>
+          </div>
+          <div class="ht-item">
+            <span class="ht-val">60</span>
+            <span class="ht-label">SCHOLAR CITATIONS</span>
           </div>
         </div>
 
-        <!-- Telemetry Spec Card -->
-        <aside class="telemetry-card" aria-label="Engineering Profile Telemetry">
-          <div class="telemetry-header">
-            <span class="telemetry-tag">SYSTEM // PROFILE SPEC</span>
-            <span class="telemetry-status">
-              <span class="status-dot-green" aria-hidden="true"></span>
-              ONLINE
-            </span>
-          </div>
-
-          <div class="telemetry-rows">
-            <div class="t-row">
-              <span class="t-key">CURRENT ROLE</span>
-              <span class="t-val">Data Engineer, Associate · Cognizant</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">CORE PLATFORM</span>
-              <span class="t-val">AWS · Databricks · Delta Lake · PySpark</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">LAKEHOUSE SCALE</span>
-              <span class="t-val">27 Enterprise Apps · 1–5M rows/batch</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">PEAK OPTIMIZATION</span>
-              <span class="t-val accent-amber">40× Extraction (2h → 3m) · 30–50% SQL</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">COMPLIANCE &amp; SEC</span>
-              <span class="t-val accent-emerald">GxP · Legal Hold · Retention · IAM</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">DELIVERY &amp; IAC</span>
-              <span class="t-val">Airflow · CloudFormation · CI/CD (3×)</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">CERTIFICATION</span>
-              <span class="t-val">AWS Certified Cloud Practitioner</span>
-            </div>
-            <div class="t-row">
-              <span class="t-key">RESEARCH IMPACT</span>
-              <span class="t-val accent-cyan">60 Citations · Google Scholar</span>
-            </div>
-          </div>
-
-          <div class="telemetry-footer">
-            <span>BASE: PUNE, IN</span>
-            <span>TENURE: JUL 2022 – PRESENT</span>
-          </div>
-        </aside>
+        <p class="hero-gesture-hint">
+          <span class="hint-dot"></span>
+          MOVE CURSOR TO SCATTER 3D PARTICLE CORE &nbsp;·&nbsp; HOLD ANYWHERE FOR RADIAL MENU
+        </p>
       </div>
     </section>
 
-    <!-- Impact Metrics Strip -->
-    <section class="section" id="impact">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">01 // MEASURED PRODUCTION IMPACT</span>
-          <h2>Engineering Results in Numbers</h2>
-          <p>Quantified performance, reliability, and governance outcomes delivered across enterprise data platforms.</p>
+    <!-- ======================================================================
+         01 · WORK — THE 3D MAGNETIC RING
+         ====================================================================== -->
+    <section class="w-section work-section" id="work" data-index="01">
+      <canvas id="magneticFieldCanvas" class="section-bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="w-container">
+        <div class="section-marker">
+          <span class="marker-node"></span>
+          <span class="marker-branch"></span>
+          <span class="marker-box">01</span>
+          <span class="marker-line"></span>
+          <span class="marker-name">WORK</span>
         </div>
 
-        <div class="kpi-grid">
-          <article class="kpi-card">
-            <span class="kpi-badge kpi-amber">EXTRACTION</span>
-            <div class="kpi-value" data-target="40" data-suffix="×">40×</div>
-            <h3>Faster Oracle Extraction</h3>
-            <p>2M-row dataset reduced from <strong>2 hours to 3 minutes</strong> using configurable parallel JDBC partitioning.</p>
-          </article>
+        <h2 class="section-display">Four years engineered.</h2>
+        <p class="section-sub">Seven production case studies &amp; research milestones on one 3D magnetic ring. Drag to spin, or turn a card over to inspect how it was built.</p>
 
-          <article class="kpi-card">
-            <span class="kpi-badge kpi-cyan">WAREHOUSE</span>
-            <div class="kpi-value">30–50%</div>
-            <h3>Query Runtime Cut</h3>
-            <p>Execution-plan tuning across <strong>Amazon Redshift, Oracle, MySQL, and SQL Server</strong> workloads.</p>
-          </article>
-
-          <article class="kpi-card">
-            <span class="kpi-badge kpi-cyan">LAKEHOUSE</span>
-            <div class="kpi-value" data-target="27" data-suffix="">27</div>
-            <h3>Enterprise Apps Unified</h3>
-            <p>Consistent distributed processing across <strong>Databricks &amp; Delta Lake</strong> delivering 1–5M rows/batch.</p>
-          </article>
-
-          <article class="kpi-card">
-            <span class="kpi-badge kpi-emerald">AUTOMATION</span>
-            <div class="kpi-value">10–15h</div>
-            <h3>Saved Every Week</h3>
-            <p>Event-driven serverless ETL automation via <strong>AWS Lambda, Step Functions, and AWS Glue</strong>.</p>
-          </article>
-
-          <article class="kpi-card">
-            <span class="kpi-badge kpi-emerald">DEVOPS &amp; MTTR</span>
-            <div class="kpi-value" data-target="3" data-suffix="×">3×</div>
-            <h3>Faster Release &amp; Triage</h3>
-            <p>Deployments cut <strong>90m → 30m</strong> via CloudFormation CI/CD; incident diagnosis cut <strong>60–90m → 20–30m</strong>.</p>
-          </article>
-
-          <article class="kpi-card">
-            <span class="kpi-badge kpi-amber">PUBLICATION</span>
-            <div class="kpi-value" data-target="60" data-suffix="">60</div>
-            <h3>Google Scholar Citations</h3>
-            <p>Published <strong>Face Recognition-Based Attendance System</strong> (April 2023) with strong academic impact.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Lakehouse Architecture Explorer -->
-    <section class="section section-alt" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">02 // INTERACTIVE 3D PIPELINE BLUEPRINT</span>
-          <h2>3D Lakehouse Architecture Explorer</h2>
-          <p>Drag to orbit 360°, click any glowing 3D node in the scene (or a stage below) to fly the camera in and inspect the architecture patterns, tools, and verified production impact.</p>
+        <div class="public-work-row">
+          <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="public-work-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>PUBLIC WORK</span>
+            <strong>github.com/ChinmayThanekar ↗</strong>
+          </a>
         </div>
 
-        <div class="pipeline-shell">
-          <div class="viewport-3d-wrap" id="viewport3DWrap">
-            <canvas id="lakehouseCanvas3D" class="lakehouse-canvas-3d" aria-label="Interactive 3D Lakehouse Pipeline Architecture"></canvas>
-            <div class="hud-top-left">
-              <span class="hud-badge"><span class="pulse-dot" aria-hidden="true"></span> LIVE 3D VIEWPORT</span>
-              <span class="hud-hint">Drag to orbit · Click any 3D node</span>
-            </div>
-            <div class="hud-controls" role="group" aria-label="3D Viewport Controls">
-              <button type="button" class="hud-btn" id="btn3DOverview">Overview</button>
-              <button type="button" class="hud-btn" id="btn3DAutoOrbit" aria-pressed="true">Auto-Orbit: On</button>
-              <button type="button" class="hud-btn" id="btn3DFlowBoost" aria-pressed="false">Flow Speed: 1×</button>
-            </div>
-            <div class="hud-hover-label" id="canvas3DHoverLabel" hidden></div>
+        <!-- Discipline Filter Bar with Orange Reticle -->
+        <div class="discipline-bar">
+          <div class="discipline-left" id="disciplineFilters" role="group" aria-label="Filter work by discipline">
+            <span class="discipline-prefix">DISCIPLINE</span>
+            <button type="button" class="disc-btn is-active" data-disc="all">ALL <span class="disc-count">7</span></button>
+            <button type="button" class="disc-btn" data-disc="performance">PERFORMANCE <span class="disc-count">2</span></button>
+            <button type="button" class="disc-btn" data-disc="lakehouse">LAKEHOUSE <span class="disc-count">2</span></button>
+            <button type="button" class="disc-btn" data-disc="governance">GOVERNANCE <span class="disc-count">2</span></button>
+            <button type="button" class="disc-btn" data-disc="research">RESEARCH <span class="disc-count">1</span></button>
           </div>
+          <span class="ring-counter" id="ringCounter">1 OF 7</span>
+        </div>
 
-          <div class="pipeline-stages" role="tablist" aria-label="Lakehouse Architecture Stages">
-            <button type="button" class="stage-node is-active" role="tab" aria-selected="true" data-stage="ingestion">
-              <span class="stage-index">01</span>
-              <span class="stage-title">Ingestion &amp; Hydration</span>
-              <span class="stage-meta">JDBC Partitioning · APIs · Flat Files</span>
-            </button>
-
-            <div class="stage-connector" aria-hidden="true">
-              <span class="flow-pulse"></span>
-            </div>
-
-            <button type="button" class="stage-node" role="tab" aria-selected="false" data-stage="lakehouse">
-              <span class="stage-index">02</span>
-              <span class="stage-title">Lakehouse &amp; Compute</span>
-              <span class="stage-meta">Databricks · Delta Lake · PySpark</span>
-            </button>
-
-            <div class="stage-connector" aria-hidden="true">
-              <span class="flow-pulse"></span>
-            </div>
-
-            <button type="button" class="stage-node" role="tab" aria-selected="false" data-stage="governance">
-              <span class="stage-index">03</span>
-              <span class="stage-title">Governance &amp; Ops</span>
-              <span class="stage-meta">GxP · Airflow · CloudWatch · IaC</span>
-            </button>
-
-            <div class="stage-connector" aria-hidden="true">
-              <span class="flow-pulse"></span>
-            </div>
-
-            <button type="button" class="stage-node" role="tab" aria-selected="false" data-stage="warehouse">
-              <span class="stage-index">04</span>
-              <span class="stage-title">Warehouse &amp; Analytics</span>
-              <span class="stage-meta">Redshift · Athena · 10–20 Datasets</span>
-            </button>
-          </div>
-
-          <div class="pipeline-inspector" id="pipelineInspector" role="tabpanel" aria-live="polite">
+        <!-- 3D Magnetic Ring Viewport -->
+        <div class="ring-stage" id="ringStage" aria-label="3D Magnetic Project Ring">
+          <div class="ring-carousel" id="ringCarousel">
             <!-- Populated dynamically by app.js -->
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Featured Data Engineering Case Studies -->
-    <section class="section" id="case-studies">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <span class="eyebrow">03 // PRODUCTION CASE STUDIES</span>
-            <h2>Data Engineering Highlights</h2>
-            <p>Key architecture, optimization, and governance initiatives delivered at Cognizant Technology Solutions.</p>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Filter case studies by category">
-            <button type="button" class="filter-pill is-active" data-filter="all">All (6)</button>
-            <button type="button" class="filter-pill" data-filter="performance">Performance</button>
-            <button type="button" class="filter-pill" data-filter="lakehouse">Lakehouse &amp; ETL</button>
-            <button type="button" class="filter-pill" data-filter="governance">Governance &amp; DevOps</button>
-          </div>
-        </div>
-
-        <div class="case-grid" id="caseGrid">
-          <!-- Populated by app.js -->
+        <div class="ring-controls">
+          <button type="button" class="ring-nav-btn" id="ringPrev" aria-label="Previous card">‹</button>
+          <span class="ring-hint">DRAG OR THROW RING · CLICK CARD TO CENTER · TURN OVER FOR BREAKDOWN</span>
+          <button type="button" class="ring-nav-btn" id="ringNext" aria-label="Next card">›</button>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Technical Skills Matrix -->
-    <section class="section section-alt" id="skills">
-      <div class="container">
-        <div class="section-head section-head-row">
-          <div>
-            <span class="eyebrow">04 // TECHNICAL STACK</span>
-            <h2>Skills &amp; Capabilities Matrix</h2>
-            <p>Filter by domain or search for any cloud service, language, database, or framework.</p>
-          </div>
-
-          <div class="skill-search-wrap">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="skillSearch" placeholder="Search skills (e.g. PySpark, Redshift, Airflow)..." aria-label="Search technical skills" />
-          </div>
+    <!-- ======================================================================
+         02 · EXPERIENCE — THE WELDED 3D HELIX & INDEXED TIMELINE
+         ====================================================================== -->
+    <section class="w-section exp-section" id="experience" data-index="02">
+      <div class="w-container">
+        <div class="section-marker">
+          <span class="marker-node"></span>
+          <span class="marker-branch"></span>
+          <span class="marker-box">02</span>
+          <span class="marker-line"></span>
+          <span class="marker-name">EXPERIENCE</span>
         </div>
 
-        <div class="skill-tabs" id="skillTabs" role="group" aria-label="Filter skills by domain">
-          <button type="button" class="filter-pill is-active" data-domain="all">All Domains</button>
-          <button type="button" class="filter-pill" data-domain="aws">AWS &amp; Lakehouse</button>
-          <button type="button" class="filter-pill" data-domain="bigdata">Big Data &amp; Languages</button>
-          <button type="button" class="filter-pill" data-domain="architecture">Architecture &amp; Modeling</button>
-          <button type="button" class="filter-pill" data-domain="governance">Governance &amp; Observability</button>
-          <button type="button" class="filter-pill" data-domain="devops">Orchestration, DBs &amp; DevOps</button>
-        </div>
+        <h2 class="section-display">Welded in production.</h2>
+        <p class="section-sub">Scroll to drive the 3D dual-stream pipeline helix. Every milestone forged across cloud lakehouses, regulated pipelines, and applied research.</p>
 
-        <div class="skills-grid" id="skillsGrid">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Credentials -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">05 // EXPERIENCE &amp; CREDENTIALS</span>
-          <h2>Career Timeline &amp; Qualifications</h2>
-        </div>
-
-        <div class="exp-layout">
-          <article class="exp-card">
-            <div class="exp-top">
-              <div>
-                <span class="exp-badge">CURRENT · 4.4 YEARS</span>
-                <h3>Cognizant Technology Solutions India Pvt Ltd</h3>
-                <p class="exp-role">Data Engineer, Associate &nbsp;·&nbsp; Pune, India</p>
+        <div class="exp-workshop-grid">
+          <!-- Indexed Vertical Spine Timeline -->
+          <div class="timeline-spine" id="timelineSpine">
+            <article class="tl-item">
+              <div class="tl-diamond" aria-hidden="true"></div>
+              <div class="tl-meta">
+                <span class="tl-index">01 / 05</span>
+                <span class="tl-date">JUL 2022 – PRESENT · PUNE, INDIA</span>
               </div>
-              <span class="exp-dates">July 2022 – Present</span>
-            </div>
+              <h3>Cognizant Technology Solutions</h3>
+              <p class="tl-role">Data Engineer, Associate · Enterprise Lakehouse &amp; Databricks Scale</p>
+              <p class="tl-desc">Maintained data consistency across <strong>27 enterprise applications</strong> with Apache Spark on Databricks &amp; Delta Lake. Delivered <strong>10–20 curated analytics-ready datasets</strong> (1–5M rows/batch) to 3–5 downstream consumers on AWS EMR, Glue, S3, Redshift, Informatica, and Python.</p>
+            </article>
 
-            <ul class="exp-list">
-              <li><strong>Enterprise Lakehouse &amp; Databricks Scale:</strong> Maintained data consistency across <strong>27 enterprise applications</strong> by designing and scaling distributed data processing pipelines with Apache Spark on Databricks and Delta Lake.</li>
-              <li><strong>Cloud Data Platforms &amp; ETL/ELT (AWS):</strong> Delivered <strong>10–20 curated, analytics-ready datasets</strong> (1–5M rows/batch) to 3–5 downstream consumers using PySpark on AWS EMR, AWS Glue, S3, Redshift, Informatica PowerCenter, and Python across APIs, databases, and flat files (AWS &amp; Azure).</li>
-              <li><strong>Distributed Extraction Optimization (40×):</strong> Cut extraction time for a 2M-row Oracle dataset from <strong>2 hours to 3 minutes</strong> via configurable JDBC partitioning for parallel retrieval.</li>
-              <li><strong>SQL &amp; Warehouse Performance Tuning:</strong> Reduced query runtimes by <strong>30–50%</strong> on Amazon Redshift, Oracle, MySQL, and SQL Server workloads through execution-plan analysis and tuned stored procedures.</li>
-              <li><strong>Reusable Ingestion Framework:</strong> Built a configuration-driven JDBC ingestion (hydration) framework onboarding Oracle, MySQL, and SQL Server sources to AWS S3 with <strong>zero code changes</strong>.</li>
-              <li><strong>Data Governance, Security &amp; GxP Compliance:</strong> Met GxP, legal-hold, and retention requirements across <strong>10–20 regulated pipelines</strong> with automated DQ rules and least-privilege AWS IAM policies for Lambda, Glue, and EMR.</li>
-              <li><strong>Orchestration &amp; Serverless Automation:</strong> Cut manual intervention by <strong>20%</strong> with Apache Airflow (retry logic, alerting, dependency management) and saved <strong>10–15 hours/week</strong> via AWS Lambda, Step Functions, and Glue automation.</li>
-              <li><strong>Observability, IaC &amp; Delivery:</strong> Cut production diagnosis time from <strong>60–90 min to 20–30 min</strong> via CloudWatch and lineage tracking; cut deployment time from <strong>90 min to 30 min</strong> via CloudFormation IaC and CI/CD pipelines across an onsite-offshore model.</li>
-            </ul>
-          </article>
+            <article class="tl-item">
+              <div class="tl-diamond" aria-hidden="true"></div>
+              <div class="tl-meta">
+                <span class="tl-index">02 / 05</span>
+                <span class="tl-date">COGNIZANT · PERFORMANCE &amp; FRAMEWORKS</span>
+              </div>
+              <h3>40× Extraction &amp; Zero-Code Hydration</h3>
+              <p class="tl-role">Distributed JDBC Partitioning &amp; Execution-Plan Tuning</p>
+              <p class="tl-desc">Cut 2M-row Oracle extraction from <strong>2 hours to 3 minutes (40×)</strong> via configurable JDBC partitioning. Reduced Redshift, Oracle, MySQL &amp; SQL Server query runtimes by <strong>30–50%</strong>. Built a reusable zero-code JDBC ingestion framework onboarding multiple clients into AWS S3.</p>
+            </article>
 
-          <div class="credentials-col">
-            <article class="cred-card">
-              <span class="cred-label">CERTIFICATION</span>
+            <article class="tl-item">
+              <div class="tl-diamond" aria-hidden="true"></div>
+              <div class="tl-meta">
+                <span class="tl-index">03 / 05</span>
+                <span class="tl-date">COGNIZANT · GOVERNANCE, OPS &amp; IAC</span>
+              </div>
+              <h3>GxP Compliance, Serverless &amp; CI/CD</h3>
+              <p class="tl-role">Airflow · Lambda · Step Functions · CloudFormation</p>
+              <p class="tl-desc">Met GxP, legal-hold, and retention controls across <strong>10–20 regulated pipelines</strong> with least-privilege IAM &amp; automated DQ. Saved <strong>10–15 hrs/wk</strong> via serverless AWS automation, cut manual ops by <strong>20%</strong> in Airflow, cut diagnosis <strong>60–90m → 20–30m</strong>, and cut releases <strong>90m → 30m</strong> via CloudFormation CI/CD.</p>
+            </article>
+
+            <article class="tl-item">
+              <div class="tl-diamond" aria-hidden="true"></div>
+              <div class="tl-meta">
+                <span class="tl-index">04 / 05</span>
+                <span class="tl-date">CERTIFICATION · AMAZON WEB SERVICES</span>
+              </div>
               <h3>AWS Certified Cloud Practitioner</h3>
-              <p class="cred-org">Amazon Web Services</p>
-              <p class="cred-desc">Validated foundational mastery of AWS cloud architecture, IAM security, networking, and scalable cloud data services.</p>
+              <p class="tl-role">Cloud Architecture, Security &amp; Serverless Foundations</p>
+              <p class="tl-desc">Verified proficiency across AWS cloud data architecture, least-privilege IAM security, CloudWatch observability, and infrastructure automation.</p>
             </article>
 
-            <article class="cred-card">
-              <span class="cred-label">EDUCATION · 2018 – 2022</span>
-              <h3>B.E. Electronics &amp; Telecommunication Engineering</h3>
-              <p class="cred-org">Yeshwantrao Chavan College of Engineering, Nagpur</p>
-              <p class="cred-desc">Strong engineering fundamentals in systems architecture, signal processing, and applied software engineering.</p>
-            </article>
-
-            <article class="cred-card cred-highlight" id="research">
-              <div class="pub-top">
-                <span class="cred-label">PUBLICATION · APRIL 2023</span>
-                <span class="citation-badge">60 Citations · Google Scholar</span>
+            <article class="tl-item">
+              <div class="tl-diamond" aria-hidden="true"></div>
+              <div class="tl-meta">
+                <span class="tl-index">05 / 05</span>
+                <span class="tl-date">2018 – 2022 · PUBLISHED APRIL 2023</span>
               </div>
-              <h3>Face Recognition-Based Attendance System</h3>
-              <p class="cred-desc">Peer-reviewed applied computer vision &amp; automated attendance research paper, recognized and cited <strong>60 times on Google Scholar</strong>.</p>
+              <h3>B.E. Electronics &amp; Telecommunication + Research</h3>
+              <p class="tl-role">Yeshwantrao Chavan College of Engineering, Nagpur</p>
+              <p class="tl-desc">Published <strong>"Face Recognition-Based Attendance System"</strong> (April 2023) — recognized and <strong>cited 60 times on Google Scholar</strong>.</p>
             </article>
+          </div>
+
+          <!-- Sticky 3D Welded Helix Viewport -->
+          <div class="helix-sticky-wrap">
+            <div class="helix-frame">
+              <canvas id="helixCanvas3D" class="helix-canvas" aria-label="3D Welded Pipeline Double Helix"></canvas>
+              <div class="helix-hud-top">
+                <span>WELDED HELIX // LIVE SCROLL TORCH</span>
+                <span class="helix-rpm" id="helixSpeedTag">ARC: IDLE</span>
+              </div>
+              <div class="helix-hud-bottom">
+                <span>4.4 YEARS · 27 APPS · 10–20 GXP PIPELINES</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section section-alt" id="contact">
-      <div class="container">
-        <div class="contact-shell">
-          <div class="contact-intro">
-            <span class="eyebrow">06 // DIRECT CHANNELS</span>
-            <h2>Let's Build Scalable Data Platforms</h2>
-            <p>Open to discussing Data Engineering roles, Lakehouse architecture, cloud performance optimization, and high-impact engineering collaborations.</p>
+    <!-- ======================================================================
+         03 · STACK — THE INTERACTIVE HEX SKILL BOARD
+         ====================================================================== -->
+    <section class="w-section stack-section" id="stack" data-index="03">
+      <div class="w-container">
+        <div class="section-marker">
+          <span class="marker-node"></span>
+          <span class="marker-branch"></span>
+          <span class="marker-box">03</span>
+          <span class="marker-line"></span>
+          <span class="marker-name">STACK</span>
+        </div>
 
-            <div class="contact-cta-group">
-              <a href="mailto:chinmaythanekar.work@gmail.com" class="btn btn-primary">Email Chinmay</a>
-              <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="btn btn-secondary" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf">Download Resume (PDF)</a>
+        <div class="stack-header-row">
+          <div>
+            <h2 class="section-display">Skill matrix online.</h2>
+            <p class="section-sub">Click the central <strong>LOAD SKILLS</strong> core to cascade points across 6 engineering sectors. Left-click any hex to allocate; right-click to refund.</p>
+          </div>
+
+          <div class="stack-controls">
+            <div class="skill-pool-badge">
+              <span class="pool-label">SKILL POINTS</span>
+              <strong id="skillPointsVal">120</strong>
+            </div>
+            <button type="button" class="btn-workshop btn-outline btn-xs" id="hexReplayBtn">REPLAY</button>
+            <button type="button" class="btn-workshop btn-ghost-w btn-xs" id="hexClearBtn">CLEAR</button>
+          </div>
+        </div>
+
+        <div class="hex-legend">
+          <span><i class="leg-dot leg-amber"></i> Mastered Production (5/5)</span>
+          <span><i class="leg-dot leg-cyan"></i> Cloud / Architecture Spec</span>
+          <span><i class="leg-dot leg-dim"></i> Click to Allocate · Right-Click to Refund</span>
+        </div>
+
+        <div class="hex-board-shell">
+          <div class="hex-board" id="hexBoard" role="region" aria-label="Interactive Hexagonal Skill Tree">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04 · METHOD — THE 3D WIRED LATTICE & SCRAMBLE NARRATIVE
+         ====================================================================== -->
+    <section class="w-section method-section" id="method" data-index="04">
+      <div class="w-container">
+        <div class="section-marker">
+          <span class="marker-node"></span>
+          <span class="marker-branch"></span>
+          <span class="marker-box">04</span>
+          <span class="marker-line"></span>
+          <span class="marker-name">METHOD</span>
+        </div>
+
+        <h2 class="section-display scramble-heading" data-text="From raw noise to equilibrium.">From raw noise to equilibrium.</h2>
+        <p class="section-sub">Hover the 3D wired lattice to lift cells, click to lock nodes—lock 8 nodes to trigger a full telemetry shatter pulse.</p>
+
+        <div class="method-grid">
+          <div class="method-acts">
+            <article class="act-card is-active" data-act="0">
+              <span class="act-tag">ACT I · VELOCITY</span>
+              <h3 class="scramble-sub" data-text="Eliminate serial bottlenecks.">Eliminate serial bottlenecks.</h3>
+              <p>Single-threaded loads and bespoke scripts fail at scale. I design configurable, parallel JDBC partitioning and zero-code hydration frameworks that turn 2-hour extracts into 3-minute runs.</p>
+            </article>
+
+            <article class="act-card" data-act="1">
+              <span class="act-tag">ACT II · INTEGRITY</span>
+              <h3 class="scramble-sub" data-text="Governance as architecture.">Governance as architecture.</h3>
+              <p>Speed without trust is noise. Every lakehouse pipeline ships with automated data quality rules, GxP &amp; legal-hold compliance, metadata lineage, and least-privilege AWS IAM built in from day one.</p>
+            </article>
+
+            <article class="act-card" data-act="2">
+              <span class="act-tag">ACT III · EQUILIBRIUM</span>
+              <h3 class="scramble-sub" data-text="Observable, repeatable delivery.">Observable, repeatable delivery.</h3>
+              <p>Infrastructure as Code with CloudFormation, resilient Airflow DAGs, serverless Step Functions, and CloudWatch telemetry keep 27 enterprise apps humming with 3× faster deployments and rapid triage.</p>
+            </article>
+          </div>
+
+          <div class="lattice-frame">
+            <canvas id="latticeCanvas3D" class="lattice-canvas" aria-label="Interactive 3D Wired Lattice"></canvas>
+            <div class="lattice-hud">
+              <span id="latticeCounter">LOCKED NODES: 0 / 8</span>
+              <button type="button" class="hud-mini-btn" id="latticeResetBtn">RESET LATTICE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05 · CONTACT — THE GRAVITATIONAL LENS & DIRECT CHANNELS
+         ====================================================================== -->
+    <section class="w-section contact-section" id="contact" data-index="05">
+      <canvas id="vortexCanvas3D" class="section-bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="w-container">
+        <div class="section-marker">
+          <span class="marker-node"></span>
+          <span class="marker-branch"></span>
+          <span class="marker-box">05</span>
+          <span class="marker-line"></span>
+          <span class="marker-name">CONTACT</span>
+        </div>
+
+        <div class="contact-workshop-grid">
+          <div class="contact-left">
+            <h2 class="section-display">Let's talk<span class="accent-dot">.</span></h2>
+            <p class="section-sub">Open to high-impact Data Engineering roles, cloud lakehouse architecture, and performance optimization challenges.</p>
+
+            <div class="direct-channel-list">
+              <div class="dc-row">
+                <div>
+                  <span class="dc-key">EMAIL</span>
+                  <a href="mailto:chinmaythanekar.work@gmail.com" class="dc-val">chinmaythanekar.work@gmail.com</a>
+                </div>
+                <button type="button" class="dc-action" data-copy="chinmaythanekar.work@gmail.com">COPY</button>
+              </div>
+
+              <div class="dc-row">
+                <div>
+                  <span class="dc-key">PHONE</span>
+                  <a href="tel:+919850778933" class="dc-val">+91-9850778933</a>
+                </div>
+                <button type="button" class="dc-action" data-copy="+91-9850778933">COPY</button>
+              </div>
+
+              <div class="dc-row">
+                <div>
+                  <span class="dc-key">LINKEDIN</span>
+                  <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-val">linkedin.com/in/ChinmayThanekar</a>
+                </div>
+                <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-action">OPEN ↗</a>
+              </div>
+
+              <div class="dc-row">
+                <div>
+                  <span class="dc-key">GITHUB</span>
+                  <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-val">github.com/ChinmayThanekar</a>
+                </div>
+                <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-action">OPEN ↗</a>
+              </div>
+
+              <div class="dc-row">
+                <div>
+                  <span class="dc-key">RESUME</span>
+                  <span class="dc-val">Chinmay_Thanekar_Data_Engineer_Resume.pdf</span>
+                </div>
+                <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="dc-action dc-action-amber" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf">PDF ↓</a>
+              </div>
             </div>
           </div>
 
-          <div class="contact-cards">
-            <div class="contact-item">
-              <div>
-                <span class="c-label">EMAIL</span>
-                <a href="mailto:chinmaythanekar.work@gmail.com" class="c-value">chinmaythanekar.work@gmail.com</a>
+          <div class="contact-right">
+            <form class="workshop-form" id="contactForm">
+              <div class="form-field">
+                <label for="cName">NAME <span class="req">*</span></label>
+                <input id="cName" name="name" type="text" required placeholder="Your name or organization" />
               </div>
-              <button type="button" class="copy-btn" data-copy="chinmaythanekar.work@gmail.com" aria-label="Copy email address">Copy</button>
-            </div>
 
-            <div class="contact-item">
-              <div>
-                <span class="c-label">PHONE</span>
-                <a href="tel:+919850778933" class="c-value">+91-9850778933</a>
+              <div class="form-field">
+                <label for="cEmail">EMAIL <span class="req">*</span></label>
+                <input id="cEmail" name="email" type="email" required placeholder="you@company.com" />
               </div>
-              <button type="button" class="copy-btn" data-copy="+91-9850778933" aria-label="Copy phone number">Copy</button>
-            </div>
 
-            <div class="contact-item">
-              <div>
-                <span class="c-label">LINKEDIN</span>
-                <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="c-value">linkedin.com/in/ChinmayThanekar</a>
+              <div class="form-field">
+                <label>WHAT YOU NEED</label>
+                <div class="chip-group" id="needChips">
+                  <button type="button" class="chip-opt is-selected" data-val="Full-Time Role">Full-Time Role</button>
+                  <button type="button" class="chip-opt" data-val="Lakehouse Architecture">Lakehouse Architecture</button>
+                  <button type="button" class="chip-opt" data-val="Performance Tuning">Performance Tuning</button>
+                  <button type="button" class="chip-opt" data-val="Collaboration">Collaboration</button>
+                </div>
               </div>
-              <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="copy-btn">Open ↗</a>
-            </div>
 
-            <div class="contact-item">
-              <div>
-                <span class="c-label">GITHUB</span>
-                <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="c-value">github.com/ChinmayThanekar</a>
+              <div class="form-field">
+                <label for="cMessage">BRIEF</label>
+                <textarea id="cMessage" name="message" rows="3" placeholder="Tell me about the team, role, or data challenge..."></textarea>
               </div>
-              <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="copy-btn">Open ↗</a>
-            </div>
 
-            <div class="contact-item">
-              <div>
-                <span class="c-label">LOCATION</span>
-                <span class="c-value">Pune, India (IST · UTC+5:30)</span>
-              </div>
-              <span class="c-tag">Onsite · Hybrid · Remote</span>
-            </div>
+              <button type="submit" class="btn-workshop btn-amber form-submit-btn" id="formSubmitBtn">
+                <span>SEND IT THROUGH THE LENS</span>
+                <span>→</span>
+              </button>
+              <p class="form-note">Launches a gravitational lens dispatch &amp; opens your email client pre-addressed to Chinmay.</p>
+            </form>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Chinmay Thanekar · Data Engineer</p>
-      <a href="#top" class="back-top">Back to top ↑</a>
+  <footer class="workshop-footer">
+    <div class="w-container footer-row">
+      <span>© <span id="year"></span> CHINMAY THANEKAR · PUNE, INDIA</span>
+      <span class="footer-hint">HOLD ANYWHERE FOR RADIAL MENU</span>
+      <a href="#start" class="footer-top">00 · RETURN TO TOP ↑</a>
     </div>
   </footer>
+
+  <!-- Hold-Anywhere Radial Navigation Wheel -->
+  <div class="radial-menu" id="radialMenu" hidden aria-hidden="true">
+    <div class="radial-core">CT</div>
+    <a href="#start" class="radial-item" style="--angle: -90deg">00 · START</a>
+    <a href="#work" class="radial-item" style="--angle: -30deg">01 · WORK</a>
+    <a href="#experience" class="radial-item" style="--angle: 30deg">02 · EXP</a>
+    <a href="#stack" class="radial-item" style="--angle: 90deg">03 · STACK</a>
+    <a href="#method" class="radial-item" style="--angle: 150deg">04 · METHOD</a>
+    <a href="#contact" class="radial-item" style="--angle: 210deg">05 · CONTACT</a>
+  </div>
+
+  <!-- Mobile Radial Trigger -->
+  <button type="button" class="mobile-radial-fab" id="mobileRadialBtn" aria-label="Open radial navigation">◎</button>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 

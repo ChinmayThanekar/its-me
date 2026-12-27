@@ -1,322 +1,773 @@
 (() => {
-  const PIPELINE_STAGES = {
-    ingestion: {
-      kicker: 'STAGE 01 // HIGH-THROUGHPUT EXTRACTION & ZERO-CODE HYDRATION',
-      title: 'Parallel JDBC Partitioning & Config-Driven Ingestion',
-      summary:
-        'Ingests structured and semi-structured enterprise data from Oracle, MySQL, SQL Server, REST APIs, and flat files into AWS S3 with parallel retrieval and zero-code client onboarding.',
-      tools: ['PySpark JDBC', 'AWS S3', 'AWS Glue', 'AWS Lambda', 'Step Functions', 'Oracle', 'MySQL', 'SQL Server', 'Python'],
-      outcomes: [
-        '<strong>40× Extraction Speedup:</strong> Cut a 2-million-row Oracle load from 2 hours to 3 minutes via configurable JDBC partitioning.',
-        '<strong>Zero-Code Onboarding:</strong> Built a reusable, config-driven JDBC hydration framework loading Oracle, MySQL, and SQL Server to S3.',
-        '<strong>Event-Driven Automation:</strong> Saved 10–15 hours/week by automating serverless ingestion triggers with Lambda, Step Functions, and Glue.',
-      ],
-    },
-    lakehouse: {
-      kicker: 'STAGE 02 // DISTRIBUTED LAKEHOUSE & TRANSFORMATIONS',
-      title: 'Enterprise Databricks & Delta Lake Processing',
-      summary:
-        'Unifies batch and event-driven ETL/ELT workloads across distributed Spark clusters, enforcing schema consistency, dimensional modeling, and reliable ACID transactions across enterprise domains.',
-      tools: ['Databricks', 'Delta Lake', 'Apache Spark', 'PySpark', 'AWS EMR', 'AWS Glue', 'Informatica PowerCenter', 'Hive / HiveQL', 'Azure'],
-      outcomes: [
-        '<strong>27 Enterprise Applications:</strong> Maintained end-to-end data consistency using Apache Spark on Databricks and Delta Lake.',
-        '<strong>Production Batch Scale:</strong> Delivered 10–20 curated datasets processing 1–5M rows per batch reliably.',
-        '<strong>Multi-Cloud Delivery:</strong> Engineered pipelines spanning AWS and Azure data lakes with standardized transformation layers.',
-      ],
-    },
-    governance: {
-      kicker: 'STAGE 03 // REGULATED COMPLIANCE, ORCHESTRATION & IAC',
-      title: 'GxP Governance, Airflow Orchestration & CI/CD',
-      summary:
-        'Enforces automated data quality validation, least-privilege IAM, metadata lineage, resilient workflow scheduling, and repeatable Infrastructure-as-Code deployments for regulated environments.',
-      tools: ['Apache Airflow', 'AWS IAM (Least-Privilege)', 'Amazon CloudWatch', 'AWS CloudFormation (IaC)', 'CI/CD Pipelines', 'Automated DQ Rules', 'GxP / Legal Hold'],
-      outcomes: [
-        '<strong>Regulated Compliance:</strong> Met GxP, legal-hold, and retention controls across 10–20 regulated pipelines.',
-        '<strong>20% Less Manual Intervention:</strong> Orchestrated Airflow DAGs with retries, dependency graphs, and proactive alerting.',
-        '<strong>3× Faster Delivery &amp; Triage:</strong> Cut releases 90m → 30m via CloudFormation CI/CD and incident diagnosis 60–90m → 20–30m via CloudWatch &amp; lineage.',
-      ],
-    },
-    warehouse: {
-      kicker: 'STAGE 04 // ANALYTICS SERVING & QUERY OPTIMIZATION',
-      title: 'Tuned Cloud Warehouses & Curated Analytics Delivery',
-      summary:
-        'Serves curated, analytics-ready dimensional models to downstream business intelligence and operational consumers with deeply tuned SQL and warehouse execution plans.',
-      tools: ['Amazon Redshift', 'Redshift Spectrum', 'Amazon Athena', 'Glue Data Catalog', 'PostgreSQL', 'Teradata', 'Execution-Plan Tuning'],
-      outcomes: [
-        '<strong>30–50% Faster Queries:</strong> Tuned complex SQL and stored procedures across Redshift, Oracle, MySQL, and SQL Server.',
-        '<strong>10–20 Analytics Datasets:</strong> Reliably powered 3–5 downstream enterprise consumers with clean SLA adherence.',
-        '<strong>Federated Querying:</strong> Enabled seamless querying across lake and warehouse tiers using Redshift Spectrum and Athena.',
-      ],
-    },
-  };
+  /* ==========================================================================
+     1. PROCEDURAL WEB AUDIO SYNTHESIZER (OPT-IN VIA HEADER TOGGLE)
+     ========================================================================== */
+  let audioCtx = null;
+  let audioEnabled = false;
+  const audioToggle = document.getElementById('audioToggle');
 
-  const CASE_STUDIES = [
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playSfx(type = 'tick') {
+    if (!audioEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'tick') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.045);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } else if (type === 'flip') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.14);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    } else if (type === 'hex') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420 + Math.random() * 260, now);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now);
+      osc.stop(now + 0.075);
+    } else if (type === 'lock') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    } else if (type === 'shatter' || type === 'vortex') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(type === 'vortex' ? 140 : 480, now);
+      osc.frequency.exponentialRampToValueAtTime(type === 'vortex' ? 520 : 65, now + 0.35);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    }
+  }
+
+  if (audioToggle) {
+    audioToggle.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      audioToggle.setAttribute('aria-pressed', String(audioEnabled));
+      if (audioEnabled) {
+        ensureAudio();
+        playSfx('flip');
+        showToast('Web Audio Synth: ONLINE');
+      } else {
+        showToast('Web Audio Synth: MUTED');
+      }
+    });
+  }
+
+  window.addEventListener('workshop:sfx', (e) => {
+    playSfx(e.detail?.type || 'tick');
+  });
+
+  /* ==========================================================================
+     2. DARK / LIGHT WORKSHOP THEME TOGGLE
+     ========================================================================== */
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isLight = root.getAttribute('data-theme') === 'light';
+      const next = isLight ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      themeToggle.setAttribute('aria-pressed', String(next === 'light'));
+      playSfx('tick');
+      showToast(next === 'light' ? 'Workshop: Daylight Mode' : 'Workshop: Night Mode');
+    });
+  }
+
+  /* ==========================================================================
+     3. CONDUCTOR CABLE PULSE & RIGHT-EDGE SECTION RAIL
+     ========================================================================== */
+  const conductorPulse = document.getElementById('conductorPulse');
+  const railItems = document.querySelectorAll('#sectionRail .rail-item');
+  const sections = document.querySelectorAll('.w-section');
+
+  function updateScrollChrome() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+    if (conductorPulse) {
+      const y = 70 + progress * (window.innerHeight - 140);
+      conductorPulse.style.transform = `translateY(${y.toFixed(1)}px)`;
+    }
+
+    let currentId = 'start';
+    sections.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.42) {
+        currentId = sec.id;
+      }
+    });
+
+    railItems.forEach((item) => {
+      item.classList.toggle('is-active', item.dataset.section === currentId);
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollChrome, { passive: true });
+  window.addEventListener('resize', updateScrollChrome);
+  updateScrollChrome();
+
+  /* ==========================================================================
+     4. MACHINE 01: 3D MAGNETIC RING CAROUSEL (DRAG + INERTIA + FLIP)
+     ========================================================================== */
+  const WORK_ITEMS = [
     {
-      category: 'performance',
-      categoryLabel: 'Performance Optimization',
-      metric: '40× Faster (2h → 3m)',
+      num: '001',
+      year: '2025',
+      disc: 'performance',
+      cat: 'PERFORMANCE · PYSPARK JDBC',
+      metric: '40×',
       title: 'Distributed Oracle Extraction Optimization',
-      challenge: 'A single-threaded 2-million-row Oracle extraction took 2 hours per run, straining downstream SLAs.',
-      solution: 'Redesigned ingestion with configurable JDBC partitioning in PySpark for balanced parallel retrieval.',
-      impact: 'Cut total extraction runtime from 2 hours to 3 minutes (40× improvement) and stabilized daily SLA compliance.',
+      summary: 'Transformed a 2-hour 2M-row Oracle load into a 3-minute parallel PySpark extraction.',
+      problem: 'Single-threaded JDBC retrieval of a 2-million-row Oracle dataset took 2 hours per run, jeopardizing downstream SLAs.',
+      approach: 'Engineered configurable JDBC partitioning in PySpark to parallelize extraction evenly across Spark executors into AWS S3.',
+      result: 'Cut extraction time from 2 hours to 3 minutes (40× speedup) and stabilized daily SLA compliance.',
       tags: ['PySpark', 'JDBC Partitioning', 'Oracle', 'AWS S3'],
     },
     {
-      category: 'lakehouse',
-      categoryLabel: 'Lakehouse & ETL',
-      metric: '27 Enterprise Apps',
+      num: '002',
+      year: '2025',
+      disc: 'lakehouse',
+      cat: 'LAKEHOUSE · DATABRICKS',
+      metric: '27 APPS',
       title: 'Enterprise Lakehouse on Databricks & Delta Lake',
-      challenge: 'Fragmented enterprise data sources risked schema drift and inconsistent reporting across 27 applications.',
-      solution: 'Architected and scaled distributed Apache Spark pipelines on Databricks & Delta Lake alongside AWS EMR/Glue batch ETL.',
-      impact: 'Maintained consistent ACID lakehouse tables across 27 apps and delivered 10–20 curated datasets (1–5M rows/batch).',
+      summary: 'Scaled distributed Apache Spark pipelines maintaining ACID consistency across 27 enterprise apps.',
+      problem: 'Fragmented enterprise systems risked schema drift and inconsistent analytical views across 27 applications.',
+      approach: 'Designed and scaled unified Databricks & Delta Lake pipelines alongside AWS EMR/Glue batch ETL across AWS & Azure.',
+      result: 'Maintained enterprise-wide consistency and delivered 10–20 curated analytics datasets (1–5M rows/batch) to 3–5 consumers.',
       tags: ['Databricks', 'Delta Lake', 'Apache Spark', 'AWS EMR', 'AWS Glue'],
     },
     {
-      category: 'lakehouse',
-      categoryLabel: 'Lakehouse & ETL',
-      metric: 'Zero-Code Onboarding',
-      title: 'Reusable Configuration-Driven JDBC Hydration Framework',
-      challenge: 'Each new client database onboarding previously required custom boilerplate ingestion scripts and testing cycles.',
-      solution: 'Engineered a metadata- and configuration-driven JDBC ingestion framework supporting Oracle, MySQL, and SQL Server into AWS S3.',
-      impact: 'Enabled multiple client onboarding projects to ingest relational sources into S3 with zero code changes.',
-      tags: ['Python', 'PySpark', 'JDBC', 'AWS S3', 'Oracle / MySQL / SQL Server'],
+      num: '003',
+      year: '2024',
+      disc: 'lakehouse',
+      cat: 'FRAMEWORK · ZERO-CODE ETL',
+      metric: '0 CODE',
+      title: 'Reusable Config-Driven JDBC Hydration Framework',
+      summary: 'Metadata-driven ingestion engine onboarding Oracle, MySQL & SQL Server into S3 with zero code changes.',
+      problem: 'Every new client database onboarding previously required bespoke ingestion code and repetitive QA cycles.',
+      approach: 'Architected a reusable, configuration-driven JDBC hydration framework abstracting connectors, partitioning, and target schemas.',
+      result: 'Accelerated multi-client onboarding into AWS S3 with zero per-client code changes.',
+      tags: ['Python', 'PySpark', 'AWS S3', 'Oracle / MySQL / SQL Server'],
     },
     {
-      category: 'performance',
-      categoryLabel: 'Performance Optimization',
-      metric: '30–50% Faster SQL',
-      title: 'Enterprise Warehouse & SQL Execution-Plan Tuning',
-      challenge: 'Heavy analytical queries and stored procedures were causing warehouse contention and slow reporting refreshes.',
-      solution: 'Conducted deep execution-plan analysis and refactored complex SQL and stored procedures across Redshift, Oracle, MySQL, and SQL Server.',
-      impact: 'Reduced enterprise query runtimes by 30–50% across multi-engine warehouse workloads.',
-      tags: ['Amazon Redshift', 'SQL', 'Oracle', 'SQL Server', 'Query Tuning'],
+      num: '004',
+      year: '2024',
+      disc: 'performance',
+      cat: 'WAREHOUSE · SQL TUNING',
+      metric: '30–50%',
+      title: 'Enterprise SQL & Redshift Execution-Plan Tuning',
+      summary: 'Cut enterprise warehouse query runtimes by 30–50% across Redshift, Oracle, MySQL & SQL Server.',
+      problem: 'Heavy analytical queries and legacy stored procedures caused warehouse bottlenecks and delayed reporting.',
+      approach: 'Analyzed execution plans, redesigned join strategies, partitioning, and refactored complex SQL & stored procedures.',
+      result: 'Achieved 30–50% faster query runtimes across multi-engine enterprise data warehouse workloads.',
+      tags: ['Amazon Redshift', 'SQL', 'Oracle', 'SQL Server', 'Execution Plans'],
     },
     {
-      category: 'governance',
-      categoryLabel: 'Governance & DevOps',
-      metric: '10–20 Regulated Pipelines',
-      title: 'GxP Compliance, Automated DQ & Least-Privilege IAM',
-      challenge: 'Regulated workloads required strict GxP auditability, legal-hold enforcement, retention rules, and airtight cloud security.',
-      solution: 'Implemented data governance frameworks, automated data quality validation rules, metadata/lineage tracking, and least-privilege AWS IAM policies.',
-      impact: 'Achieved full GxP, legal-hold, and retention compliance across 10–20 pipelines while cutting diagnosis time 60–90m → 20–30m.',
-      tags: ['GxP Compliance', 'AWS IAM', 'CloudWatch', 'Data Quality', 'Lineage'],
+      num: '005',
+      year: '2025',
+      disc: 'governance',
+      cat: 'GOVERNANCE · GXP & IAM',
+      metric: '10–20 GXP',
+      title: 'Regulated GxP Governance & Least-Privilege IAM',
+      summary: 'Automated DQ rules, legal-hold, retention, lineage & least-privilege IAM across regulated pipelines.',
+      problem: 'Regulated workloads demanded airtight GxP auditability, legal-hold enforcement, and fast root-cause debugging.',
+      approach: 'Built automated data quality validation, CloudWatch lineage/alerting, and least-privilege IAM across Lambda, Glue & EMR.',
+      result: 'Full GxP compliance across 10–20 regulated pipelines and diagnosis time cut from 60–90m to 20–30m.',
+      tags: ['GxP Compliance', 'AWS IAM', 'CloudWatch', 'Automated DQ', 'Lineage'],
     },
     {
-      category: 'governance',
-      categoryLabel: 'Governance & DevOps',
-      metric: '10–15 hrs/wk Saved · 3× CI/CD',
-      title: 'Serverless AWS Automation, Airflow & CloudFormation IaC',
-      challenge: 'Manual ETL triggers, ad-hoc deployments (90 min), and fragile job dependencies slowed delivery and increased operational toil.',
-      solution: 'Automated event-driven workflows with Lambda, Step Functions & Glue; orchestrated DAGs in Airflow; codified AWS infra in CloudFormation + CI/CD.',
-      impact: 'Saved 10–15 hours/week, reduced manual intervention by 20%, and cut release deployment time from 90 minutes to 30 minutes.',
+      num: '006',
+      year: '2025',
+      disc: 'governance',
+      cat: 'DEVOPS · SERVERLESS & IAC',
+      metric: '10–15h/wk',
+      title: 'Serverless AWS Automation, Airflow & CloudFormation',
+      summary: 'Automated event-driven ETL saving 10–15 hrs/wk and cut CI/CD releases from 90m to 30m.',
+      problem: 'Manual pipeline runs, 90-minute deployments, and fragile dependencies created high operational toil.',
+      approach: 'Orchestrated resilient Airflow DAGs (retries/alerts), automated serverless flows with Lambda & Step Functions, and codified infra in CloudFormation.',
+      result: 'Saved 10–15 hrs/week, reduced manual intervention by 20%, and sped up deployments 3× (90m → 30m).',
       tags: ['AWS Lambda', 'Step Functions', 'Apache Airflow', 'CloudFormation', 'CI/CD'],
     },
-  ];
-
-  const SKILL_DOMAINS = [
     {
-      id: 'aws',
-      title: 'AWS Cloud & Lakehouse',
-      skills: [
-        'Databricks', 'Delta Lake', 'Amazon S3', 'AWS Glue (Jobs, Catalog, Crawlers)',
-        'AWS EMR', 'Amazon Redshift', 'Redshift Spectrum', 'Amazon Athena',
-        'AWS Lambda', 'AWS Step Functions', 'Amazon EC2', 'AWS IAM',
-        'Amazon CloudWatch', 'AWS CloudFormation (IaC)', 'Azure', 'GCP',
-      ],
-    },
-    {
-      id: 'bigdata',
-      title: 'Big Data & Languages',
-      skills: [
-        'Apache Spark', 'PySpark', 'Python', 'SQL', 'Apache Hive',
-        'HiveQL', 'Hadoop', 'Unix Scripting (Bash)',
-      ],
-    },
-    {
-      id: 'architecture',
-      title: 'Architecture & Modeling',
-      skills: [
-        'ETL / ELT Pipelines', 'Batch & Event-Driven Workflows', 'Data Lakes',
-        'Data Warehouses', 'Lakehouse Architectures', 'Dimensional Modeling',
-        'Reusable JDBC Ingestion Frameworks', 'Data Partitioning', 'Query Optimization',
-      ],
-    },
-    {
-      id: 'governance',
-      title: 'Governance & Observability',
-      skills: [
-        'Data Governance Frameworks', 'Automated Data Quality Validation',
-        'Metadata & Lineage Tracking', 'Least-Privilege IAM',
-        'GxP Regulated Compliance', 'Legal Hold & Retention',
-        'CloudWatch Monitoring & Alerting',
-      ],
-    },
-    {
-      id: 'devops',
-      title: 'Orchestration, DBs & DevOps',
-      skills: [
-        'Apache Airflow', 'Informatica PowerCenter', 'Amazon Redshift',
-        'Oracle', 'MySQL', 'SQL Server', 'PostgreSQL', 'Teradata',
-        'Git', 'CI/CD Pipelines', 'CloudFormation (IaC)', 'JIRA', 'Agile / Onsite-Offshore Delivery',
-      ],
+      num: '007',
+      year: '2023',
+      disc: 'research',
+      cat: 'PUBLICATION · GOOGLE SCHOLAR',
+      metric: '60 CITES',
+      title: 'Face Recognition-Based Attendance System',
+      summary: 'Peer-reviewed computer vision research paper published April 2023, cited 60 times on Google Scholar.',
+      problem: 'Manual attendance tracking is error-prone and time-consuming across academic and institutional environments.',
+      approach: 'Designed and published an automated computer vision face-recognition attendance pipeline with real-time identity matching.',
+      result: 'Published April 2023 and recognized across the academic community with 60 Google Scholar citations.',
+      tags: ['Computer Vision', 'Python', 'Published April 2023', '60 Citations'],
     },
   ];
 
-  // Render Pipeline Inspector
-  const inspectorEl = document.getElementById('pipelineInspector');
-  const stageButtons = document.querySelectorAll('.stage-node');
+  const ringCarousel = document.getElementById('ringCarousel');
+  const ringStage = document.getElementById('ringStage');
+  const ringCounter = document.getElementById('ringCounter');
+  const discButtons = document.querySelectorAll('#disciplineFilters .disc-btn');
+  const btnPrev = document.getElementById('ringPrev');
+  const btnNext = document.getElementById('ringNext');
 
-  function renderStage(stageKey) {
-    const stage = PIPELINE_STAGES[stageKey];
-    if (!stage || !inspectorEl) return;
+  let activeItems = [...WORK_ITEMS];
+  let ringAngle = 0; // continuous index float
+  let targetAngle = 0;
+  let velocity = 0;
+  let isDraggingRing = false;
+  let dragStartX = 0;
+  let lastDragX = 0;
+  let dragDistance = 0;
 
-    inspectorEl.innerHTML = `
-      <div class="inspector-main">
-        <span class="inspector-kicker">${stage.kicker}</span>
-        <h3>${stage.title}</h3>
-        <p>${stage.summary}</p>
-        <div class="inspector-tags">
-          ${stage.tools.map((tool) => `<span class="tech-chip">${tool}</span>`).join('')}
+  function renderRingCards() {
+    if (!ringCarousel) return;
+    ringCarousel.innerHTML = activeItems
+      .map(
+        (item, idx) => `
+      <div class="ring-card-wrap" data-idx="${idx}">
+        <div class="ring-card-inner">
+          <div class="ring-face ring-front">
+            <div class="rc-top">
+              <span class="rc-num">${item.num}</span>
+              <span>${item.year}</span>
+            </div>
+            <div class="rc-metric-hero">${item.metric}</div>
+            <div class="rc-cat">${item.cat}</div>
+            <h3>${item.title}</h3>
+            <p class="rc-summary">${item.summary}</p>
+            <div class="rc-tags">
+              ${item.tags.map((t) => `<span class="rc-tag">${t}</span>`).join('')}
+            </div>
+            <button type="button" class="flip-btn" data-flip="1">TURN OVER ↻</button>
+          </div>
+          <div class="ring-face ring-back">
+            <div class="rc-top">
+              <span class="rc-num">${item.num} // DOSSIER</span>
+              <span>${item.year}</span>
+            </div>
+            <div class="back-block"><strong>PROBLEM</strong>${item.problem}</div>
+            <div class="back-block"><strong>APPROACH</strong>${item.approach}</div>
+            <div class="back-block"><strong>RESULT</strong>${item.result}</div>
+            <button type="button" class="flip-btn" data-flip="1" style="margin-top:auto;">BACK TO FRONT ↺</button>
+          </div>
         </div>
       </div>
-      <div class="inspector-outcomes">
-        <h4>Verified Production Impact</h4>
-        <ul>
-          ${stage.outcomes.map((item) => `<li>${item}</li>`).join('')}
-        </ul>
+    `
+      )
+      .join('');
+
+    ringCarousel.querySelectorAll('.ring-card-wrap').forEach((cardEl) => {
+      cardEl.addEventListener('click', (e) => {
+        if (dragDistance > 8) return;
+        const idx = Number(cardEl.dataset.idx);
+        const flipTrigger = e.target.closest('[data-flip]');
+        if (flipTrigger && cardEl.classList.contains('is-front')) {
+          cardEl.classList.toggle('is-flipped');
+          playSfx('flip');
+          return;
+        }
+        // Center clicked side card
+        const n = activeItems.length;
+        const curMod = ((Math.round(targetAngle) % n) + n) % n;
+        let diff = idx - curMod;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        if (diff !== 0) {
+          targetAngle = Math.round(targetAngle) + diff;
+          playSfx('tick');
+        }
+      });
+    });
+
+    ringAngle = 0;
+    targetAngle = 0;
+    velocity = 0;
+    layoutRing();
+  }
+
+  function layoutRing() {
+    if (!ringCarousel) return;
+    const cards = ringCarousel.querySelectorAll('.ring-card-wrap');
+    const n = cards.length;
+    if (n === 0) return;
+
+    const radius = window.innerWidth < 680 ? 290 : Math.min(480, Math.max(330, n * 64));
+    const stepRad = (Math.PI * 2) / Math.max(n, 3);
+    const frontIdx = ((Math.round(ringAngle) % n) + n) % n;
+
+    cards.forEach((card, i) => {
+      let delta = i - ringAngle;
+      // Shortest wrap around ring
+      delta = ((delta + n * 100 + n / 2) % n) - n / 2;
+
+      const theta = delta * stepRad;
+      const x = Math.sin(theta) * radius;
+      const z = (Math.cos(theta) - 1) * (radius * 0.78);
+      const rotY = -theta * (180 / Math.PI) * 0.72;
+      const isFront = i === frontIdx && Math.abs(delta) < 0.45;
+      const opacity = Math.max(0.16, Math.cos(theta) * 0.65 + 0.42);
+
+      card.style.transform = `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg)`;
+      card.style.opacity = isFront ? '1' : opacity.toFixed(2);
+      card.style.zIndex = String(Math.round(100 + z));
+      card.classList.toggle('is-front', isFront);
+      if (!isFront) card.classList.remove('is-flipped');
+    });
+
+    if (ringCounter) {
+      ringCounter.textContent = `${frontIdx + 1} OF ${n}`;
+    }
+  }
+
+  function tickRing() {
+    requestAnimationFrame(tickRing);
+    if (!isDraggingRing) {
+      ringAngle += velocity;
+      velocity *= 0.9;
+      if (Math.abs(velocity) < 0.002) {
+        velocity = 0;
+        const diff = targetAngle - ringAngle;
+        ringAngle += diff * 0.14;
+      } else {
+        targetAngle = Math.round(ringAngle);
+      }
+    }
+    layoutRing();
+  }
+  tickRing();
+
+  if (ringStage) {
+    ringStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      isDraggingRing = true;
+      dragStartX = e.clientX;
+      lastDragX = e.clientX;
+      dragDistance = 0;
+      velocity = 0;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDraggingRing) return;
+      const dx = e.clientX - lastDragX;
+      dragDistance += Math.abs(dx);
+      lastDragX = e.clientX;
+      const deltaIdx = -dx / 220;
+      ringAngle += deltaIdx;
+      velocity = deltaIdx * 0.65;
+      targetAngle = Math.round(ringAngle);
+      window.dispatchEvent(new CustomEvent('workshop:ringVelocity', { detail: { velocity: dx } }));
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDraggingRing) return;
+      isDraggingRing = false;
+      targetAngle = Math.round(ringAngle + velocity * 3.5);
+    });
+  }
+
+  if (btnPrev) {
+    btnPrev.addEventListener('click', () => {
+      targetAngle = Math.round(targetAngle) - 1;
+      playSfx('tick');
+    });
+  }
+
+  if (btnNext) {
+    btnNext.addEventListener('click', () => {
+      targetAngle = Math.round(targetAngle) + 1;
+      playSfx('tick');
+    });
+  }
+
+  discButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      discButtons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const d = btn.dataset.disc;
+      activeItems = d === 'all' ? [...WORK_ITEMS] : WORK_ITEMS.filter((w) => w.disc === d);
+      playSfx('tick');
+      renderRingCards();
+    });
+  });
+
+  renderRingCards();
+
+  /* ==========================================================================
+     5. MACHINE 03: INTERACTIVE 6-SECTOR HEX SKILL BOARD
+     ========================================================================== */
+  const HEX_SECTORS = [
+    {
+      code: '01 · AWS',
+      skills: [
+        { name: 'AWS S3', max: 5, target: 5 },
+        { name: 'AWS Glue', max: 5, target: 5 },
+        { name: 'AWS EMR', max: 5, target: 5 },
+        { name: 'AWS Lambda', max: 5, target: 5 },
+        { name: 'Step Funcs', max: 5, target: 5, cyan: true },
+        { name: 'CloudForm', max: 5, target: 5, cyan: true },
+      ],
+    },
+    {
+      code: '02 · LAKE',
+      skills: [
+        { name: 'Databricks', max: 5, target: 5, cyan: true },
+        { name: 'Delta Lake', max: 5, target: 5, cyan: true },
+        { name: 'Data Lakes', max: 5, target: 5 },
+        { name: 'Lakehouse', max: 5, target: 5 },
+        { name: 'Azure', max: 5, target: 4 },
+        { name: 'GCP', max: 5, target: 4 },
+      ],
+    },
+    {
+      code: '03 · SPARK',
+      skills: [
+        { name: 'PySpark', max: 5, target: 5 },
+        { name: 'Spark', max: 5, target: 5 },
+        { name: 'Python', max: 5, target: 5 },
+        { name: 'SQL', max: 5, target: 5 },
+        { name: 'Hive / QL', max: 5, target: 4 },
+        { name: 'Bash / Unix', max: 5, target: 4 },
+      ],
+    },
+    {
+      code: '04 · GOV',
+      skills: [
+        { name: 'GxP Comp.', max: 5, target: 5, cyan: true },
+        { name: 'Auto DQ', max: 5, target: 5 },
+        { name: 'Lineage', max: 5, target: 5 },
+        { name: 'AWS IAM', max: 5, target: 5 },
+        { name: 'Legal Hold', max: 5, target: 5 },
+        { name: 'CloudWatch', max: 5, target: 5 },
+      ],
+    },
+    {
+      code: '05 · OPS',
+      skills: [
+        { name: 'Airflow', max: 5, target: 5, cyan: true },
+        { name: 'Informatica', max: 5, target: 4 },
+        { name: 'CI / CD', max: 5, target: 5 },
+        { name: 'Git', max: 5, target: 5 },
+        { name: 'JIRA / Agile', max: 5, target: 5 },
+        { name: 'JDBC Frame', max: 5, target: 5 },
+      ],
+    },
+    {
+      code: '06 · DB',
+      skills: [
+        { name: 'Redshift', max: 5, target: 5 },
+        { name: 'Athena', max: 5, target: 5 },
+        { name: 'Oracle', max: 5, target: 5 },
+        { name: 'SQL Server', max: 5, target: 5 },
+        { name: 'PostgreSQL', max: 5, target: 4 },
+        { name: 'MySQL / TD', max: 5, target: 4 },
+      ],
+    },
+  ];
+
+  const hexBoard = document.getElementById('hexBoard');
+  const skillPointsVal = document.getElementById('skillPointsVal');
+  const hexReplayBtn = document.getElementById('hexReplayBtn');
+  const hexClearBtn = document.getElementById('hexClearBtn');
+
+  const TOTAL_POOL = 180;
+  let skillState = HEX_SECTORS.map((s) => s.skills.map(() => 0));
+  let cascadeTimer = null;
+
+  function calcRemainingPool() {
+    let spent = 0;
+    skillState.forEach((sec) => sec.forEach((v) => { spent += v; }));
+    return Math.max(0, TOTAL_POOL - spent);
+  }
+
+  function renderHexBoard() {
+    if (!hexBoard) return;
+    if (skillPointsVal) skillPointsVal.textContent = String(calcRemainingPool());
+
+    hexBoard.innerHTML = `
+      <div class="hex-center-wrap">
+        <button type="button" class="hex-core-btn" id="loadSkillsCore">
+          <span>LOAD</span>
+          <span>SKILLS</span>
+        </button>
+      </div>
+      <div class="hex-sectors-grid">
+        ${HEX_SECTORS.map(
+          (sec, sIdx) => `
+          <div class="hex-sector">
+            <div class="sector-head">
+              <span>${sec.code}</span>
+              <span>${skillState[sIdx].reduce((a, b) => a + b, 0)} / ${sec.skills.length * 5}</span>
+            </div>
+            <div class="hex-cells">
+              ${sec.skills
+                .map((sk, kIdx) => {
+                  const lvl = skillState[sIdx][kIdx];
+                  const isMastered = lvl >= sk.max;
+                  return `
+                    <button type="button"
+                      class="hex-cell ${sk.cyan ? 'is-cyan' : ''} ${isMastered ? 'is-mastered' : ''}"
+                      data-s="${sIdx}" data-k="${kIdx}"
+                      title="Left-click to allocate · Right-click to refund">
+                      <span class="hex-name">${sk.name}</span>
+                      <span class="hex-lvl">${isMastered ? '★ ' : ''}${lvl}/${sk.max}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `
+        ).join('')}
       </div>
     `;
+
+    const coreBtn = document.getElementById('loadSkillsCore');
+    if (coreBtn) coreBtn.addEventListener('click', runHexCascade);
+
+    hexBoard.querySelectorAll('.hex-cell').forEach((cell) => {
+      cell.addEventListener('click', () => {
+        const s = Number(cell.dataset.s);
+        const k = Number(cell.dataset.k);
+        if (skillState[s][k] < HEX_SECTORS[s].skills[k].max && calcRemainingPool() > 0) {
+          skillState[s][k] += 1;
+          playSfx('hex');
+          renderHexBoard();
+        }
+      });
+
+      cell.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        const s = Number(cell.dataset.s);
+        const k = Number(cell.dataset.k);
+        if (skillState[s][k] > 0) {
+          skillState[s][k] -= 1;
+          playSfx('tick');
+          renderHexBoard();
+        }
+      });
+    });
   }
 
-  function setActiveStageUI(stageKey) {
-    stageButtons.forEach((b) => {
-      const isMatch = b.dataset.stage === stageKey;
-      b.classList.toggle('is-active', isMatch);
-      b.setAttribute('aria-selected', String(isMatch));
-    });
-    renderStage(stageKey);
+  function clearHexBoard() {
+    clearInterval(cascadeTimer);
+    skillState = HEX_SECTORS.map((s) => s.skills.map(() => 0));
+    renderHexBoard();
   }
 
-  stageButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const stageKey = btn.dataset.stage;
-      setActiveStageUI(stageKey);
-      window.dispatchEvent(new CustomEvent('lakehouse:selectStage', { detail: { stage: stageKey } }));
+  function runHexCascade() {
+    clearHexBoard();
+    const queue = [];
+    HEX_SECTORS.forEach((sec, sIdx) => {
+      sec.skills.forEach((sk, kIdx) => {
+        queue.push({ sIdx, kIdx, target: sk.target });
+      });
     });
+
+    let ptr = 0;
+    cascadeTimer = setInterval(() => {
+      if (ptr >= queue.length) {
+        clearInterval(cascadeTimer);
+        return;
+      }
+      const item = queue[ptr++];
+      skillState[item.sIdx][item.kIdx] = item.target;
+      if (ptr % 3 === 0) playSfx('hex');
+      renderHexBoard();
+    }, 28);
+  }
+
+  if (hexReplayBtn) hexReplayBtn.addEventListener('click', runHexCascade);
+  if (hexClearBtn) hexClearBtn.addEventListener('click', clearHexBoard);
+
+  renderHexBoard();
+
+  // Auto-cascade once when user scrolls to Stack section
+  const stackSec = document.getElementById('stack');
+  if (stackSec && 'IntersectionObserver' in window) {
+    let cascadedOnce = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !cascadedOnce) {
+          cascadedOnce = true;
+          runHexCascade();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(stackSec);
+  }
+
+  /* ==========================================================================
+     6. CHARACTER-SCRAMBLE DECODING IN 04 · METHOD
+     ========================================================================== */
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/#';
+  function scrambleElement(el) {
+    const final = el.dataset.text || el.textContent;
+    let iter = 0;
+    const id = setInterval(() => {
+      el.textContent = final
+        .split('')
+        .map((ch, idx) => {
+          if (ch === ' ') return ' ';
+          if (idx < iter) return final[idx];
+          return CHARS[Math.floor(Math.random() * CHARS.length)];
+        })
+        .join('');
+      iter += 0.9;
+      if (iter >= final.length) {
+        el.textContent = final;
+        clearInterval(id);
+      }
+    }, 26);
+  }
+
+  const methodSec = document.getElementById('method');
+  if (methodSec && 'IntersectionObserver' in window) {
+    let decoded = false;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !decoded) {
+          decoded = true;
+          methodSec.querySelectorAll('.scramble-heading, .scramble-sub').forEach(scrambleElement);
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(methodSec);
+  }
+
+  /* ==========================================================================
+     7. HOLD-ANYWHERE RADIAL NAVIGATION WHEEL
+     ========================================================================== */
+  const radialMenu = document.getElementById('radialMenu');
+  const mobileRadialBtn = document.getElementById('mobileRadialBtn');
+  let holdTimer = null;
+
+  function openRadial(x, y) {
+    if (!radialMenu) return;
+    const clampedX = Math.max(130, Math.min(window.innerWidth - 130, x));
+    const clampedY = Math.max(130, Math.min(window.innerHeight - 130, y));
+    radialMenu.style.left = `${clampedX}px`;
+    radialMenu.style.top = `${clampedY}px`;
+    radialMenu.hidden = false;
+    radialMenu.setAttribute('aria-hidden', 'false');
+    playSfx('flip');
+  }
+
+  function closeRadial() {
+    if (!radialMenu) return;
+    radialMenu.hidden = true;
+    radialMenu.setAttribute('aria-hidden', 'true');
+  }
+
+  window.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    if (e.target.closest('a, button, input, textarea, .ring-stage, .lattice-canvas, .radial-menu')) return;
+    holdTimer = setTimeout(() => {
+      openRadial(e.clientX, e.clientY);
+    }, 380);
   });
 
-  window.addEventListener('lakehouse:nodeClicked', (e) => {
-    const stageKey = e.detail?.stage;
-    if (stageKey) {
-      setActiveStageUI(stageKey);
+  window.addEventListener('pointerup', () => clearTimeout(holdTimer));
+  window.addEventListener('pointermove', () => clearTimeout(holdTimer));
+
+  if (radialMenu) {
+    radialMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        closeRadial();
+        playSfx('tick');
+      });
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeRadial();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (radialMenu && !radialMenu.hidden && !e.target.closest('.radial-menu') && !e.target.closest('#mobileRadialBtn')) {
+      closeRadial();
     }
   });
 
-  renderStage('ingestion');
-
-  // Render Case Studies
-  const caseGrid = document.getElementById('caseGrid');
-  const caseFilterButtons = document.querySelectorAll('.filter-bar .filter-pill');
-
-  function renderCases(filter = 'all') {
-    if (!caseGrid) return;
-    const filtered = filter === 'all'
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((c) => c.category === filter);
-
-    caseGrid.innerHTML = filtered
-      .map(
-        (c) => `
-      <article class="case-card">
-        <div class="case-top">
-          <span class="case-cat">${c.categoryLabel}</span>
-          <span class="case-metric">${c.metric}</span>
-        </div>
-        <h3>${c.title}</h3>
-        <div class="case-block"><strong>Challenge:</strong> ${c.challenge}</div>
-        <div class="case-block"><strong>Solution:</strong> ${c.solution}</div>
-        <div class="case-impact">${c.impact}</div>
-        <div class="case-tags">
-          ${c.tags.map((t) => `<span class="tech-chip">${t}</span>`).join('')}
-        </div>
-      </article>
-    `
-      )
-      .join('');
-  }
-
-  caseFilterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      caseFilterButtons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      renderCases(btn.dataset.filter);
+  if (mobileRadialBtn) {
+    mobileRadialBtn.addEventListener('click', () => {
+      if (radialMenu && !radialMenu.hidden) {
+        closeRadial();
+      } else {
+        openRadial(window.innerWidth / 2, window.innerHeight / 2);
+      }
     });
-  });
-  renderCases('all');
-
-  // Render Skills Matrix with domain filter + instant search
-  const skillsGrid = document.getElementById('skillsGrid');
-  const skillTabs = document.querySelectorAll('#skillTabs .filter-pill');
-  const skillSearch = document.getElementById('skillSearch');
-  let activeDomain = 'all';
-  let searchQuery = '';
-
-  function renderSkills() {
-    if (!skillsGrid) return;
-    const query = searchQuery.trim().toLowerCase();
-
-    const groups = SKILL_DOMAINS.filter((d) => activeDomain === 'all' || d.id === activeDomain)
-      .map((d) => ({
-        ...d,
-        matched: query
-          ? d.skills.filter((s) => s.toLowerCase().includes(query) || d.title.toLowerCase().includes(query))
-          : d.skills,
-      }))
-      .filter((d) => d.matched.length > 0);
-
-    if (groups.length === 0) {
-      skillsGrid.innerHTML = `<div class="skills-empty">No matching skills found for "<strong>${searchQuery.replace(/[<>&"]/g, '')}</strong>". Try searching for AWS, Spark, SQL, Airflow, or Redshift.</div>`;
-      return;
-    }
-
-    skillsGrid.innerHTML = groups
-      .map(
-        (g) => `
-      <article class="skill-group-card">
-        <div class="skill-group-head">
-          <h3>${g.title}</h3>
-          <span class="skill-count">${g.matched.length}</span>
-        </div>
-        <div class="skill-chip-list">
-          ${g.matched.map((s) => `<span class="skill-chip">${s}</span>`).join('')}
-        </div>
-      </article>
-    `
-      )
-      .join('');
   }
 
-  skillTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      skillTabs.forEach((t) => t.classList.remove('is-active'));
-      tab.classList.add('is-active');
-      activeDomain = tab.dataset.domain;
-      renderSkills();
+  /* ==========================================================================
+     8. CONTACT FORM GRAVITATIONAL LENS DISPATCH & COPY BUTTONS
+     ========================================================================== */
+  const needChips = document.querySelectorAll('#needChips .chip-opt');
+  needChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('is-selected');
+      playSfx('tick');
     });
   });
 
-  if (skillSearch) {
-    skillSearch.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderSkills();
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName')?.value.trim() || '';
+      const email = document.getElementById('cEmail')?.value.trim() || '';
+      const message = document.getElementById('cMessage')?.value.trim() || '';
+      const topics = [...document.querySelectorAll('#needChips .chip-opt.is-selected')]
+        .map((c) => c.dataset.val)
+        .join(', ');
+
+      contactForm.classList.add('is-lensing');
+      window.dispatchEvent(new CustomEvent('workshop:vortexWarp'));
+      playSfx('vortex');
+      showToast('Dispatching through gravitational lens...');
+
+      const subject = encodeURIComponent(`[It's Me] ${topics || 'Inquiry'} from ${name}`);
+      const body = encodeURIComponent(`Hi Chinmay,\n\nFrom: ${name} (${email})\nTopics: ${topics || 'General'}\n\n${message}`);
+
+      setTimeout(() => {
+        window.location.href = `mailto:chinmaythanekar.work@gmail.com?subject=${subject}&body=${body}`;
+        contactForm.classList.remove('is-lensing');
+      }, 650);
     });
   }
-  renderSkills();
 
-  // Copy-to-clipboard with toast feedback
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
-
   function showToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
@@ -327,39 +778,19 @@
     }, 2400);
   }
 
-  document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
+  document.querySelectorAll('.dc-action[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const value = btn.dataset.copy;
+      const val = btn.dataset.copy;
       try {
-        await navigator.clipboard.writeText(value);
-        showToast(`Copied: ${value}`);
+        await navigator.clipboard.writeText(val);
+        showToast(`Copied: ${val}`);
       } catch {
-        showToast(`Ready to copy: ${value}`);
+        showToast(`Ready: ${val}`);
       }
+      playSfx('tick');
     });
   });
 
-  // Mobile navigation toggle
-  const navToggle = document.getElementById('navToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  if (navToggle && mobileNav) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = !mobileNav.hidden;
-      mobileNav.hidden = isOpen;
-      navToggle.setAttribute('aria-expanded', String(!isOpen));
-    });
-
-    mobileNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.hidden = true;
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // Footer year
   const yearEl = document.getElementById('year');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
