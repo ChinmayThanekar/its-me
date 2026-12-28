@@ -181,8 +181,8 @@ function initHeroParticleCore() {
         float pointSize = aSize * uPixelRatio * (24.0 / max(-mvPosition.z, 1.0));
         gl_PointSize = clamp(pointSize * (1.0 + wake * 0.9 + uBurst * 0.65), 1.5, 24.0);
 
-        vColor = mix(aColor, vec3(1.0, 0.95, 0.78), clamp(wake * 0.78 + uBurst * 0.55, 0.0, 1.0));
-        vAlpha = clamp(0.46 + wake * 0.5 + uBurst * 0.35, 0.35, 0.98);
+        vColor = mix(aColor, vec3(1.0, 0.92, 0.72), clamp(wake * 0.65 + uBurst * 0.45, 0.0, 1.0));
+        vAlpha = clamp(0.30 + wake * 0.42 + uBurst * 0.28, 0.24, 0.78);
       }
     `,
     fragmentShader: `
@@ -193,9 +193,9 @@ function initHeroParticleCore() {
         vec2 uv = gl_PointCoord - vec2(0.5);
         float d = length(uv);
         if (d > 0.5) discard;
-        float glow = exp(-d * d * 14.0);
-        float core = smoothstep(0.22, 0.0, d) * 0.68;
-        gl_FragColor = vec4(vColor + core, (glow + core) * vAlpha);
+        float glow = exp(-d * d * 16.0);
+        float core = smoothstep(0.20, 0.0, d) * 0.42;
+        gl_FragColor = vec4(vColor + core * 0.5, (glow + core) * vAlpha);
       }
     `,
   });
@@ -228,10 +228,10 @@ function initHeroParticleCore() {
         varying vec3 vViewPos;
         void main() {
           vec3 V = normalize(vViewPos);
-          float fresnel = pow(1.0 - max(dot(normalize(vNormal), V), 0.0), 2.6);
+          float fresnel = pow(1.0 - max(dot(normalize(vNormal), V), 0.0), 2.8);
           float pulse = 0.8 + 0.2 * sin(uTime * 2.4);
           vec3 col = mix(vec3(0.98, 0.45, 0.09), vec3(0.13, 0.83, 0.93), fresnel * 0.45);
-          gl_FragColor = vec4(col * 1.4, fresnel * 0.55 * pulse);
+          gl_FragColor = vec4(col * 1.05, fresnel * 0.36 * pulse);
         }
       `,
     })
@@ -266,8 +266,8 @@ function initHeroParticleCore() {
   }, { passive: true });
 
   window.addEventListener('workshop:igniteBurst', () => {
-    uniforms.uBurst.value = 1.8;
-    if (bloomRig) bloomRig.bloomPass.strength = 1.85;
+    uniforms.uBurst.value = 1.65;
+    if (bloomRig) bloomRig.bloomPass.strength = 1.05;
   });
 
   function resize() {
@@ -278,9 +278,9 @@ function initHeroParticleCore() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    reactorGroup.position.x = w < 900 ? 0.2 : 2.95;
+    reactorGroup.position.x = w < 900 ? 0.2 : 3.55;
     if (!bloomRig) {
-      bloomRig = createBloomComposer(renderer, scene, camera, w, h, 0.72, 0.55, 0.18);
+      bloomRig = createBloomComposer(renderer, scene, camera, w, h, 0.36, 0.45, 0.34);
     } else {
       bloomRig.composer.setSize(w, h);
     }
@@ -318,7 +318,7 @@ function initHeroParticleCore() {
     uniforms.uMouse.value.lerp(localMouse, 0.16);
 
     if (bloomRig) {
-      bloomRig.bloomPass.strength += (0.72 - bloomRig.bloomPass.strength) * 0.05;
+      bloomRig.bloomPass.strength += (0.36 - bloomRig.bloomPass.strength) * 0.05;
       bloomRig.composer.render();
     } else {
       renderer.render(scene, camera);
