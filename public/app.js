@@ -1,5 +1,67 @@
 (() => {
   /* ==========================================================================
+     0. INERTIAL SMOOTH SCROLL ENGINE (DESKTOP WHEEL MOMENTUM)
+     ========================================================================== */
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  let smoothTargetY = window.scrollY;
+  let smoothCurrentY = window.scrollY;
+  let smoothActive = false;
+  window.__workshopScrollVel = 0;
+
+  if (!isTouchDevice) {
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.ctrlKey || e.target.closest('.honeycomb-viewport')) return;
+        const rotorEl = document.getElementById('rotorOverlay');
+        if (rotorEl && !rotorEl.classList.contains('is-hidden')) return;
+        e.preventDefault();
+        if (!smoothActive) {
+          smoothCurrentY = window.scrollY;
+          smoothTargetY = window.scrollY;
+          smoothActive = true;
+        }
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        smoothTargetY = Math.max(0, Math.min(maxScroll, smoothTargetY + e.deltaY * 1.05));
+      },
+      { passive: false }
+    );
+
+    // Sync smooth target when clicking anchor links or dragging scrollbar
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const id = anchor.getAttribute('href')?.slice(1);
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        smoothCurrentY = window.scrollY;
+        smoothTargetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 64);
+        smoothActive = true;
+      });
+    });
+
+    function tickSmoothScroll() {
+      requestAnimationFrame(tickSmoothScroll);
+      if (!smoothActive) {
+        window.__workshopScrollVel *= 0.85;
+        return;
+      }
+      const diff = smoothTargetY - smoothCurrentY;
+      window.__workshopScrollVel = diff;
+      if (Math.abs(diff) < 0.4) {
+        smoothCurrentY = smoothTargetY;
+        window.scrollTo(0, smoothCurrentY);
+        smoothActive = false;
+        window.__workshopScrollVel = 0;
+        return;
+      }
+      smoothCurrentY += diff * 0.11;
+      window.scrollTo(0, smoothCurrentY);
+    }
+    tickSmoothScroll();
+  }
+
+  /* ==========================================================================
      1. PROCEDURAL WEB AUDIO SYNTHESIZER (OPT-IN + TURBINE SPIN-UP)
      ========================================================================== */
   let audioCtx = null;
@@ -718,13 +780,14 @@
      ========================================================================== */
   const honeycombNodes = document.getElementById('honeycombNodes');
   const honeycombTraces = document.getElementById('honeycombTraces');
+  const hexInspectorText = document.getElementById('hexInspectorText');
   const skillPointsVal = document.getElementById('skillPointsVal');
   const hexReplayBtn = document.getElementById('hexReplayBtn');
   const hexClearBtn = document.getElementById('hexClearBtn');
 
   // Axial hex coordinates (q, r) around center (0, 0) in 6 radial sectors
-  const CX = 460;
-  const CY = 340;
+  const CX = 480;
+  const CY = 370;
   const HEX_SIZE = 54;
 
   function axialToPixel(q, r) {
@@ -732,6 +795,25 @@
     const y = CY + HEX_SIZE * (Math.sqrt(3) * (r + q / 2));
     return { x, y };
   }
+
+  const SKILL_NOTES = {
+    aws: 'AWS Certified Cloud Practitioner · Core cloud platform across S3, Glue, EMR, Redshift & Lambda',
+    databricks: 'Scaled distributed Apache Spark lakehouse pipelines across 27 enterprise applications',
+    pyspark: '40× Oracle JDBC extraction speedup (2h → 3m) & 1–5M rows/batch ETL pipelines',
+    gxp: 'Met GxP, legal-hold & retention controls across 10–20 regulated enterprise pipelines',
+    airflow: 'Orchestrated resilient ETL DAGs with retries & alerting, cutting manual ops by 20%',
+    redshift: 'Reduced enterprise warehouse query runtimes by 30–50% via execution-plan tuning',
+    s3: 'Target lakehouse storage for reusable zero-code JDBC hydration framework',
+    glue: 'Serverless ETL jobs, Data Catalog & Crawlers powering automated ingestion',
+    lambda: 'Event-driven serverless ETL saving 10–15 hours/week of manual effort',
+    stepf: 'Orchestrated serverless AWS ingestion & ETL state machines',
+    emr: 'Distributed Spark batch processing for 10–20 curated analytics-ready datasets',
+    delta: 'ACID-compliant Delta Lake tables maintaining consistency across 27 apps',
+    cfn: 'CloudFormation IaC cutting release deployment time 3× (90m → 30m)',
+    cw: 'CloudWatch monitoring & lineage cutting incident diagnosis 60–90m → 20–30m',
+    iam: 'Least-privilege AWS IAM policies securing Lambda, Glue, and EMR workloads',
+    jdbc: 'Configurable parallel JDBC partitioning & zero-code multi-DB hydration engine',
+  };
 
   const HONEYCOMB_SKILLS = [
     // Inner Ring (6 core pillars — 1 per sector)
@@ -782,12 +864,12 @@
   ];
 
   const SECTOR_LABELS = [
-    { text: '01 · AWS', x: 460, y: 24 },
-    { text: '02 · LAKEHOUSE', x: 785, y: 120 },
-    { text: '03 · BIG DATA', x: 805, y: 505 },
-    { text: '04 · GOVERNANCE', x: 460, y: 658 },
-    { text: '05 · OPS & IAC', x: 115, y: 520 },
-    { text: '06 · WAREHOUSE', x: 115, y: 135 },
+    { text: '01 · AWS', x: 480, y: 20 },
+    { text: '02 · LAKEHOUSE', x: 830, y: 120 },
+    { text: '03 · BIG DATA', x: 845, y: 540 },
+    { text: '04 · GOVERNANCE', x: 480, y: 720 },
+    { text: '05 · OPS & IAC', x: 118, y: 550 },
+    { text: '06 · WAREHOUSE', x: 118, y: 145 },
   ];
 
   const POOL_MAX = 175;
@@ -800,15 +882,20 @@
     return Math.max(0, POOL_MAX - spent);
   }
 
+  function updateInspector(spec) {
+    if (!hexInspectorText || !spec) return;
+    const lvl = levels[spec.id] || 0;
+    const detail = SKILL_NOTES[spec.id] || 'Production data engineering stack deployed across enterprise pipelines';
+    hexInspectorText.innerHTML = `<strong>${spec.name.toUpperCase()} (${lvl}/${spec.max})</strong> — ${detail}`;
+  }
+
   function renderHoneycomb() {
     if (!honeycombNodes || !honeycombTraces) return;
     if (skillPointsVal) skillPointsVal.textContent = String(remainingPool());
 
-    // Pos map for SVG traces
     const posMap = { core: { x: CX, y: CY } };
     HONEYCOMB_SKILLS.forEach((s) => { posMap[s.id] = axialToPixel(s.q, s.r); });
 
-    // Draw glowing radial power traces
     honeycombTraces.innerHTML = HONEYCOMB_SKILLS.map((s) => {
       const p1 = posMap[s.parent];
       const p2 = posMap[s.id];
@@ -817,7 +904,6 @@
       return `<line class="${cls}" x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" />`;
     }).join('');
 
-    // Render center core + all hex cells + sector labels
     const labelsHtml = SECTOR_LABELS.map(
       (l) => `<span class="sector-tag-float" style="left:${l.x}px;top:${l.y}px">${l.text}</span>`
     ).join('');
@@ -853,12 +939,14 @@
     honeycombNodes.querySelectorAll('.h-hex[data-id]').forEach((btn) => {
       const id = btn.dataset.id;
       const spec = HONEYCOMB_SKILLS.find((x) => x.id === id);
+      btn.addEventListener('pointerenter', () => updateInspector(spec));
       btn.addEventListener('click', () => {
         if (levels[id] < spec.max && remainingPool() > 0) {
           levels[id] += 1;
           playSfx('hex');
           renderHoneycomb();
         }
+        updateInspector(spec);
       });
       btn.addEventListener('contextmenu', (e) => {
         e.preventDefault();
@@ -866,6 +954,7 @@
           levels[id] -= 1;
           playSfx('tick');
           renderHoneycomb();
+          updateInspector(spec);
         }
       });
     });

@@ -6,6 +6,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const THREE_BUILD_DIR = path.join(__dirname, 'node_modules', 'three', 'build');
+const THREE_JSM_DIR = path.join(__dirname, 'node_modules', 'three', 'examples', 'jsm');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -66,6 +67,19 @@ const server = http.createServer((req, res) => {
   if (pathname === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ status: 'ok' }));
+    return;
+  }
+
+  // Serve local Three.js addons (EffectComposer, UnrealBloomPass, etc.)
+  if (pathname.startsWith('/vendor/three/addons/')) {
+    const relPath = path.normalize(pathname.slice('/vendor/three/addons/'.length)).replace(/^(\.\.(\/|\\|$))+/, '');
+    const resolvedAddon = path.join(THREE_JSM_DIR, relPath);
+    if (!resolvedAddon.startsWith(THREE_JSM_DIR)) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Forbidden');
+      return;
+    }
+    sendFile(res, resolvedAddon);
     return;
   }
 

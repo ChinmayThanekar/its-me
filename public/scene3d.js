@@ -1,4 +1,7 @@
-import * as THREE from '/vendor/three/three.module.js';
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 function createVisibilityTracker(el) {
   let visible = true;
@@ -14,8 +17,20 @@ function createVisibilityTracker(el) {
   return () => visible && !document.hidden;
 }
 
+function createBloomComposer(renderer, scene, camera, w, h, strength = 0.78, radius = 0.55, threshold = 0.18) {
+  try {
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), strength, radius, threshold);
+    composer.addPass(bloomPass);
+    return { composer, bloomPass };
+  } catch {
+    return null;
+  }
+}
+
 /* ============================================================================
-   MACHINE 00: 35,000-POINT CUSTOM GLSL GPU LAKEHOUSE REACTOR CORE
+   MACHINE 00: 35,000-POINT GPU GLSL REACTOR + UNREAL BLOOM + SCROLL CAMERA
    ============================================================================ */
 function initHeroParticleCore() {
   const canvas = document.getElementById('heroParticleCanvas');
@@ -28,6 +43,8 @@ function initHeroParticleCore() {
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -46,13 +63,8 @@ function initHeroParticleCore() {
   const cDeep = new THREE.Color(0xc2410c);
   const cCyan = new THREE.Color(0x22d3ee);
 
-  // Build 3-layer sculptural Lakehouse Reactor:
-  // Layer 1 (52%): Precision (3,5) Torus-Knot Core
-  // Layer 2 (26%): Equatorial Delta-Ring Accretion Disk
-  // Layer 3 (22%): Outer Telemetry Constellation Sphere
   for (let i = 0; i < COUNT; i++) {
-    let x, y, z, sz;
-    let col;
+    let x, y, z, sz, col;
     const r = i / COUNT;
 
     if (r < 0.52) {
@@ -60,31 +72,30 @@ function initHeroParticleCore() {
       const p = 3;
       const q = 5;
       const rad = 1.95 + 0.68 * Math.cos(q * t);
-      const jitter = (Math.random() - 0.5) * 0.42;
-      x = rad * Math.cos(p * t) + jitter;
+      x = rad * Math.cos(p * t) + (Math.random() - 0.5) * 0.42;
       y = rad * Math.sin(p * t) + (Math.random() - 0.5) * 0.42;
       z = 0.95 * Math.sin(q * t) + (Math.random() - 0.5) * 0.42;
-      col = Math.random() < 0.7 ? cAmber : Math.random() < 0.7 ? cHot : cDeep;
-      sz = 1.1 + Math.random() * 1.6;
+      col = Math.random() < 0.68 ? cAmber : Math.random() < 0.68 ? cHot : cDeep;
+      sz = 1.15 + Math.random() * 1.65;
     } else if (r < 0.78) {
       const angle = Math.random() * Math.PI * 2;
-      const dist = 2.6 + Math.random() * 2.2;
+      const dist = 2.6 + Math.random() * 2.25;
       x = Math.cos(angle) * dist;
       y = (Math.random() - 0.5) * 0.28 * (dist / 2.6);
       z = Math.sin(angle) * dist;
-      col = Math.random() < 0.58 ? cCyan : cAmber;
-      sz = 0.85 + Math.random() * 1.4;
+      col = Math.random() < 0.6 ? cCyan : cAmber;
+      sz = 0.9 + Math.random() * 1.45;
     } else {
       const u = Math.random();
       const v = Math.random();
       const theta = u * 2.0 * Math.PI;
       const phi = Math.acos(2.0 * v - 1.0);
-      const rad = 3.4 + Math.random() * 2.8;
+      const rad = 3.4 + Math.random() * 2.9;
       x = rad * Math.sin(phi) * Math.cos(theta);
       y = rad * Math.sin(phi) * Math.sin(theta);
       z = rad * Math.cos(phi);
-      col = Math.random() < 0.65 ? cAmber : cCyan;
-      sz = 0.65 + Math.random() * 1.1;
+      col = Math.random() < 0.64 ? cAmber : cCyan;
+      sz = 0.7 + Math.random() * 1.1;
     }
 
     positions[i * 3] = x;
@@ -100,6 +111,10 @@ function initHeroParticleCore() {
     colors[i * 3 + 2] = col.b;
     sizes[i] = sz;
   }
+
+  const reactorGroup = new THREE.Group();
+  reactorGroup.position.set(2.95, 0.1, -0.5);
+  scene.add(reactorGroup);
 
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -137,41 +152,37 @@ function initHeroParticleCore() {
       void main() {
         vec3 pos = position;
 
-        // GPU 3D trigonometric curl-like organic drift
         float t = uTime * 0.55;
         vec3 curl = vec3(
           sin(pos.y * 1.35 + t + aSeed.x) * cos(pos.z * 1.15 + t * 0.7),
           cos(pos.x * 1.25 - t + aSeed.y) * sin(pos.z * 1.2 + t * 0.8),
           sin(pos.x * 1.1 + pos.y * 1.1 + t * 0.9)
         );
-        pos += curl * 0.14 * aSeed.z;
+        pos += curl * 0.15 * aSeed.z;
 
-        // Ignition breaker-trip radial shockwave burst
         if (uBurst > 0.001) {
           vec3 dir = normalize(pos + vec3(0.0001));
-          pos += dir * uBurst * (1.2 + aSeed.z * 1.8);
+          pos += dir * uBurst * (1.25 + aSeed.z * 1.85);
         }
 
-        // Cursor 3D wake repulsion + tangential swirl
         vec3 diff = pos - uMouse;
         float dist = length(diff);
-        float wakeRadius = 2.65;
+        float wakeRadius = 2.7;
         float wake = smoothstep(wakeRadius, 0.0, dist) * uMouseActive;
         if (wake > 0.001) {
           vec3 nDiff = diff / max(dist, 0.001);
-          vec3 swirl = vec3(-nDiff.y, nDiff.x, nDiff.z * 0.4);
-          pos += (nDiff * 1.35 + swirl * 0.85) * wake;
+          vec3 swirl = vec3(-nDiff.y, nDiff.x, nDiff.z * 0.45);
+          pos += (nDiff * 1.42 + swirl * 0.92) * wake;
         }
 
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPosition;
 
         float pointSize = aSize * uPixelRatio * (24.0 / max(-mvPosition.z, 1.0));
-        gl_PointSize = clamp(pointSize * (1.0 + wake * 0.85 + uBurst * 0.6), 1.5, 22.0);
+        gl_PointSize = clamp(pointSize * (1.0 + wake * 0.9 + uBurst * 0.65), 1.5, 24.0);
 
-        // Hot glow boost inside cursor wake or burst
-        vColor = mix(aColor, vec3(1.0, 0.94, 0.75), clamp(wake * 0.75 + uBurst * 0.5, 0.0, 1.0));
-        vAlpha = clamp(0.45 + wake * 0.5 + uBurst * 0.35, 0.35, 0.98);
+        vColor = mix(aColor, vec3(1.0, 0.95, 0.78), clamp(wake * 0.78 + uBurst * 0.55, 0.0, 1.0));
+        vAlpha = clamp(0.46 + wake * 0.5 + uBurst * 0.35, 0.35, 0.98);
       }
     `,
     fragmentShader: `
@@ -182,18 +193,58 @@ function initHeroParticleCore() {
         vec2 uv = gl_PointCoord - vec2(0.5);
         float d = length(uv);
         if (d > 0.5) discard;
-
-        // Soft glowing plasma core with bright center
         float glow = exp(-d * d * 14.0);
-        float core = smoothstep(0.22, 0.0, d) * 0.65;
+        float core = smoothstep(0.22, 0.0, d) * 0.68;
         gl_FragColor = vec4(vColor + core, (glow + core) * vAlpha);
       }
     `,
   });
 
   const points = new THREE.Points(geo, shaderMat);
-  points.position.set(2.95, 0.1, -0.5);
-  scene.add(points);
+  reactorGroup.add(points);
+
+  // Volumetric Fresnel Inner Plasma Shell + Geodesic Containment Cage
+  const fresnelUniforms = { uTime: { value: 0 } };
+  const innerShell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.12, 3),
+    new THREE.ShaderMaterial({
+      uniforms: fresnelUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        void main() {
+          vNormal = normalize(normalMatrix * normal);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vViewPos = -mv.xyz;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        void main() {
+          vec3 V = normalize(vViewPos);
+          float fresnel = pow(1.0 - max(dot(normalize(vNormal), V), 0.0), 2.6);
+          float pulse = 0.8 + 0.2 * sin(uTime * 2.4);
+          vec3 col = mix(vec3(0.98, 0.45, 0.09), vec3(0.13, 0.83, 0.93), fresnel * 0.45);
+          gl_FragColor = vec4(col * 1.4, fresnel * 0.55 * pulse);
+        }
+      `,
+    })
+  );
+  reactorGroup.add(innerShell);
+
+  const cage = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.58, 1),
+    new THREE.MeshBasicMaterial({ color: 0xf97316, wireframe: true, transparent: true, opacity: 0.14 })
+  );
+  reactorGroup.add(cage);
+
+  let bloomRig = null;
 
   const worldMouse = new THREE.Vector3(99, 99, 0);
   const pointer = new THREE.Vector2();
@@ -215,7 +266,8 @@ function initHeroParticleCore() {
   }, { passive: true });
 
   window.addEventListener('workshop:igniteBurst', () => {
-    uniforms.uBurst.value = 1.65;
+    uniforms.uBurst.value = 1.8;
+    if (bloomRig) bloomRig.bloomPass.strength = 1.85;
   });
 
   function resize() {
@@ -226,7 +278,12 @@ function initHeroParticleCore() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    points.position.x = w < 900 ? 0.2 : 2.95;
+    reactorGroup.position.x = w < 900 ? 0.2 : 2.95;
+    if (!bloomRig) {
+      bloomRig = createBloomComposer(renderer, scene, camera, w, h, 0.72, 0.55, 0.18);
+    } else {
+      bloomRig.composer.setSize(w, h);
+    }
   }
   resize();
   window.addEventListener('resize', resize);
@@ -240,23 +297,38 @@ function initHeroParticleCore() {
 
     const t = clock.getElapsedTime();
     uniforms.uTime.value = t;
+    fresnelUniforms.uTime.value = t;
     uniforms.uBurst.value *= 0.93;
     uniforms.uMouseActive.value += (mouseTargetActive - uniforms.uMouseActive.value) * 0.08;
 
-    points.rotation.y = t * 0.14;
+    // Scroll-driven 3D camera dive & bank
+    const scrollFrac = Math.min(1, window.scrollY / Math.max(window.innerHeight, 1));
+    camera.position.z = 10.6 - scrollFrac * 2.8;
+    camera.position.y = -scrollFrac * 0.95;
+    camera.position.x = scrollFrac * 0.65;
+    camera.lookAt(reactorGroup.position.x * 0.22, -scrollFrac * 0.35, -0.5);
+
+    points.rotation.y = t * 0.14 + scrollFrac * 0.9;
     points.rotation.x = Math.sin(t * 0.12) * 0.16;
+    cage.rotation.y = -t * 0.18;
+    cage.rotation.z = t * 0.09;
 
     const localMouse = worldMouse.clone();
     points.worldToLocal(localMouse);
     uniforms.uMouse.value.lerp(localMouse, 0.16);
 
-    renderer.render(scene, camera);
+    if (bloomRig) {
+      bloomRig.bloomPass.strength += (0.72 - bloomRig.bloomPass.strength) * 0.05;
+      bloomRig.composer.render();
+    } else {
+      renderer.render(scene, camera);
+    }
   }
   animate();
 }
 
 /* ============================================================================
-   MACHINE 01: 3D MAGNETIC FIELD LINES WITH SUPPLY-OVERLOAD SURGE
+   MACHINE 01: 3D MAGNETIC FIELD LINES + ORBITING ENERGY PULSES
    ============================================================================ */
 function initMagneticField() {
   const canvas = document.getElementById('magneticFieldCanvas');
@@ -278,7 +350,10 @@ function initMagneticField() {
   scene.add(fieldGroup);
 
   const lineMats = [];
+  const pulses = [];
   const golden = Math.PI * (3 - Math.sqrt(5));
+  const pulseGeo = new THREE.SphereGeometry(0.055, 8, 8);
+
   for (let i = 0; i < 24; i++) {
     const pts = [];
     const loopR = 2.5 + (i % 5) * 0.85;
@@ -288,19 +363,27 @@ function initMagneticField() {
     }
     const curve = new THREE.CatmullRomCurve3(pts, true);
     const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(52));
-    const baseOpacity = i % 4 === 0 ? 0.18 : 0.24;
+    const isCyan = i % 4 === 0;
+    const baseOpacity = isCyan ? 0.18 : 0.24;
     const mat = new THREE.LineBasicMaterial({
-      color: i % 4 === 0 ? 0x22d3ee : 0xf97316,
+      color: isCyan ? 0x22d3ee : 0xf97316,
       transparent: true,
       opacity: baseOpacity,
     });
     mat.userData.baseOpacity = baseOpacity;
     lineMats.push(mat);
 
-    const line = new THREE.Line(geo, mat);
-    line.rotation.y = i * golden;
-    line.rotation.x = (i % 3) * 0.24;
-    fieldGroup.add(line);
+    const loopContainer = new THREE.Group();
+    loopContainer.rotation.y = i * golden;
+    loopContainer.rotation.x = (i % 3) * 0.24;
+    loopContainer.add(new THREE.Line(geo, mat));
+
+    if (i % 2 === 0) {
+      const pMesh = new THREE.Mesh(pulseGeo, new THREE.MeshBasicMaterial({ color: isCyan ? 0x22d3ee : 0xfde68a }));
+      loopContainer.add(pMesh);
+      pulses.push({ mesh: pMesh, curve, t: Math.random(), speed: 0.002 + Math.random() * 0.003 });
+    }
+    fieldGroup.add(loopContainer);
   }
 
   let ringSpinBoost = 0;
@@ -312,7 +395,7 @@ function initMagneticField() {
 
   window.addEventListener('workshop:supplyOverload', () => {
     overloadFlash = 1.0;
-    ringSpinBoost = 4.0;
+    ringSpinBoost = 4.2;
   });
 
   function resize() {
@@ -333,12 +416,18 @@ function initMagneticField() {
     ringSpinBoost *= 0.94;
     overloadFlash *= 0.9;
 
-    fieldGroup.rotation.y += 0.0028 + ringSpinBoost * 0.022;
+    fieldGroup.rotation.y += 0.0028 + ringSpinBoost * 0.024;
     fieldGroup.rotation.z += 0.0009;
+    camera.rotation.z = ringSpinBoost * 0.012;
+
+    pulses.forEach((p) => {
+      p.t = (p.t + p.speed * (1 + ringSpinBoost * 2.5)) % 1;
+      p.curve.getPointAt(p.t, p.mesh.position);
+    });
 
     if (overloadFlash > 0.02) {
       lineMats.forEach((m) => {
-        m.opacity = Math.min(0.92, m.userData.baseOpacity + overloadFlash * 0.65);
+        m.opacity = Math.min(0.95, m.userData.baseOpacity + overloadFlash * 0.68);
       });
     }
     renderer.render(scene, camera);
@@ -347,7 +436,7 @@ function initMagneticField() {
 }
 
 /* ============================================================================
-   MACHINE 02: SCROLL-DRIVEN WELDED 3D DOUBLE-HELIX
+   MACHINE 02: SCROLL-DRIVEN WELDED 3D HELIX + TWIN TORCHES + UNREAL BLOOM
    ============================================================================ */
 function initWeldedHelix() {
   const canvas = document.getElementById('helixCanvas3D');
@@ -366,12 +455,12 @@ function initWeldedHelix() {
   const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
   camera.position.set(0, 0, 8.8);
 
-  scene.add(new THREE.AmbientLight(0x9a938b, 0.9));
-  const torchLight = new THREE.PointLight(0xf97316, 24, 18);
+  scene.add(new THREE.AmbientLight(0x9a938b, 0.85));
+  const torchLight = new THREE.PointLight(0xf97316, 26, 20);
   torchLight.position.set(1.8, 0, 3.2);
   scene.add(torchLight);
 
-  const cyanLight = new THREE.PointLight(0x22d3ee, 16, 18);
+  const cyanLight = new THREE.PointLight(0x22d3ee, 18, 20);
   cyanLight.position.set(-2.5, 1.5, 3);
   scene.add(cyanLight);
 
@@ -385,8 +474,8 @@ function initWeldedHelix() {
   const rungMat = new THREE.MeshStandardMaterial({
     color: 0xf97316,
     emissive: 0x9a3412,
-    metalness: 0.7,
-    roughness: 0.25,
+    metalness: 0.72,
+    roughness: 0.22,
   });
 
   for (let i = 0; i < RUNGS; i++) {
@@ -413,45 +502,60 @@ function initWeldedHelix() {
 
   helixGroup.add(
     new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandA), 90, 0.052, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x7c2d12, metalness: 0.65, roughness: 0.22 })
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandA), 90, 0.055, 8, false),
+      new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0x9a3412, metalness: 0.65, roughness: 0.2 })
     ),
     new THREE.Mesh(
-      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandB), 90, 0.052, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, metalness: 0.65, roughness: 0.22 })
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandB), 90, 0.055, 8, false),
+      new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, metalness: 0.65, roughness: 0.2 })
     )
   );
 
-  // Welding sparks
-  const SPARKS = 110;
+  // Twin visible welding torch arc rings sliding vertically
+  const weldRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.75, 0.026, 12, 64),
+    new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.72 })
+  );
+  weldRing.rotation.x = Math.PI / 2;
+  scene.add(weldRing);
+
+  const SPARKS = 140;
   const sparkPos = new Float32Array(SPARKS * 3);
   const sparkVel = [];
   for (let i = 0; i < SPARKS; i++) {
-    sparkVel.push(new THREE.Vector3((Math.random() - 0.5) * 0.14, (Math.random() - 0.5) * 0.14, (Math.random() - 0.5) * 0.14));
+    sparkVel.push(new THREE.Vector3((Math.random() - 0.5) * 0.16, (Math.random() - 0.5) * 0.16, (Math.random() - 0.5) * 0.16));
   }
   const sparkGeo = new THREE.BufferGeometry();
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
   const sparkMesh = new THREE.Points(
     sparkGeo,
-    new THREE.PointsMaterial({ color: 0xfde68a, size: 0.085, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending })
+    new THREE.PointsMaterial({ color: 0xfef08a, size: 0.095, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
   );
   scene.add(sparkMesh);
 
+  let bloomRig = null;
   let lastScrollY = window.scrollY;
   let scrollVel = 0;
 
   window.addEventListener('scroll', () => {
     const dy = window.scrollY - lastScrollY;
     lastScrollY = window.scrollY;
-    scrollVel = Math.min(3.5, Math.abs(dy) * 0.05 + scrollVel * 0.5);
+    scrollVel = Math.min(3.8, Math.abs(dy) * 0.055 + scrollVel * 0.5);
   }, { passive: true });
 
   function resize() {
     const p = canvas.parentElement;
     if (!p) return;
-    renderer.setSize(p.clientWidth, p.clientHeight, false);
-    camera.aspect = p.clientWidth / p.clientHeight;
+    const w = p.clientWidth || 460;
+    const h = p.clientHeight || 520;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (!bloomRig) {
+      bloomRig = createBloomComposer(renderer, scene, camera, w, h, 0.65, 0.45, 0.25);
+    } else {
+      bloomRig.composer.setSize(w, h);
+    }
   }
   resize();
   window.addEventListener('resize', resize);
@@ -463,39 +567,49 @@ function initWeldedHelix() {
     requestAnimationFrame(animate);
     if (!isVisible()) return;
     const t = clock.getElapsedTime();
-    scrollVel *= 0.92;
+    const extVel = Math.abs(window.__workshopScrollVel || 0) * 0.04;
+    scrollVel = Math.max(scrollVel * 0.92, Math.min(3.8, extVel));
 
-    helixGroup.rotation.y = t * 0.35 + window.scrollY * 0.003;
+    helixGroup.rotation.y = t * 0.35 + window.scrollY * 0.0032;
     helixGroup.rotation.z = Math.sin(t * 0.3) * 0.14;
-    torchLight.intensity = 20 + scrollVel * 32;
-    torchLight.position.y = Math.sin(t * 2.2) * 1.5;
+
+    const torchY = Math.sin(t * 2.1) * 1.9;
+    torchLight.position.y = torchY;
+    torchLight.intensity = 22 + scrollVel * 36;
+    weldRing.position.y = torchY;
+    weldRing.material.opacity = 0.35 + Math.min(0.65, scrollVel * 0.32);
 
     if (speedTag) {
-      speedTag.textContent = scrollVel > 0.2 ? `ARC: WELDING (${(scrollVel * 140).toFixed(0)}W)` : 'ARC: STANDBY';
+      speedTag.textContent = scrollVel > 0.18 ? `ARC: WELDING (${(scrollVel * 160).toFixed(0)}W)` : 'ARC: STANDBY';
     }
 
     const arr = sparkGeo.attributes.position.array;
     for (let i = 0; i < SPARKS; i++) {
       const idx = i * 3;
-      arr[idx] += sparkVel[i].x * (0.45 + scrollVel * 1.7);
-      arr[idx + 1] += sparkVel[i].y * (0.45 + scrollVel * 1.7) - 0.016;
-      arr[idx + 2] += sparkVel[i].z * (0.45 + scrollVel * 1.7);
+      arr[idx] += sparkVel[i].x * (0.45 + scrollVel * 1.9);
+      arr[idx + 1] += sparkVel[i].y * (0.45 + scrollVel * 1.9) - 0.017;
+      arr[idx + 2] += sparkVel[i].z * (0.45 + scrollVel * 1.9);
 
-      if (Math.abs(arr[idx]) > 2.4 || Math.abs(arr[idx + 1]) > 2.6) {
-        arr[idx] = Math.cos(t * 3.2 + i) * 1.45;
-        arr[idx + 1] = torchLight.position.y;
-        arr[idx + 2] = Math.sin(t * 3.2 + i) * 1.45;
+      if (Math.abs(arr[idx]) > 2.4 || Math.abs(arr[idx + 1]) > 2.8) {
+        arr[idx] = Math.cos(t * 3.5 + i) * 1.48;
+        arr[idx + 1] = torchY;
+        arr[idx + 2] = Math.sin(t * 3.5 + i) * 1.48;
       }
     }
     sparkGeo.attributes.position.needsUpdate = true;
 
-    renderer.render(scene, camera);
+    if (bloomRig) {
+      bloomRig.bloomPass.strength = 0.55 + Math.min(0.9, scrollVel * 0.3);
+      bloomRig.composer.render();
+    } else {
+      renderer.render(scene, camera);
+    }
   }
   animate();
 }
 
 /* ============================================================================
-   MACHINE 04: INTERACTIVE 3D WIRED LATTICE
+   MACHINE 04: INTERACTIVE 3D WIRED LATTICE + RADIATING LOCK PULSE WAVE
    ============================================================================ */
 function initWiredLattice() {
   const canvas = document.getElementById('latticeCanvas3D');
@@ -517,7 +631,7 @@ function initWiredLattice() {
   camera.lookAt(0, 0, 0);
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-  const dir = new THREE.DirectionalLight(0xf97316, 1.9);
+  const dir = new THREE.DirectionalLight(0xf97316, 2.0);
   dir.position.set(4, 8, 5);
   scene.add(dir);
 
@@ -535,8 +649,8 @@ function initWiredLattice() {
       const mat = new THREE.MeshStandardMaterial({
         color: 0x1c1917,
         emissive: 0x0a0908,
-        metalness: 0.55,
-        roughness: 0.3,
+        metalness: 0.58,
+        roughness: 0.28,
         transparent: true,
         opacity: 0.92,
       });
@@ -550,7 +664,7 @@ function initWiredLattice() {
       const bx = (gx - (GRID - 1) / 2) * GAP;
       const bz = (gz - (GRID - 1) / 2) * GAP;
       mesh.position.set(bx, 0, bz);
-      mesh.userData = { bx, bz, locked: false, wire, shatterVel: new THREE.Vector3() };
+      mesh.userData = { bx, bz, locked: false, wire, pulseBoost: 0, shatterVel: new THREE.Vector3() };
 
       latticeGroup.add(mesh);
       cells.push(mesh);
@@ -574,6 +688,7 @@ function initWiredLattice() {
     lockedCount = 0;
     cells.forEach((c) => {
       c.userData.locked = false;
+      c.userData.pulseBoost = 0;
       c.material.color.setHex(0x1c1917);
       c.material.emissive.setHex(0x0a0908);
       c.userData.wire.material.color.setHex(0x57534e);
@@ -607,6 +722,15 @@ function initWiredLattice() {
       cell.material.color.setHex(0xf97316);
       cell.material.emissive.setHex(0x9a3412);
       cell.userData.wire.material.color.setHex(0xfde68a);
+
+      // Radiate ripple wave to nearby cells
+      cells.forEach((other) => {
+        const d = Math.hypot(other.userData.bx - cell.userData.bx, other.userData.bz - cell.userData.bz);
+        if (d > 0.1 && d < 2.6) {
+          other.userData.pulseBoost = Math.max(other.userData.pulseBoost, 0.55 * (1 - d / 2.6));
+        }
+      });
+
       window.dispatchEvent(new CustomEvent('workshop:sfx', { detail: { type: 'lock' } }));
 
       if (lockedCount >= 8) {
@@ -652,8 +776,9 @@ function initWiredLattice() {
         c.rotation.x += 0.06;
         c.rotation.z += 0.05;
       } else {
+        c.userData.pulseBoost *= 0.9;
         const wave = Math.sin(t * 1.4 + c.userData.bx * 0.7 + c.userData.bz * 0.7) * 0.08;
-        const targetY = c.userData.locked ? 0.65 : c === hoveredCell ? 0.44 : wave;
+        const targetY = (c.userData.locked ? 0.68 : c === hoveredCell ? 0.45 : wave) + c.userData.pulseBoost;
         c.position.x += (c.userData.bx - c.position.x) * 0.12;
         c.position.z += (c.userData.bz - c.position.z) * 0.12;
         c.position.y += (targetY - c.position.y) * 0.14;
@@ -666,7 +791,7 @@ function initWiredLattice() {
 }
 
 /* ============================================================================
-   MACHINE 05: CUSTOM GLSL BLACK-HOLE GRAVITATIONAL LENS SHADER
+   MACHINE 05: GLSL BLACK-HOLE GRAVITATIONAL LENS + STARFIELD WARPING
    ============================================================================ */
 function initVortexLens() {
   const canvas = document.getElementById('vortexCanvas3D');
@@ -708,30 +833,40 @@ function initVortexLens() {
         uniform float uWarp;
         varying vec2 vUv;
 
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
         void main() {
           vec2 uv = (vUv - vec2(0.72, 0.5)) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
           float r = length(uv);
           float angle = atan(uv.y, uv.x);
 
-          // Gravitational Einstein ring + swirling accretion plasma
-          float swirl = angle + (2.6 + uWarp * 4.5) / (r + 0.14) - uTime * (0.9 + uWarp * 2.8);
-          float bands = sin(swirl * 6.0) * 0.5 + 0.5;
-          float fine = sin(swirl * 14.0 - r * 18.0) * 0.5 + 0.5;
+          // Gravitational lensing warp of background starfield
+          vec2 lensedUv = uv * (1.0 - (0.045 + uWarp * 0.04) / max(r * r, 0.025));
+          vec2 cell = floor(lensedUv * 28.0);
+          vec2 f = fract(lensedUv * 28.0) - 0.5;
+          float starSeed = hash(cell);
+          float star = step(0.965, starSeed) * smoothstep(0.18, 0.0, length(f));
 
-          // Photon ring around event horizon
-          float ring = exp(-pow((r - 0.175) * 18.0, 2.0));
-          float halo = exp(-r * 3.4) * (0.45 + 0.55 * bands);
-          float horizon = smoothstep(0.11, 0.155, r);
+          float swirl = angle + (2.8 + uWarp * 5.0) / (r + 0.13) - uTime * (0.95 + uWarp * 3.0);
+          float bands = sin(swirl * 6.0) * 0.5 + 0.5;
+          float fine = sin(swirl * 15.0 - r * 20.0) * 0.5 + 0.5;
+
+          float ring = exp(-pow((r - 0.175) * 20.0, 2.0));
+          float halo = exp(-r * 3.2) * (0.48 + 0.52 * bands);
+          float horizon = smoothstep(0.115, 0.155, r);
 
           vec3 amber = vec3(0.98, 0.45, 0.09);
-          vec3 hot = vec3(1.0, 0.92, 0.68);
+          vec3 hot = vec3(1.0, 0.94, 0.72);
           vec3 cyan = vec3(0.13, 0.83, 0.93);
 
-          vec3 col = mix(amber, cyan, fine * 0.32) * halo * (0.55 + uWarp * 0.7);
-          col += hot * ring * (0.85 + uWarp * 1.1);
+          vec3 col = mix(amber, cyan, fine * 0.34) * halo * (0.6 + uWarp * 0.75);
+          col += hot * ring * (0.95 + uWarp * 1.25);
+          col += vec3(0.95, 0.92, 0.85) * star * 0.65;
           col *= horizon;
 
-          float alpha = clamp((halo * 0.55 + ring * 0.85) * horizon, 0.0, 0.78);
+          float alpha = clamp((halo * 0.58 + ring * 0.9 + star * 0.5) * horizon, 0.0, 0.82);
           gl_FragColor = vec4(col, alpha);
         }
       `,
@@ -740,7 +875,7 @@ function initVortexLens() {
   scene.add(quad);
 
   window.addEventListener('workshop:vortexWarp', () => {
-    uniforms.uWarp.value = 1.6;
+    uniforms.uWarp.value = 1.75;
   });
 
   function resize() {

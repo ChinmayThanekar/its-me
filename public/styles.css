@@ -1994,3 +1994,63 @@ a.dc-val:hover { color: var(--amber); }
     height: 448px;
   }
 }
+
+/* ============================================================================
+   V3 POLISH: EXPANDED HONEYCOMB, BRUSHED-METAL HEX BEVELS & INSPECTOR BAR
+   ============================================================================ */
+.honeycomb-stage {
+  width: 960px;
+  height: 740px;
+}
+
+.h-hex::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(25% 3%, 75% 3%, 98% 50%, 75% 97%, 25% 97%, 2% 50%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), transparent 45%, rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+.h-hex.is-mastered::before {
+  background: linear-gradient(155deg, rgba(254, 240, 138, 0.22), transparent 45%, rgba(0, 0, 0, 0.25));
+}
+
+.hex-inspector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.hex-inspector-bar strong {
+  color: var(--amber-bright);
+}
+
+.hi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+  flex-shrink: 0;
+}
+
+/* Crisp scanline depth overlay on Work Ring card art frames */
+.rc-art-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.52) 100%);
+}

@@ -9,7 +9,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0908' stroke='%23f97316' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f2ed' font-family='monospace' font-size='22' font-weight='700'%3ECT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.js",
+        "three/addons/": "/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- ========================================================================
@@ -372,10 +380,14 @@
 
         <div class="honeycomb-viewport">
           <div class="honeycomb-stage" id="honeycombStage" role="region" aria-label="Radial Interlocking Hexagonal Skill Tree">
-            <svg class="honeycomb-traces" id="honeycombTraces" viewBox="0 0 920 680" aria-hidden="true"></svg>
+            <svg class="honeycomb-traces" id="honeycombTraces" viewBox="0 0 960 740" aria-hidden="true"></svg>
             <div class="honeycomb-nodes" id="honeycombNodes">
               <!-- Positioned via true axial hex math in app.js -->
             </div>
+          </div>
+          <div class="hex-inspector-bar" id="hexInspectorBar">
+            <span class="hi-dot" aria-hidden="true"></span>
+            <span id="hexInspectorText">HOVER OR CLICK ANY HEX NODE TO INSPECT PRODUCTION USAGE · RIGHT-CLICK TO REFUND</span>
           </div>
         </div>
       </div>
@@ -556,7 +568,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/app.js?v=5"></script>
-  <script type="module" src="/scene3d.js?v=5"></script>
+  <script src="/app.js?v=6"></script>
+  <script type="module" src="/scene3d.js?v=6"></script>
 </body>
 </html>
