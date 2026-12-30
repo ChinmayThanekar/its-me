@@ -1,65 +1,32 @@
 (() => {
   /* ==========================================================================
-     0. INERTIAL SMOOTH SCROLL ENGINE (DESKTOP WHEEL MOMENTUM)
+     0. PASSIVE NATIVE SCROLL VELOCITY TRACKER (ZERO WHEEL HIJACKING)
      ========================================================================== */
-  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
-  let smoothTargetY = window.scrollY;
-  let smoothCurrentY = window.scrollY;
-  let smoothActive = false;
   window.__workshopScrollVel = 0;
+  let lastNativeY = window.scrollY;
+  let velDecayRaf = null;
 
-  if (!isTouchDevice) {
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        if (e.ctrlKey || e.target.closest('.honeycomb-viewport')) return;
-        const rotorEl = document.getElementById('rotorOverlay');
-        if (rotorEl && !rotorEl.classList.contains('is-hidden')) return;
-        e.preventDefault();
-        if (!smoothActive) {
-          smoothCurrentY = window.scrollY;
-          smoothTargetY = window.scrollY;
-          smoothActive = true;
-        }
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        smoothTargetY = Math.max(0, Math.min(maxScroll, smoothTargetY + e.deltaY * 1.05));
-      },
-      { passive: false }
-    );
-
-    // Sync smooth target when clicking anchor links or dragging scrollbar
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const id = anchor.getAttribute('href')?.slice(1);
-        const target = id ? document.getElementById(id) : null;
-        if (!target) return;
-        e.preventDefault();
-        smoothCurrentY = window.scrollY;
-        smoothTargetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 64);
-        smoothActive = true;
-      });
-    });
-
-    function tickSmoothScroll() {
-      requestAnimationFrame(tickSmoothScroll);
-      if (!smoothActive) {
-        window.__workshopScrollVel *= 0.85;
-        return;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const nowY = window.scrollY;
+      window.__workshopScrollVel = nowY - lastNativeY;
+      lastNativeY = nowY;
+      if (!velDecayRaf) {
+        const decay = () => {
+          window.__workshopScrollVel *= 0.85;
+          if (Math.abs(window.__workshopScrollVel) < 0.2) {
+            window.__workshopScrollVel = 0;
+            velDecayRaf = null;
+          } else {
+            velDecayRaf = requestAnimationFrame(decay);
+          }
+        };
+        velDecayRaf = requestAnimationFrame(decay);
       }
-      const diff = smoothTargetY - smoothCurrentY;
-      window.__workshopScrollVel = diff;
-      if (Math.abs(diff) < 0.4) {
-        smoothCurrentY = smoothTargetY;
-        window.scrollTo(0, smoothCurrentY);
-        smoothActive = false;
-        window.__workshopScrollVel = 0;
-        return;
-      }
-      smoothCurrentY += diff * 0.11;
-      window.scrollTo(0, smoothCurrentY);
-    }
-    tickSmoothScroll();
-  }
+    },
+    { passive: true }
+  );
 
   /* ==========================================================================
      1. PROCEDURAL WEB AUDIO SYNTHESIZER (OPT-IN + TURBINE SPIN-UP)
