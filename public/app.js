@@ -418,137 +418,156 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle dark telemetry background
-      ctx.fillStyle = '#090807';
+      const cx = w * 0.5;
+      const cy = h * 0.46;
+
+      // Moody radial obsidian ambient wash
+      const grad = ctx.createRadialGradient(cx, cy, 12, cx, cy, w * 0.72);
+      grad.addColorStop(0, type === 'lakehouse' || type === 'shield' ? 'rgba(34,211,238,0.16)' : 'rgba(249,115,22,0.18)');
+      grad.addColorStop(0.55, 'rgba(18,14,11,0.92)');
+      grad.addColorStop(1, '#070605');
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
       if (type === 'shards') {
-        // 8 parallel JDBC lanes streaming orange/cyan packets
-        for (let i = 0; i < 8; i++) {
-          const y = 12 + i * 14;
-          ctx.strokeStyle = 'rgba(249,115,22,0.22)';
+        // 12 parallel high-speed JDBC extraction lanes filling tablet
+        for (let i = 0; i < 12; i++) {
+          const y = 36 + i * 20;
+          ctx.strokeStyle = 'rgba(249,115,22,0.16)';
+          ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(0, y);
           ctx.lineTo(w, y);
           ctx.stroke();
-          const x = ((t * (110 + i * 18) + i * 47) % (w + 40)) - 20;
-          ctx.fillStyle = i % 3 === 0 ? '#22d3ee' : '#f97316';
-          ctx.fillRect(x, y - 2.5, 22, 5);
+          for (let k = 0; k < 2; k++) {
+            const x = ((t * (120 + i * 16) + i * 53 + k * 170) % (w + 60)) - 30;
+            ctx.fillStyle = (i + k) % 3 === 0 ? '#22d3ee' : '#f97316';
+            ctx.fillRect(x, y - 2, 28, 4);
+          }
         }
       } else if (type === 'lakehouse') {
-        // 27 orbiting enterprise app nodes linked to Delta center
-        const cx = w * 0.5;
-        const cy = h * 0.5;
-        for (let i = 0; i < 18; i++) {
-          const a = t * 0.5 + (i / 18) * Math.PI * 2;
-          const rx = 95 + (i % 3) * 26;
-          const ry = 36 + (i % 2) * 12;
+        // 27 orbiting enterprise app nodes linked to glowing Delta diamond
+        for (let i = 0; i < 24; i++) {
+          const a = t * 0.42 + (i / 24) * Math.PI * 2;
+          const rx = 68 + (i % 4) * 26;
+          const ry = 54 + (i % 3) * 22;
           const nx = cx + Math.cos(a) * rx;
           const ny = cy + Math.sin(a) * ry;
-          ctx.strokeStyle = 'rgba(34,211,238,0.22)';
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(34,211,238,0.2)' : 'rgba(249,115,22,0.16)';
           ctx.beginPath();
           ctx.moveTo(cx, cy);
           ctx.lineTo(nx, ny);
           ctx.stroke();
-          ctx.fillStyle = i % 3 === 0 ? '#22d3ee' : '#f97316';
+          ctx.fillStyle = i % 3 === 0 ? '#22d3ee' : '#fb923c';
           ctx.beginPath();
-          ctx.arc(nx, ny, 3, 0, Math.PI * 2);
+          ctx.arc(nx, ny, 2.8, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = '#fb923c';
+        ctx.strokeStyle = '#f97316';
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(cx, cy - 14);
-        ctx.lineTo(cx + 14, cy);
-        ctx.lineTo(cx, cy + 14);
-        ctx.lineTo(cx - 14, cy);
+        ctx.moveTo(cx, cy - 26);
+        ctx.lineTo(cx + 26, cy);
+        ctx.lineTo(cx, cy + 26);
+        ctx.lineTo(cx - 26, cy);
         ctx.closePath();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(249,115,22,0.35)';
         ctx.fill();
       } else if (type === 'conduit') {
-        // Multi-source sine conduits converging into S3 core
-        for (let l = 0; l < 5; l++) {
-          ctx.strokeStyle = l % 2 === 0 ? 'rgba(249,115,22,0.55)' : 'rgba(34,211,238,0.45)';
-          ctx.lineWidth = 1.6;
+        // Flowing ribbon wave harmonics converging into S3 core
+        for (let l = 0; l < 9; l++) {
+          ctx.strokeStyle = l % 3 === 0 ? 'rgba(34,211,238,0.45)' : 'rgba(249,115,22,0.42)';
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
-          for (let x = 0; x <= w; x += 10) {
+          for (let x = 0; x <= w; x += 8) {
             const p = x / w;
-            const y = h * 0.5 + Math.sin(x * 0.03 - t * 3 + l) * (38 * (1 - p * 0.72));
+            const amp = (110 - l * 7) * (1 - p * 0.72);
+            const y = cy + Math.sin(x * 0.024 - t * 2.4 + l * 0.55) * amp;
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
           ctx.stroke();
         }
       } else if (type === 'sqlbars') {
-        // Query execution plan latency reduction bars
-        const cols = 14;
-        for (let i = 0; i < cols; i++) {
-          const bw = (w - 30) / cols;
-          const bh = 22 + Math.abs(Math.sin(t * 1.8 + i * 0.55)) * 72;
-          const isTuned = i > 6;
-          ctx.fillStyle = isTuned ? 'rgba(34,211,238,0.75)' : 'rgba(249,115,22,0.68)';
-          ctx.fillRect(15 + i * bw, h - bh - 10, bw - 5, bh);
-        }
-      } else if (type === 'shield') {
-        // Rotating GxP radar rings & IAM perimeter
-        const cx = w * 0.5;
-        const cy = h * 0.5;
-        [24, 42, 58].forEach((r, idx) => {
-          ctx.strokeStyle = idx === 1 ? 'rgba(34,211,238,0.55)' : 'rgba(249,115,22,0.45)';
+        // Concentric execution-plan waveform horizon
+        for (let row = 0; row < 10; row++) {
+          const baseY = 62 + row * 21;
+          ctx.strokeStyle = row > 5 ? 'rgba(34,211,238,0.5)' : 'rgba(249,115,22,0.48)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(cx, cy, r, t * (idx % 2 === 0 ? 1 : -1), t * (idx % 2 === 0 ? 1 : -1) + Math.PI * 1.4);
+          for (let x = 18; x <= w - 18; x += 6) {
+            const d = Math.abs(x - cx) / (w * 0.5);
+            const peak = Math.max(0, 1 - d * 1.45);
+            const y = baseY - Math.sin(x * 0.06 + t * 2.5 + row) * 18 * peak;
+            if (x === 18) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      } else if (type === 'shield') {
+        // Concentric GxP orbital security arcs
+        [34, 58, 84, 110].forEach((r, idx) => {
+          ctx.strokeStyle = idx % 2 === 1 ? 'rgba(34,211,238,0.52)' : 'rgba(249,115,22,0.48)';
+          ctx.lineWidth = 1.8;
+          const dir = idx % 2 === 0 ? 1 : -1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, t * 0.7 * dir + idx, t * 0.7 * dir + idx + Math.PI * 1.35);
           ctx.stroke();
         });
         ctx.fillStyle = '#22d3ee';
         ctx.beginPath();
-        ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
         ctx.fill();
       } else if (type === 'dag') {
-        // Airflow & Serverless DAG nodes with glowing pulse
+        // Full-height Airflow & Serverless DAG pulse graph
         const nodes = [
-          [40, 62], [110, 34], [110, 90], [190, 62], [268, 40], [268, 86],
+          [48, cy], [118, cy - 64], [118, cy + 64], [198, cy], [278, cy - 54], [278, cy + 54],
         ];
-        const edges = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5]];
+        const edges = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [1, 4], [2, 5]];
         edges.forEach(([a, b], idx) => {
-          ctx.strokeStyle = 'rgba(249,115,22,0.4)';
+          ctx.strokeStyle = 'rgba(249,115,22,0.34)';
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.moveTo(nodes[a][0], nodes[a][1]);
           ctx.lineTo(nodes[b][0], nodes[b][1]);
           ctx.stroke();
-          const prog = (t * 0.8 + idx * 0.2) % 1;
+          const prog = (t * 0.75 + idx * 0.17) % 1;
           const px = nodes[a][0] + (nodes[b][0] - nodes[a][0]) * prog;
           const py = nodes[a][1] + (nodes[b][1] - nodes[a][1]) * prog;
           ctx.fillStyle = '#22d3ee';
           ctx.beginPath();
-          ctx.arc(px, py, 3, 0, Math.PI * 2);
+          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
           ctx.fill();
         });
         nodes.forEach(([nx, ny]) => {
           ctx.fillStyle = '#f97316';
           ctx.beginPath();
-          ctx.arc(nx, ny, 5.5, 0, Math.PI * 2);
+          ctx.arc(nx, ny, 6, 0, Math.PI * 2);
           ctx.fill();
         });
       } else {
-        // Biometric face-recognition mesh scan line
-        const cx = w * 0.5;
-        const cy = h * 0.5;
+        // Full-height Biometric face-recognition wireframe lattice
         ctx.strokeStyle = 'rgba(34,211,238,0.45)';
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, 34, 44, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, 62, 84, 0, 0, Math.PI * 2);
         ctx.stroke();
-        for (let i = 0; i < 12; i++) {
-          const a = (i / 12) * Math.PI * 2;
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2;
+          const px = cx + Math.cos(a) * 50;
+          const py = cy + Math.sin(a) * 68;
           ctx.fillStyle = '#f97316';
           ctx.beginPath();
-          ctx.arc(cx + Math.cos(a) * 26, cy + Math.sin(a) * 34, 2.2, 0, Math.PI * 2);
+          ctx.arc(px, py, 2.5, 0, Math.PI * 2);
           ctx.fill();
         }
-        const scanY = 14 + ((t * 55) % (h - 28));
+        const scanY = 42 + ((t * 72) % (h - 90));
         ctx.strokeStyle = '#fb923c';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(cx - 52, scanY);
-        ctx.lineTo(cx + 52, scanY);
+        ctx.moveTo(cx - 88, scanY);
+        ctx.lineTo(cx + 88, scanY);
         ctx.stroke();
       }
     });
@@ -578,31 +597,34 @@
       <div class="ring-card-wrap" data-idx="${idx}">
         <div class="ring-card-inner">
           <div class="ring-face ring-front">
-            <div class="rc-top">
-              <span class="rc-num">${item.num}</span>
-              <span>${item.year}</span>
+            <div class="tablet-art-wrap">
+              <canvas class="rc-art-canvas" width="336" height="310" data-art="${item.artType}"></canvas>
+              <div class="tablet-top-overlay">
+                <span class="rc-num">${item.num}</span>
+                <span>${item.year}</span>
+              </div>
+              <div class="tablet-metric-overlay">${item.metric}</div>
             </div>
-            <div class="rc-art-frame">
-              <canvas class="rc-art-canvas" width="310" height="124" data-art="${item.artType}"></canvas>
-              <span class="rc-art-badge">${item.metric}</span>
+            <div class="tablet-footer">
+              <h3>${item.title}</h3>
+              <div class="tablet-footer-row">
+                <span class="tablet-cat">${item.cat}</span>
+                <button type="button" class="flip-link" data-flip="1">TURN OVER ↻</button>
+              </div>
             </div>
-            <div class="rc-cat">${item.cat}</div>
-            <h3>${item.title}</h3>
-            <p class="rc-summary">${item.summary}</p>
-            <div class="rc-tags">
-              ${item.tags.map((t) => `<span class="rc-tag">${t}</span>`).join('')}
-            </div>
-            <button type="button" class="flip-btn" data-flip="1">TURN OVER ↻</button>
           </div>
           <div class="ring-face ring-back">
-            <div class="rc-top">
-              <span class="rc-num">${item.num} // DOSSIER</span>
+            <div class="back-top">
+              <span>${item.num} // DOSSIER</span>
               <span>${item.year}</span>
             </div>
             <div class="back-block"><strong>PROBLEM</strong>${item.problem}</div>
             <div class="back-block"><strong>APPROACH</strong>${item.approach}</div>
             <div class="back-block"><strong>RESULT</strong>${item.result}</div>
-            <button type="button" class="flip-btn" data-flip="1" style="margin-top:auto;">BACK TO FRONT ↺</button>
+            <div class="back-tags">
+              ${item.tags.map((t) => `<span class="rc-tag">${t}</span>`).join('')}
+            </div>
+            <button type="button" class="flip-link" data-flip="1" style="text-align:left;">← BACK TO FRONT</button>
           </div>
         </div>
       </div>
@@ -1143,7 +1165,7 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2400);
   }
 
-  document.querySelectorAll('.dc-action[data-copy]').forEach((btn) => {
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = btn.dataset.copy;
       try {

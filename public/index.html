@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chinmay Thanekar. — Data Engineer | 3D Interactive Workshop</title>
+  <title>Chinmay Thanekar. — Data Engineer</title>
   <meta name="description" content="Chinmay Thanekar — Data Engineer (4.4 yrs) architecting AWS Cloud Lakehouses, Databricks &amp; Delta Lake pipelines, 40× JDBC extraction, and GxP-compliant data platforms." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0908' stroke='%23f97316' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f2ed' font-family='monospace' font-size='22' font-weight='700'%3ECT%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23080706' stroke='%23f97316' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f2ed' font-family='monospace' font-size='22' font-weight='700'%3ECT%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
   <script type="importmap">
     {
       "imports": {
@@ -21,27 +21,35 @@
 </head>
 <body>
   <!-- ========================================================================
+       UNIFIED FULL-VIEWPORT FIXED 3D WEBGL WORLD (ZERO BOXED CANVASES)
+       ======================================================================== -->
+  <canvas id="workshopWorldCanvas" class="world-canvas-fixed" aria-hidden="true"></canvas>
+
+  <!-- Subtle localized atmospheric glow -->
+  <div class="workshop-glow glow-main" aria-hidden="true"></div>
+
+  <!-- ========================================================================
        PRESS-AND-HOLD MECHANICAL ROTOR IGNITION GATE
        ======================================================================== -->
   <div class="rotor-overlay" id="rotorOverlay" role="dialog" aria-modal="true" aria-label="Lakehouse Core Ignition">
     <div class="rotor-inner">
-      <p class="rotor-eyebrow">CHINMAY THANEKAR // LAKEHOUSE WORKSHOP v2.0</p>
+      <p class="rotor-eyebrow">CHINMAY THANEKAR // DATA ENGINEER</p>
 
-      <button type="button" class="rotor-machine" id="rotorTrigger" aria-label="Press and hold to ignite Lakehouse Core">
+      <button type="button" class="rotor-machine" id="rotorTrigger" aria-label="Press and hold to ignite">
         <svg class="rotor-svg" viewBox="0 0 260 260" aria-hidden="true">
           <circle class="rotor-track" cx="130" cy="130" r="112" />
           <circle class="rotor-progress" id="rotorProgress" cx="130" cy="130" r="112" />
           <g class="rotor-blades" id="rotorBlades">
-            <circle cx="130" cy="130" r="84" fill="none" stroke="rgba(249,115,22,0.28)" stroke-width="1" stroke-dasharray="6 6" />
-            <line x1="130" y1="30" x2="130" y2="62" stroke="#f97316" stroke-width="2.5" />
-            <line x1="130" y1="198" x2="130" y2="230" stroke="#f97316" stroke-width="2.5" />
-            <line x1="30" y1="130" x2="62" y2="130" stroke="#f97316" stroke-width="2.5" />
-            <line x1="198" y1="130" x2="230" y2="130" stroke="#f97316" stroke-width="2.5" />
-            <line x1="59" y1="59" x2="82" y2="82" stroke="#22d3ee" stroke-width="2" />
-            <line x1="178" y1="178" x2="201" y2="201" stroke="#22d3ee" stroke-width="2" />
-            <line x1="201" y1="59" x2="178" y2="82" stroke="#22d3ee" stroke-width="2" />
-            <line x1="82" y1="178" x2="59" y2="201" stroke="#22d3ee" stroke-width="2" />
-            <polygon points="130,86 168,108 168,152 130,174 92,152 92,108" fill="rgba(249,115,22,0.08)" stroke="#f97316" stroke-width="1.8" />
+            <circle cx="130" cy="130" r="84" fill="none" stroke="rgba(249,115,22,0.28)" stroke-width="1" stroke-dasharray="5 6" />
+            <line x1="130" y1="28" x2="130" y2="60" stroke="#f97316" stroke-width="2.2" />
+            <line x1="130" y1="200" x2="130" y2="232" stroke="#f97316" stroke-width="2.2" />
+            <line x1="28" y1="130" x2="60" y2="130" stroke="#f97316" stroke-width="2.2" />
+            <line x1="200" y1="130" x2="232" y2="130" stroke="#f97316" stroke-width="2.2" />
+            <line x1="59" y1="59" x2="82" y2="82" stroke="#22d3ee" stroke-width="1.6" />
+            <line x1="178" y1="178" x2="201" y2="201" stroke="#22d3ee" stroke-width="1.6" />
+            <line x1="201" y1="59" x2="178" y2="82" stroke="#22d3ee" stroke-width="1.6" />
+            <line x1="82" y1="178" x2="59" y2="201" stroke="#22d3ee" stroke-width="1.6" />
+            <polygon points="130,88 166,109 166,151 130,172 94,151 94,109" fill="rgba(249,115,22,0.06)" stroke="#f97316" stroke-width="1.5" />
           </g>
         </svg>
         <span class="rotor-center-label">
@@ -51,21 +59,16 @@
       </button>
 
       <div class="rotor-telemetry">
-        <span id="rotorRpm">TURBINE: 0 RPM</span>
+        <span id="rotorRpm">0 RPM</span>
         <span>·</span>
-        <span id="rotorVoltage">BUS: 0.0 kV</span>
+        <span id="rotorVoltage">0.0 kV</span>
       </div>
 
-      <button type="button" class="rotor-skip" id="rotorSkip">SKIP IGNITION →</button>
+      <button type="button" class="rotor-skip" id="rotorSkip">ENTER DIRECTLY →</button>
     </div>
   </div>
 
-  <!-- Breaker-Trip Flicker Overlay -->
   <div class="breaker-flash" id="breakerFlash" aria-hidden="true"></div>
-
-  <!-- Ambient Workshop Glows -->
-  <div class="workshop-glow glow-main" aria-hidden="true"></div>
-  <div class="workshop-glow glow-secondary" aria-hidden="true"></div>
 
   <!-- Left-Edge Conductor Cable -->
   <div class="conductor-rail" aria-hidden="true">
@@ -75,63 +78,39 @@
 
   <!-- Right-Edge Section Rail -->
   <nav class="section-rail" id="sectionRail" aria-label="Section navigation">
-    <a href="#start" class="rail-item is-active" data-section="start">
-      <span class="rail-label">00 · START</span>
-      <span class="rail-tick"></span>
-    </a>
-    <a href="#work" class="rail-item" data-section="work">
-      <span class="rail-label">01 · WORK</span>
-      <span class="rail-tick"></span>
-    </a>
-    <a href="#experience" class="rail-item" data-section="experience">
-      <span class="rail-label">02 · EXPERIENCE</span>
-      <span class="rail-tick"></span>
-    </a>
-    <a href="#stack" class="rail-item" data-section="stack">
-      <span class="rail-label">03 · STACK</span>
-      <span class="rail-tick"></span>
-    </a>
-    <a href="#method" class="rail-item" data-section="method">
-      <span class="rail-label">04 · METHOD</span>
-      <span class="rail-tick"></span>
-    </a>
-    <a href="#contact" class="rail-item" data-section="contact">
-      <span class="rail-label">05 · CONTACT</span>
-      <span class="rail-tick"></span>
-    </a>
+    <a href="#start" class="rail-item is-active" data-section="start"><span class="rail-label">00 · START</span><span class="rail-tick"></span></a>
+    <a href="#work" class="rail-item" data-section="work"><span class="rail-label">01 · WORK</span><span class="rail-tick"></span></a>
+    <a href="#experience" class="rail-item" data-section="experience"><span class="rail-label">02 · EXPERIENCE</span><span class="rail-tick"></span></a>
+    <a href="#stack" class="rail-item" data-section="stack"><span class="rail-label">03 · STACK</span><span class="rail-tick"></span></a>
+    <a href="#method" class="rail-item" data-section="method"><span class="rail-label">04 · METHOD</span><span class="rail-tick"></span></a>
+    <a href="#contact" class="rail-item" data-section="contact"><span class="rail-label">05 · CONTACT</span><span class="rail-tick"></span></a>
   </nav>
 
-  <!-- Minimal Fixed Top Header -->
+  <!-- Minimal Fixed Top Chrome -->
   <header class="workshop-header">
     <div class="header-left">
       <a href="#start" class="monogram-circle" aria-label="Chinmay Thanekar Home">C T</a>
-      <a href="#contact" class="availability-tag" data-decode="AVAILABLE — DATA ENGINEER · PUNE, INDIA">
+      <a href="#contact" class="availability-tag" data-decode="AVAILABLE — DATA ENGINEER · PUNE">
         <span class="avail-dot" aria-hidden="true"></span>
-        <span class="decode-target">AVAILABLE — DATA ENGINEER · PUNE, INDIA</span>
+        <span class="decode-target">AVAILABLE — DATA ENGINEER · PUNE</span>
       </a>
     </div>
 
     <div class="header-right">
-      <button type="button" class="header-pdf-pill" id="replayRotorBtn" title="Replay Rotor Ignition">
-        <span>IGNITE</span>
-      </button>
-
-      <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="header-pdf-pill" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf" title="Download Resume PDF">
-        <span>CV · PDF</span>
-      </a>
+      <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="header-link-pill" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf" title="Download Resume PDF">CV · PDF</a>
 
       <button type="button" class="pill-toggle" id="audioToggle" aria-pressed="false" title="Toggle Web Audio Synth">
         <span class="pill-knob">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
         </span>
       </button>
 
-      <button type="button" class="pill-toggle" id="themeToggle" aria-pressed="false" title="Toggle Dark / Light Workshop">
+      <button type="button" class="pill-toggle" id="themeToggle" aria-pressed="false" title="Toggle Dark / Light Mode">
         <span class="pill-knob">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </span>
@@ -139,14 +118,12 @@
     </div>
   </header>
 
-  <main>
+  <main class="workshop-main">
     <!-- ======================================================================
-         00 · START — 35,000-POINT GPU GLSL LAKEHOUSE REACTOR CORE
+         00 · START — MINIMALIST HERO ON PURE NEGATIVE SPACE
          ====================================================================== -->
-    <section class="w-section hero-section" id="start" data-index="00">
-      <canvas id="heroParticleCanvas" class="full-canvas" aria-hidden="true"></canvas>
-
-      <div class="w-container hero-inner">
+    <section class="w-section hero-section" id="start" data-index="0">
+      <div class="w-container hero-stage">
         <div class="section-marker is-ignited" data-marker="start">
           <span class="voltage-arc" aria-hidden="true"></span>
           <span class="marker-box">00</span>
@@ -156,57 +133,28 @@
 
         <p class="hero-eyebrow">DATA ENGINEERING &nbsp;·&nbsp; CLOUD LAKEHOUSE &nbsp;·&nbsp; DATABRICKS &nbsp;·&nbsp; PYSPARK &nbsp;·&nbsp; AWS</p>
 
-        <h1 class="hero-display">Chinmay Thanekar<span class="accent-dot">.</span></h1>
+        <h1 class="hero-display">Chinmay<br />Thanekar<span class="accent-dot">.</span></h1>
 
         <p class="hero-lead">
-          Data Engineer with <strong>4.4 years</strong> building scalable cloud data platforms, Delta Lake lakehouses across <strong>27 enterprise apps</strong>, and regulated GxP pipelines—turning 2-hour Oracle loads into <strong>3-minute pipelines (40×)</strong> and cutting warehouse runtimes by <strong>30–50%</strong>.
+          Four years architecting cloud data platforms, Delta Lake lakehouses across <strong>27 enterprise apps</strong>, and GxP-compliant pipelines—turning 2-hour Oracle extracts into <strong>3-minute runs (40×)</strong> and cutting warehouse latency by <strong>30–50%</strong>.
         </p>
 
-        <div class="hero-actions">
-          <a href="#work" class="btn-workshop btn-amber" data-decode="ENTER WORKSHOP">
-            <span class="decode-target">ENTER WORKSHOP</span>
-            <span class="btn-arrow">↓</span>
+        <div class="hero-minimal-links">
+          <a href="#work" class="minimal-cta" data-decode="EXPLORE THE WORK ↓">
+            <span class="decode-target">EXPLORE THE WORK ↓</span>
           </a>
-          <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-workshop btn-outline" data-decode="VIEW RESUME PDF">
-            <span class="decode-target">VIEW RESUME PDF</span>
+          <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="minimal-link" data-decode="RESUME PDF ↗">
+            <span class="decode-target">RESUME PDF ↗</span>
           </a>
-          <a href="#contact" class="btn-workshop btn-ghost-w" data-decode="DIRECT CHANNELS">
-            <span class="decode-target">DIRECT CHANNELS</span>
-          </a>
+          <button type="button" class="minimal-link" id="replayRotorBtn">REPLAY IGNITION</button>
         </div>
-
-        <div class="hero-telemetry-bar">
-          <div class="ht-item">
-            <span class="ht-val">40×</span>
-            <span class="ht-label">ORACLE JDBC SPEEDUP</span>
-          </div>
-          <div class="ht-item">
-            <span class="ht-val">30–50%</span>
-            <span class="ht-label">SQL RUNTIME CUT</span>
-          </div>
-          <div class="ht-item">
-            <span class="ht-val">27</span>
-            <span class="ht-label">ENTERPRISE APPS</span>
-          </div>
-          <div class="ht-item">
-            <span class="ht-val">60</span>
-            <span class="ht-label">SCHOLAR CITATIONS</span>
-          </div>
-        </div>
-
-        <p class="hero-gesture-hint">
-          <span class="hint-dot"></span>
-          35,000-POINT GPU CURL-NOISE REACTOR &nbsp;·&nbsp; SWEEP CURSOR TO PERTURB FIELD &nbsp;·&nbsp; HOLD ANYWHERE FOR RADIAL MENU
-        </p>
       </div>
     </section>
 
     <!-- ======================================================================
-         01 · WORK — THE 3D MAGNETIC RING WITH LIVE PROCEDURAL CARD ART
+         01 · WORK — VISUAL-FIRST 3D MAGNETIC RING GLASS TABLETS
          ====================================================================== -->
-    <section class="w-section work-section" id="work" data-index="01">
-      <canvas id="magneticFieldCanvas" class="section-bg-canvas" aria-hidden="true"></canvas>
-
+    <section class="w-section work-section" id="work" data-index="1">
       <div class="w-container">
         <div class="section-marker" data-marker="work">
           <span class="voltage-arc" aria-hidden="true"></span>
@@ -215,19 +163,18 @@
           <span class="marker-name">WORK</span>
         </div>
 
-        <h2 class="section-display">Four years engineered.</h2>
-        <p class="section-sub">Seven production case studies &amp; research milestones on one 3D magnetic ring. Spin hard to trigger supply overload, or turn a card over to inspect how it was built.</p>
+        <h2 class="section-display">Four years catalogued.</h2>
+        <p class="section-sub">Seven production systems &amp; research milestones on one 3D magnetic ring. Turn a tablet over to inspect how it was built.</p>
 
         <div class="public-work-row">
           <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="public-work-link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
             <span>PUBLIC WORK</span>
             <strong>github.com/ChinmayThanekar ↗</strong>
           </a>
-          <span class="overload-badge" id="overloadBadge" hidden>⚡ SUPPLY OVERLOAD — ALL CARDS FLIPPED</span>
+          <span class="overload-badge" id="overloadBadge" hidden>⚡ SUPPLY OVERLOAD — ALL TABLETS FLIPPED</span>
         </div>
 
-        <!-- Discipline Filter Bar with Orange Reticle -->
         <div class="discipline-bar">
           <div class="discipline-left" id="disciplineFilters" role="group" aria-label="Filter work by discipline">
             <span class="discipline-prefix">DISCIPLINE</span>
@@ -240,25 +187,22 @@
           <span class="ring-counter" id="ringCounter">1 OF 7</span>
         </div>
 
-        <!-- 3D Magnetic Ring Viewport -->
         <div class="ring-stage" id="ringStage" aria-label="3D Magnetic Project Ring">
-          <div class="ring-carousel" id="ringCarousel">
-            <!-- Populated dynamically by app.js -->
-          </div>
+          <div class="ring-carousel" id="ringCarousel"></div>
         </div>
 
         <div class="ring-controls">
-          <button type="button" class="ring-nav-btn" id="ringPrev" aria-label="Previous card">‹</button>
-          <span class="ring-hint">DRAG OR THROW HARD FOR OVERLOAD · CLICK SIDE CARD TO CENTER · TURN OVER FOR DOSSIER</span>
-          <button type="button" class="ring-nav-btn" id="ringNext" aria-label="Next card">›</button>
+          <button type="button" class="ring-nav-btn" id="ringPrev" aria-label="Previous tablet">‹</button>
+          <span class="ring-hint">DRAG OR THROW RING · CLICK SIDE TABLET · TURN OVER FOR ENGINEERING DOSSIER</span>
+          <button type="button" class="ring-nav-btn" id="ringNext" aria-label="Next tablet">›</button>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         02 · EXPERIENCE — THE WELDED 3D HELIX & INDEXED TIMELINE
+         02 · EXPERIENCE — BORDERLESS SPINE BESIDE FULL-BLEED 3D WELDED HELIX
          ====================================================================== -->
-    <section class="w-section exp-section" id="experience" data-index="02">
+    <section class="w-section exp-section" id="experience" data-index="2">
       <div class="w-container">
         <div class="section-marker" data-marker="experience">
           <span class="voltage-arc" aria-hidden="true"></span>
@@ -268,86 +212,62 @@
         </div>
 
         <h2 class="section-display">Welded in production.</h2>
-        <p class="section-sub">Scroll to drive the 3D dual-stream pipeline helix. Every milestone forged across cloud lakehouses, regulated pipelines, and applied research.</p>
+        <p class="section-sub">Scroll drives the floating 3D double-helix arc beside each milestone.</p>
 
-        <div class="exp-workshop-grid">
-          <div class="timeline-spine" id="timelineSpine">
-            <article class="tl-item">
+        <div class="exp-open-layout">
+          <div class="timeline-spine">
+            <article class="tl-entry">
               <div class="tl-diamond" aria-hidden="true"></div>
-              <div class="tl-meta">
-                <span class="tl-index">01 / 05</span>
-                <span class="tl-date">JUL 2022 – PRESENT · PUNE, INDIA</span>
-              </div>
+              <div class="tl-meta"><span class="tl-index">01 / 05</span><span class="tl-date">JUL 2022 – PRESENT · PUNE</span></div>
               <h3>Cognizant Technology Solutions</h3>
-              <p class="tl-role">Data Engineer, Associate · Enterprise Lakehouse &amp; Databricks Scale</p>
-              <p class="tl-desc">Maintained data consistency across <strong>27 enterprise applications</strong> with Apache Spark on Databricks &amp; Delta Lake. Delivered <strong>10–20 curated analytics-ready datasets</strong> (1–5M rows/batch) to 3–5 downstream consumers on AWS EMR, Glue, S3, Redshift, Informatica, and Python.</p>
+              <p class="tl-role">Data Engineer, Associate · Lakehouse &amp; Databricks Scale</p>
+              <p class="tl-desc">Maintained ACID data consistency across <strong>27 enterprise applications</strong> with Apache Spark on Databricks &amp; Delta Lake. Delivered <strong>10–20 curated datasets</strong> (1–5M rows/batch) on AWS EMR, Glue, S3, Redshift &amp; Informatica.</p>
             </article>
 
-            <article class="tl-item">
+            <article class="tl-entry">
               <div class="tl-diamond" aria-hidden="true"></div>
-              <div class="tl-meta">
-                <span class="tl-index">02 / 05</span>
-                <span class="tl-date">COGNIZANT · PERFORMANCE &amp; FRAMEWORKS</span>
-              </div>
+              <div class="tl-meta"><span class="tl-index">02 / 05</span><span class="tl-date">COGNIZANT · PERFORMANCE</span></div>
               <h3>40× Extraction &amp; Zero-Code Hydration</h3>
-              <p class="tl-role">Distributed JDBC Partitioning &amp; Execution-Plan Tuning</p>
-              <p class="tl-desc">Cut 2M-row Oracle extraction from <strong>2 hours to 3 minutes (40×)</strong> via configurable JDBC partitioning. Reduced Redshift, Oracle, MySQL &amp; SQL Server query runtimes by <strong>30–50%</strong>. Built a reusable zero-code JDBC ingestion framework onboarding multiple clients into AWS S3.</p>
+              <p class="tl-role">Parallel JDBC Partitioning &amp; Execution-Plan Tuning</p>
+              <p class="tl-desc">Cut a 2M-row Oracle load from <strong>2 hours to 3 minutes (40×)</strong>. Tuned Redshift, Oracle, MySQL &amp; SQL Server queries by <strong>30–50%</strong>. Built a reusable config-driven JDBC framework onboarding relational sources to S3 with zero code changes.</p>
             </article>
 
-            <article class="tl-item">
+            <article class="tl-entry">
               <div class="tl-diamond" aria-hidden="true"></div>
-              <div class="tl-meta">
-                <span class="tl-index">03 / 05</span>
-                <span class="tl-date">COGNIZANT · GOVERNANCE, OPS &amp; IAC</span>
-              </div>
+              <div class="tl-meta"><span class="tl-index">03 / 05</span><span class="tl-date">COGNIZANT · GOVERNANCE &amp; IAC</span></div>
               <h3>GxP Compliance, Serverless &amp; CI/CD</h3>
               <p class="tl-role">Airflow · Lambda · Step Functions · CloudFormation</p>
-              <p class="tl-desc">Met GxP, legal-hold, and retention controls across <strong>10–20 regulated pipelines</strong> with least-privilege IAM &amp; automated DQ. Saved <strong>10–15 hrs/wk</strong> via serverless AWS automation, cut manual ops by <strong>20%</strong> in Airflow, cut diagnosis <strong>60–90m → 20–30m</strong>, and cut releases <strong>90m → 30m</strong> via CloudFormation CI/CD.</p>
+              <p class="tl-desc">Enforced GxP, legal-hold &amp; retention across <strong>10–20 regulated pipelines</strong> with least-privilege IAM &amp; automated DQ. Saved <strong>10–15 hrs/wk</strong> via serverless automation, cut manual ops <strong>20%</strong> in Airflow, diagnosis <strong>60–90m → 20–30m</strong>, and releases <strong>90m → 30m</strong>.</p>
             </article>
 
-            <article class="tl-item">
+            <article class="tl-entry">
               <div class="tl-diamond" aria-hidden="true"></div>
-              <div class="tl-meta">
-                <span class="tl-index">04 / 05</span>
-                <span class="tl-date">CERTIFICATION · AMAZON WEB SERVICES</span>
-              </div>
+              <div class="tl-meta"><span class="tl-index">04 / 05</span><span class="tl-date">CERTIFICATION · AWS</span></div>
               <h3>AWS Certified Cloud Practitioner</h3>
-              <p class="tl-role">Cloud Architecture, Security &amp; Serverless Foundations</p>
-              <p class="tl-desc">Verified proficiency across AWS cloud data architecture, least-privilege IAM security, CloudWatch observability, and infrastructure automation.</p>
+              <p class="tl-role">Amazon Web Services</p>
+              <p class="tl-desc">Validated cloud architecture, IAM least-privilege security, observability, and serverless data engineering mastery.</p>
             </article>
 
-            <article class="tl-item">
+            <article class="tl-entry">
               <div class="tl-diamond" aria-hidden="true"></div>
-              <div class="tl-meta">
-                <span class="tl-index">05 / 05</span>
-                <span class="tl-date">2018 – 2022 · PUBLISHED APRIL 2023</span>
-              </div>
-              <h3>B.E. Electronics &amp; Telecommunication + Research</h3>
+              <div class="tl-meta"><span class="tl-index">05 / 05</span><span class="tl-date">2018 – 2022 · PUBLISHED APR 2023</span></div>
+              <h3>B.E. Electronics &amp; Telecom · 60 Citations</h3>
               <p class="tl-role">Yeshwantrao Chavan College of Engineering, Nagpur</p>
-              <p class="tl-desc">Published <strong>"Face Recognition-Based Attendance System"</strong> (April 2023) — recognized and <strong>cited 60 times on Google Scholar</strong>.</p>
+              <p class="tl-desc">Published <strong>"Face Recognition-Based Attendance System"</strong> (April 2023) — <strong>cited 60 times on Google Scholar</strong>.</p>
             </article>
           </div>
-
-          <div class="helix-sticky-wrap">
-            <div class="helix-frame">
-              <canvas id="helixCanvas3D" class="helix-canvas" aria-label="3D Welded Pipeline Double Helix"></canvas>
-              <div class="helix-hud-top">
-                <span>WELDED HELIX // LIVE SCROLL TORCH</span>
-                <span class="helix-rpm" id="helixSpeedTag">ARC: STANDBY</span>
-              </div>
-              <div class="helix-hud-bottom">
-                <span>4.4 YEARS · 27 APPS · 10–20 GXP PIPELINES</span>
-              </div>
-            </div>
+          <!-- Right column stays open negative space for the full-bleed 3D Welded Helix -->
+          <div class="exp-helix-spacer" aria-hidden="true">
+            <span class="floating-telemetry-tag" id="helixSpeedTag">ARC: STANDBY</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         03 · STACK — TRUE RADIAL INTERLOCKING HONEYCOMB SKILL TREE
+         03 · STACK — BORDERLESS RADIAL HONEYCOMB SKILL TREE
          ====================================================================== -->
-    <section class="w-section stack-section" id="stack" data-index="03">
+    <section class="w-section stack-section" id="stack" data-index="3">
       <div class="w-container">
         <div class="section-marker" data-marker="stack">
           <span class="voltage-arc" aria-hidden="true"></span>
@@ -358,45 +278,31 @@
 
         <div class="stack-header-row">
           <div>
-            <h2 class="section-display">Honeycomb skill tree.</h2>
-            <p class="section-sub">Click the central <strong>LOAD SKILLS</strong> hexagon to cascade power along the radial conduits into all 6 sectors. Left-click any hex to allocate; right-click to refund.</p>
+            <h2 class="section-display">Skill matrix online.</h2>
+            <p class="section-sub">Click <strong>LOAD SKILLS</strong> to cascade power outward across 6 sectors. Left-click to allocate; right-click to refund.</p>
           </div>
 
           <div class="stack-controls">
-            <div class="skill-pool-badge">
-              <span class="pool-label">SKILL POINTS</span>
-              <strong id="skillPointsVal">150</strong>
-            </div>
-            <button type="button" class="btn-workshop btn-outline btn-xs" id="hexReplayBtn">REPLAY</button>
-            <button type="button" class="btn-workshop btn-ghost-w btn-xs" id="hexClearBtn">CLEAR</button>
+            <span class="pool-readout">POOL <strong id="skillPointsVal">175</strong></span>
+            <button type="button" class="minimal-link" id="hexReplayBtn">REPLAY</button>
+            <button type="button" class="minimal-link" id="hexClearBtn">CLEAR</button>
           </div>
         </div>
 
-        <div class="hex-legend">
-          <span><i class="leg-dot leg-amber"></i> Mastered Production (5/5 ★)</span>
-          <span><i class="leg-dot leg-cyan"></i> Lakehouse / Cloud Spec</span>
-          <span><i class="leg-dot leg-dim"></i> Left-Click Allocate · Right-Click Refund</span>
-        </div>
-
-        <div class="honeycomb-viewport">
+        <div class="honeycomb-open-wrap">
           <div class="honeycomb-stage" id="honeycombStage" role="region" aria-label="Radial Interlocking Hexagonal Skill Tree">
             <svg class="honeycomb-traces" id="honeycombTraces" viewBox="0 0 960 740" aria-hidden="true"></svg>
-            <div class="honeycomb-nodes" id="honeycombNodes">
-              <!-- Positioned via true axial hex math in app.js -->
-            </div>
+            <div class="honeycomb-nodes" id="honeycombNodes"></div>
           </div>
-          <div class="hex-inspector-bar" id="hexInspectorBar">
-            <span class="hi-dot" aria-hidden="true"></span>
-            <span id="hexInspectorText">HOVER OR CLICK ANY HEX NODE TO INSPECT PRODUCTION USAGE · RIGHT-CLICK TO REFUND</span>
-          </div>
+          <div class="hex-inspector-line" id="hexInspectorText">HOVER OR CLICK ANY HEX NODE TO INSPECT PRODUCTION USAGE</div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         04 · METHOD — THE 3D WIRED LATTICE & SCRAMBLE NARRATIVE
+         04 · METHOD — BORDERLESS 3-ACT NARRATIVE + FULL-BLEED 3D LATTICE
          ====================================================================== -->
-    <section class="w-section method-section" id="method" data-index="04">
+    <section class="w-section method-section" id="method" data-index="4">
       <div class="w-container">
         <div class="section-marker" data-marker="method">
           <span class="voltage-arc" aria-hidden="true"></span>
@@ -406,34 +312,33 @@
         </div>
 
         <h2 class="section-display scramble-heading" data-text="From raw noise to equilibrium.">From raw noise to equilibrium.</h2>
-        <p class="section-sub">Hover the 3D wired lattice to lift cells, click to lock nodes—lock 8 nodes to trigger a full telemetry shatter pulse.</p>
+        <p class="section-sub">Hover the floating 3D lattice on the right to lift cells, click to lock 8 nodes for a shatter wave.</p>
 
-        <div class="method-grid">
+        <div class="method-open-layout">
           <div class="method-acts">
-            <article class="act-card is-active" data-act="0">
+            <article class="act-entry">
               <span class="act-tag">ACT I · VELOCITY</span>
               <h3 class="scramble-sub" data-text="Eliminate serial bottlenecks.">Eliminate serial bottlenecks.</h3>
-              <p>Single-threaded loads and bespoke scripts fail at scale. I design configurable, parallel JDBC partitioning and zero-code hydration frameworks that turn 2-hour extracts into 3-minute runs.</p>
+              <p>Configurable parallel JDBC partitioning and zero-code hydration frameworks turn 2-hour extractions into 3-minute runs.</p>
             </article>
 
-            <article class="act-card" data-act="1">
+            <article class="act-entry">
               <span class="act-tag">ACT II · INTEGRITY</span>
               <h3 class="scramble-sub" data-text="Governance as architecture.">Governance as architecture.</h3>
-              <p>Speed without trust is noise. Every lakehouse pipeline ships with automated data quality rules, GxP &amp; legal-hold compliance, metadata lineage, and least-privilege AWS IAM built in from day one.</p>
+              <p>Automated DQ rules, GxP &amp; legal-hold compliance, lineage tracking, and least-privilege AWS IAM built in from day one.</p>
             </article>
 
-            <article class="act-card" data-act="2">
+            <article class="act-entry">
               <span class="act-tag">ACT III · EQUILIBRIUM</span>
               <h3 class="scramble-sub" data-text="Observable, repeatable delivery.">Observable, repeatable delivery.</h3>
-              <p>Infrastructure as Code with CloudFormation, resilient Airflow DAGs, serverless Step Functions, and CloudWatch telemetry keep 27 enterprise apps humming with 3× faster deployments and rapid triage.</p>
+              <p>CloudFormation IaC, resilient Airflow DAGs, serverless Step Functions, and CloudWatch keep 27 enterprise apps humming at 3× deployment velocity.</p>
             </article>
           </div>
 
-          <div class="lattice-frame">
-            <canvas id="latticeCanvas3D" class="lattice-canvas" aria-label="Interactive 3D Wired Lattice"></canvas>
-            <div class="lattice-hud">
+          <div class="lattice-open-spacer">
+            <div class="lattice-hud-float">
               <span id="latticeCounter">LOCKED NODES: 0 / 8</span>
-              <button type="button" class="hud-mini-btn" id="latticeResetBtn">RESET LATTICE</button>
+              <button type="button" class="minimal-link" id="latticeResetBtn">RESET</button>
             </div>
           </div>
         </div>
@@ -441,11 +346,9 @@
     </section>
 
     <!-- ======================================================================
-         05 · CONTACT — GLSL GRAVITATIONAL LENS & TILE VORTEX DISPATCH
+         05 · CONTACT — BORDERLESS CHANNELS & GRAVITATIONAL LENS DISPATCH
          ====================================================================== -->
-    <section class="w-section contact-section" id="contact" data-index="05">
-      <canvas id="vortexCanvas3D" class="section-bg-canvas" aria-hidden="true"></canvas>
-
+    <section class="w-section contact-section" id="contact" data-index="5">
       <div class="w-container">
         <div class="section-marker" data-marker="contact">
           <span class="voltage-arc" aria-hidden="true"></span>
@@ -454,50 +357,31 @@
           <span class="marker-name">CONTACT</span>
         </div>
 
-        <div class="contact-workshop-grid">
+        <div class="contact-open-grid">
           <div class="contact-left">
             <h2 class="section-display">Let's talk<span class="accent-dot">.</span></h2>
-            <p class="section-sub">Open to high-impact Data Engineering roles, cloud lakehouse architecture, and performance optimization challenges.</p>
+            <p class="section-sub">Open to high-impact Data Engineering roles, cloud lakehouse architecture, and performance optimization.</p>
 
-            <div class="direct-channel-list">
-              <div class="dc-row">
-                <div>
-                  <span class="dc-key">EMAIL</span>
-                  <a href="mailto:chinmaythanekar.work@gmail.com" class="dc-val">chinmaythanekar.work@gmail.com</a>
-                </div>
-                <button type="button" class="dc-action" data-copy="chinmaythanekar.work@gmail.com">COPY</button>
+            <div class="direct-list">
+              <div class="dl-row">
+                <div><span class="dl-key">EMAIL</span><a href="mailto:chinmaythanekar.work@gmail.com" class="dl-val">chinmaythanekar.work@gmail.com</a></div>
+                <button type="button" class="minimal-link" data-copy="chinmaythanekar.work@gmail.com">COPY</button>
               </div>
-
-              <div class="dc-row">
-                <div>
-                  <span class="dc-key">PHONE</span>
-                  <a href="tel:+919850778933" class="dc-val">+91-9850778933</a>
-                </div>
-                <button type="button" class="dc-action" data-copy="+91-9850778933">COPY</button>
+              <div class="dl-row">
+                <div><span class="dl-key">PHONE</span><a href="tel:+919850778933" class="dl-val">+91-9850778933</a></div>
+                <button type="button" class="minimal-link" data-copy="+91-9850778933">COPY</button>
               </div>
-
-              <div class="dc-row">
-                <div>
-                  <span class="dc-key">LINKEDIN</span>
-                  <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-val">linkedin.com/in/ChinmayThanekar</a>
-                </div>
-                <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-action">OPEN ↗</a>
+              <div class="dl-row">
+                <div><span class="dl-key">LINKEDIN</span><a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dl-val">linkedin.com/in/ChinmayThanekar</a></div>
+                <a href="https://www.linkedin.com/in/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="minimal-link">OPEN ↗</a>
               </div>
-
-              <div class="dc-row">
-                <div>
-                  <span class="dc-key">GITHUB</span>
-                  <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-val">github.com/ChinmayThanekar</a>
-                </div>
-                <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dc-action">OPEN ↗</a>
+              <div class="dl-row">
+                <div><span class="dl-key">GITHUB</span><a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="dl-val">github.com/ChinmayThanekar</a></div>
+                <a href="https://github.com/ChinmayThanekar" target="_blank" rel="noopener noreferrer" class="minimal-link">OPEN ↗</a>
               </div>
-
-              <div class="dc-row">
-                <div>
-                  <span class="dc-key">RESUME</span>
-                  <span class="dc-val">Chinmay_Thanekar_Data_Engineer_Resume.pdf</span>
-                </div>
-                <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="dc-action dc-action-amber" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf">PDF ↓</a>
+              <div class="dl-row">
+                <div><span class="dl-key">RESUME</span><span class="dl-val">Chinmay_Thanekar_Data_Engineer_Resume.pdf</span></div>
+                <a href="/Chinmay_Thanekar_Data_Engineer_Resume.pdf?download=1" class="minimal-link accent-link" download="Chinmay_Thanekar_Data_Engineer_Resume.pdf">PDF ↓</a>
               </div>
             </div>
           </div>
@@ -505,17 +389,15 @@
           <div class="contact-right">
             <div class="form-vortex-wrap">
               <canvas id="formTileCanvas" class="form-tile-canvas" aria-hidden="true"></canvas>
-              <form class="workshop-form" id="contactForm">
+              <form class="open-form" id="contactForm">
                 <div class="form-field">
                   <label for="cName">NAME <span class="req">*</span></label>
                   <input id="cName" name="name" type="text" required placeholder="Your name or organization" />
                 </div>
-
                 <div class="form-field">
                   <label for="cEmail">EMAIL <span class="req">*</span></label>
                   <input id="cEmail" name="email" type="email" required placeholder="you@company.com" />
                 </div>
-
                 <div class="form-field">
                   <label>WHAT YOU NEED</label>
                   <div class="chip-group" id="needChips">
@@ -525,17 +407,13 @@
                     <button type="button" class="chip-opt" data-val="Collaboration">Collaboration</button>
                   </div>
                 </div>
-
                 <div class="form-field">
                   <label for="cMessage">BRIEF</label>
                   <textarea id="cMessage" name="message" rows="3" placeholder="Tell me about the team, role, or data challenge..."></textarea>
                 </div>
-
-                <button type="submit" class="btn-workshop btn-amber form-submit-btn" id="formSubmitBtn" data-decode="SEND IT THROUGH THE LENS">
-                  <span class="decode-target">SEND IT THROUGH THE LENS</span>
-                  <span>→</span>
+                <button type="submit" class="minimal-cta submit-cta" id="formSubmitBtn" data-decode="SEND IT →">
+                  <span class="decode-target">SEND IT →</span>
                 </button>
-                <p class="form-note">Slices this form into glowing tiles, spirals them into the GLSL black hole, &amp; opens your email client pre-addressed to Chinmay.</p>
               </form>
             </div>
           </div>
@@ -548,7 +426,7 @@
     <div class="w-container footer-row">
       <span>© <span id="year"></span> CHINMAY THANEKAR · PUNE, INDIA</span>
       <span class="footer-hint">HOLD ANYWHERE FOR RADIAL MENU</span>
-      <a href="#start" class="footer-top">00 · RETURN TO TOP ↑</a>
+      <a href="#start" class="footer-top">00 · TOP ↑</a>
     </div>
   </footer>
 
@@ -563,12 +441,10 @@
     <a href="#contact" class="radial-item" style="--angle: 210deg">05 · CONTACT</a>
   </div>
 
-  <!-- Mobile Radial Trigger -->
   <button type="button" class="mobile-radial-fab" id="mobileRadialBtn" aria-label="Open radial navigation">◎</button>
-
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/app.js?v=8"></script>
-  <script type="module" src="/scene3d.js?v=7"></script>
+  <script src="/app.js?v=9"></script>
+  <script type="module" src="/scene3d.js?v=9"></script>
 </body>
 </html>
