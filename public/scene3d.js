@@ -1,7 +1,4 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 function initUnifiedWorkshopWorld() {
   const canvas = document.getElementById('workshopWorldCanvas');
@@ -15,11 +12,12 @@ function initUnifiedWorkshopWorld() {
   }
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x080706, 0.022);
+  scene.fog = new THREE.FogExp2(0x080706, 0.011);
 
   const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
   camera.position.set(0, 0, 11.2);
@@ -204,7 +202,7 @@ function initUnifiedWorkshopWorld() {
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float g = exp(-d * d * 16.0);
+          float g = exp(-d * d * 28.0);
           gl_FragColor = vec4(vColor, g * vAlpha);
         }
       `,
@@ -448,19 +446,8 @@ function initUnifiedWorkshopWorld() {
   blackHoleGroup.add(diskMesh);
 
   /* --------------------------------------------------------------------------
-     POST-PROCESSING BLOOM + UNIFIED SCROLL CAMERA + RAYCASTING
+     UNIFIED SCROLL CAMERA + RAYCASTING (NATIVE HIDPI MSAA RENDERING)
      -------------------------------------------------------------------------- */
-  let composer = null;
-  let bloomPass = null;
-  try {
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.36, 0.48, 0.32);
-    composer.addPass(bloomPass);
-  } catch {
-    composer = null;
-  }
-
   let ringSpinBoost = 0;
   let overloadFlash = 0;
   let vortexWarp = 1;
@@ -506,7 +493,6 @@ function initUnifiedWorkshopWorld() {
 
   window.addEventListener('workshop:igniteBurst', () => {
     heroUniforms.uBurst.value = 1.65;
-    if (bloomPass) bloomPass.strength = 1.0;
   });
   window.addEventListener('workshop:ringVelocity', (e) => {
     ringSpinBoost = Math.min(3.5, Math.abs(e.detail?.velocity || 0) * 0.09);
@@ -517,16 +503,15 @@ function initUnifiedWorkshopWorld() {
   });
   window.addEventListener('workshop:vortexWarp', () => {
     vortexWarp = 9.5;
-    if (bloomPass) bloomPass.strength = 0.9;
   });
 
   function resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (composer) composer.setSize(w, h);
     const mobile = w < 900;
     heroGroup.position.x = mobile ? 0.2 : 3.35;
     helixGroup.position.x = mobile ? 0.2 : 3.25;
@@ -656,12 +641,7 @@ function initUnifiedWorkshopWorld() {
     }
     dGeo.attributes.position.needsUpdate = true;
 
-    if (composer && bloomPass) {
-      bloomPass.strength += (0.36 - bloomPass.strength) * 0.05;
-      composer.render();
-    } else {
-      renderer.render(scene, camera);
-    }
+    renderer.render(scene, camera);
   }
   animate();
 }

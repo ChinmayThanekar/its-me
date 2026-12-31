@@ -414,8 +414,9 @@
 
   function drawCardArt(t) {
     cardArtCanvases.forEach(({ canvas, ctx, type }) => {
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = 336;
+      const h = 310;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
       const cx = w * 0.5;
@@ -598,7 +599,7 @@
         <div class="ring-card-inner">
           <div class="ring-face ring-front">
             <div class="tablet-art-wrap">
-              <canvas class="rc-art-canvas" width="336" height="310" data-art="${item.artType}"></canvas>
+              <canvas class="rc-art-canvas" width="672" height="620" data-art="${item.artType}"></canvas>
               <div class="tablet-top-overlay">
                 <span class="rc-num">${item.num}</span>
                 <span>${item.year}</span>
