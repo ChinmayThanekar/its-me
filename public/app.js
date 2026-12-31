@@ -29,56 +29,26 @@
   );
 
   /* ==========================================================================
-     0B. PRECISION WORKSHOP RETICLE POINTER (DESKTOP FINE-POINTER ONLY)
+     0B. MINIMAL WORKSHOP POINTER DOT (DESKTOP FINE-POINTER ONLY)
      ========================================================================== */
   const wsDot = document.getElementById('wsCursorDot');
-  const wsRing = document.getElementById('wsCursorRing');
-  if (wsDot && wsRing && window.matchMedia('(pointer: fine)').matches) {
+  if (wsDot && window.matchMedia('(pointer: fine)').matches) {
     document.documentElement.classList.add('has-custom-cursor');
-    let mx = -100;
-    let my = -100;
-    let rx = -100;
-    let ry = -100;
-    let cursorVisible = false;
-
     const INTERACTIVE_SEL = 'a, button, input, textarea, [role="tab"], .ring-stage, .h-hex, .jarvis-orb';
 
     window.addEventListener(
       'pointermove',
       (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        wsDot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-        if (!cursorVisible) {
-          rx = mx;
-          ry = my;
-          cursorVisible = true;
-          wsDot.classList.add('is-visible');
-          wsRing.classList.add('is-visible');
-        }
-        const overInteractive = Boolean(e.target?.closest?.(INTERACTIVE_SEL));
-        wsDot.classList.toggle('is-hover', overInteractive);
-        wsRing.classList.toggle('is-hover', overInteractive);
+        wsDot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        wsDot.classList.add('is-visible');
+        wsDot.classList.toggle('is-hover', Boolean(e.target?.closest?.(INTERACTIVE_SEL)));
       },
       { passive: true }
     );
 
-    window.addEventListener('pointerdown', () => wsRing.classList.add('is-down'), { passive: true });
-    window.addEventListener('pointerup', () => wsRing.classList.remove('is-down'), { passive: true });
-    document.addEventListener('mouseleave', () => {
-      cursorVisible = false;
-      wsDot.classList.remove('is-visible');
-      wsRing.classList.remove('is-visible');
-    });
-
-    function tickCursor() {
-      requestAnimationFrame(tickCursor);
-      if (!cursorVisible) return;
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      wsRing.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
-    }
-    tickCursor();
+    window.addEventListener('pointerdown', () => wsDot.classList.add('is-down'), { passive: true });
+    window.addEventListener('pointerup', () => wsDot.classList.remove('is-down'), { passive: true });
+    document.addEventListener('mouseleave', () => wsDot.classList.remove('is-visible'));
   }
 
   /* ==========================================================================
