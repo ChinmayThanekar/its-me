@@ -764,6 +764,26 @@
 
   renderRingCards();
 
+  window.addEventListener('workshop:focusWorkNum', (e) => {
+    const num = e.detail?.num;
+    if (!num) return;
+    discButtons.forEach((b) => b.classList.toggle('is-active', b.dataset.disc === 'all'));
+    activeItems = [...WORK_ITEMS];
+    renderRingCards();
+    const idx = activeItems.findIndex((item) => item.num === num);
+    if (idx >= 0) {
+      targetAngle = idx;
+      playSfx('tick');
+      setTimeout(() => {
+        const card = ringCarousel?.querySelector(`.ring-card-wrap[data-idx="${idx}"]`);
+        if (card) {
+          card.classList.add('is-flipped');
+          playSfx('flip');
+        }
+      }, 620);
+    }
+  });
+
   /* ==========================================================================
      6. MACHINE 03: TRUE RADIAL INTERLOCKING HONEYCOMB SKILL TREE
      ========================================================================== */
@@ -972,6 +992,7 @@
 
   if (hexReplayBtn) hexReplayBtn.addEventListener('click', runHexCascade);
   if (hexClearBtn) hexClearBtn.addEventListener('click', clearHoneycomb);
+  window.addEventListener('workshop:cascadeSkills', runHexCascade);
   renderHoneycomb();
 
   const stackSec = document.getElementById('stack');
