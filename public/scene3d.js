@@ -39,10 +39,11 @@ function initUnifiedWorkshopWorld() {
   /* --------------------------------------------------------------------------
      AMBIENT CONTINUOUS STARFIELD / DUST COLUMN (CONNECTS ALL 6 CHAPTERS)
      -------------------------------------------------------------------------- */
-  const DUST = isMobile ? 700 : 1600;
+  const DUST = isMobile ? 1200 : 2800;
   const dustPos = new Float32Array(DUST * 3);
   const dustCol = new Float32Array(DUST * 3);
   const cAmber = new THREE.Color(0xf97316);
+  const cHot = new THREE.Color(0xfde68a);
   const cCyan = new THREE.Color(0x22d3ee);
   const cWarm = new THREE.Color(0xd6d0c4);
 
@@ -50,7 +51,7 @@ function initUnifiedWorkshopWorld() {
     dustPos[i * 3] = (Math.random() - 0.5) * 26;
     dustPos[i * 3 + 1] = 10 - Math.random() * 136;
     dustPos[i * 3 + 2] = (Math.random() - 0.5) * 16 - 3;
-    const c = Math.random() < 0.55 ? cWarm : Math.random() < 0.65 ? cAmber : cCyan;
+    const c = Math.random() < 0.52 ? cWarm : Math.random() < 0.65 ? cAmber : cCyan;
     dustCol[i * 3] = c.r;
     dustCol[i * 3 + 1] = c.g;
     dustCol[i * 3 + 2] = c.b;
@@ -60,12 +61,12 @@ function initUnifiedWorkshopWorld() {
   dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
   const dustField = new THREE.Points(
     dustGeo,
-    new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.42 })
+    new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.52 })
   );
   scene.add(dustField);
 
   /* --------------------------------------------------------------------------
-     STATION 00 (y = 0): SCULPTURAL MINIMALIST 3D DATA MONOLITH & GPU AURA
+     STATION 00 (y = 0): SCULPTURAL 3D DATA MONOLITH & 55,000-POINT GPU CLOUD
      -------------------------------------------------------------------------- */
   const heroGroup = new THREE.Group();
   heroGroup.position.set(isMobile ? 0.2 : 3.35, 0, -0.4);
@@ -77,7 +78,7 @@ function initUnifiedWorkshopWorld() {
     new THREE.MeshStandardMaterial({
       color: 0x171412,
       emissive: 0x431407,
-      emissiveIntensity: 0.45,
+      emissiveIntensity: 0.5,
       metalness: 0.88,
       roughness: 0.16,
       flatShading: true,
@@ -89,51 +90,94 @@ function initUnifiedWorkshopWorld() {
   // Precision amber wireframe edge cage
   const monolithEdges = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.62, 0)),
-    new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.68 })
+    new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.78 })
   );
   monolithEdges.scale.set(0.85, 1.35, 0.85);
   heroGroup.add(monolithEdges);
 
   // Counter-rotating machined gyro rings
   const gyroA = new THREE.Mesh(
-    new THREE.TorusGeometry(2.45, 0.016, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.65 })
+    new THREE.TorusGeometry(2.45, 0.018, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.72 })
   );
   gyroA.rotation.x = Math.PI * 0.36;
   const gyroB = new THREE.Mesh(
-    new THREE.TorusGeometry(3.05, 0.012, 12, 96),
-    new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.42 })
+    new THREE.TorusGeometry(3.05, 0.014, 12, 96),
+    new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.52 })
   );
   gyroB.rotation.x = -Math.PI * 0.28;
   gyroB.rotation.y = Math.PI * 0.25;
   heroGroup.add(gyroA, gyroB);
 
-  // 22,000-point GPU GLSL Particle Aura around Monolith
-  const PCOUNT = isMobile ? 9000 : 22000;
+  // 55,000-point High-Density GPU GLSL Particle Field
+  const PCOUNT = isMobile ? 22000 : 55000;
   const pPos = new Float32Array(PCOUNT * 3);
   const pSeed = new Float32Array(PCOUNT * 3);
   const pCol = new Float32Array(PCOUNT * 3);
   const pSize = new Float32Array(PCOUNT);
 
+  const tiltA = new THREE.Euler(Math.PI * 0.36, 0, 0);
+  const tiltB = new THREE.Euler(-Math.PI * 0.28, Math.PI * 0.25, 0);
+  const tmpV = new THREE.Vector3();
+
   for (let i = 0; i < PCOUNT; i++) {
-    const u = Math.random();
-    const v = Math.random();
-    const theta = u * Math.PI * 2;
-    const phi = Math.acos(2 * v - 1);
-    const rad = i < PCOUNT * 0.6 ? 2.1 + Math.random() * 1.45 : 3.2 + Math.random() * 1.9;
-    pPos[i * 3] = rad * Math.sin(phi) * Math.cos(theta);
-    pPos[i * 3 + 1] = rad * Math.sin(phi) * Math.sin(theta) * (i < PCOUNT * 0.6 ? 1.15 : 0.42);
-    pPos[i * 3 + 2] = rad * Math.cos(phi);
+    const frac = i / PCOUNT;
+    let col;
+    let sz;
+
+    if (frac < 0.38) {
+      // Dense inner aura tightly hugging the obsidian Monolith
+      const u = Math.random();
+      const v = Math.random();
+      const theta = u * Math.PI * 2;
+      const phi = Math.acos(2 * v - 1);
+      const rad = 1.65 + Math.pow(Math.random(), 1.4) * 1.15;
+      tmpV.set(
+        rad * Math.sin(phi) * Math.cos(theta) * 0.92,
+        rad * Math.sin(phi) * Math.sin(theta) * 1.32,
+        rad * Math.cos(phi) * 0.92
+      );
+      col = Math.random() < 0.68 ? cAmber : Math.random() < 0.65 ? cHot : cCyan;
+      sz = 1.0 + Math.random() * 1.45;
+    } else if (frac < 0.74) {
+      // Dense orbital streams tracing both gyro rings
+      const onRingA = frac < 0.57;
+      const angle = Math.random() * Math.PI * 2;
+      const baseR = onRingA ? 2.45 : 3.05;
+      const bandR = baseR + (Math.random() - 0.5) * 0.78;
+      const thickness = (Math.random() - 0.5) * 0.34;
+      tmpV.set(Math.cos(angle) * bandR, Math.sin(angle) * bandR, thickness);
+      tmpV.applyEuler(onRingA ? tiltA : tiltB);
+      col = onRingA ? (Math.random() < 0.78 ? cAmber : cHot) : (Math.random() < 0.72 ? cCyan : cHot);
+      sz = 0.95 + Math.random() * 1.5;
+    } else {
+      // Outer high-density telemetry sphere
+      const u = Math.random();
+      const v = Math.random();
+      const theta = u * Math.PI * 2;
+      const phi = Math.acos(2 * v - 1);
+      const rad = 2.6 + Math.random() * 1.95;
+      tmpV.set(
+        rad * Math.sin(phi) * Math.cos(theta),
+        rad * Math.sin(phi) * Math.sin(theta),
+        rad * Math.cos(phi)
+      );
+      col = Math.random() < 0.62 ? cAmber : cCyan;
+      sz = 0.75 + Math.random() * 1.2;
+    }
+
+    pPos[i * 3] = tmpV.x;
+    pPos[i * 3 + 1] = tmpV.y;
+    pPos[i * 3 + 2] = tmpV.z;
 
     pSeed[i * 3] = Math.random() * 6.283;
     pSeed[i * 3 + 1] = Math.random() * 6.283;
-    pSeed[i * 3 + 2] = 0.5 + Math.random() * 1.3;
+    pSeed[i * 3 + 2] = 0.45 + Math.random() * 1.25;
 
-    const col = Math.random() < 0.72 ? cAmber : cCyan;
     pCol[i * 3] = col.r;
     pCol[i * 3 + 1] = col.g;
     pCol[i * 3 + 2] = col.b;
-    pSize[i] = 0.8 + Math.random() * 1.35;
+    pSize[i] = sz;
   }
 
   const pGeo = new THREE.BufferGeometry();
@@ -170,12 +214,12 @@ function initUnifiedWorkshopWorld() {
         varying float vAlpha;
         void main() {
           vec3 pos = position;
-          float t = uTime * 0.45;
+          float t = uTime * 0.48;
           pos += vec3(
-            sin(pos.y * 1.2 + t + aSeed.x),
-            cos(pos.x * 1.2 - t + aSeed.y),
-            sin(pos.z * 1.1 + t)
-          ) * 0.12 * aSeed.z;
+            sin(pos.y * 1.25 + t + aSeed.x),
+            cos(pos.x * 1.25 - t + aSeed.y),
+            sin(pos.z * 1.15 + t)
+          ) * 0.10 * aSeed.z;
 
           if (uBurst > 0.001) {
             pos += normalize(pos + vec3(0.001)) * uBurst * (1.2 + aSeed.z * 1.5);
@@ -183,17 +227,17 @@ function initUnifiedWorkshopWorld() {
 
           vec3 diff = pos - uMouse;
           float dist = length(diff);
-          float wake = smoothstep(2.5, 0.0, dist) * uMouseActive;
+          float wake = smoothstep(2.6, 0.0, dist) * uMouseActive;
           if (wake > 0.001) {
             vec3 n = diff / max(dist, 0.001);
-            pos += (n * 1.25 + vec3(-n.y, n.x, 0.0) * 0.7) * wake;
+            pos += (n * 1.3 + vec3(-n.y, n.x, 0.0) * 0.75) * wake;
           }
 
           vec4 mv = modelViewMatrix * vec4(pos, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = clamp(aSize * uPixelRatio * (22.0 / max(-mv.z, 1.0)) * (1.0 + wake * 0.7), 1.4, 18.0);
-          vColor = mix(aColor, vec3(1.0, 0.93, 0.75), clamp(wake * 0.6 + uBurst * 0.4, 0.0, 1.0));
-          vAlpha = clamp(0.28 + wake * 0.45 + uBurst * 0.3, 0.22, 0.78);
+          gl_PointSize = clamp(aSize * uPixelRatio * (26.0 / max(-mv.z, 1.0)) * (1.0 + wake * 0.75), 1.8, 18.0);
+          vColor = mix(aColor, vec3(1.0, 0.95, 0.78), clamp(wake * 0.65 + uBurst * 0.45, 0.0, 1.0));
+          vAlpha = clamp(0.52 + wake * 0.45 + uBurst * 0.3, 0.44, 0.96);
         }
       `,
       fragmentShader: `
@@ -202,8 +246,9 @@ function initUnifiedWorkshopWorld() {
         void main() {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
-          float g = exp(-d * d * 28.0);
-          gl_FragColor = vec4(vColor, g * vAlpha);
+          float g = exp(-d * d * 20.0);
+          float core = smoothstep(0.22, 0.0, d) * 0.55;
+          gl_FragColor = vec4(vColor + core * 0.4, (g + core) * vAlpha);
         }
       `,
     })
@@ -414,8 +459,8 @@ function initUnifiedWorkshopWorld() {
   );
   blackHoleGroup.add(photonRing);
 
-  // Swirling 3D Accretion Disk (2,600 particles)
-  const DISK_N = isMobile ? 1200 : 2600;
+  // Swirling 3D Accretion Disk (5,500 particles)
+  const DISK_N = isMobile ? 2400 : 5500;
   const dPos = new Float32Array(DISK_N * 3);
   const dCol = new Float32Array(DISK_N * 3);
   const dRad = new Float32Array(DISK_N);
