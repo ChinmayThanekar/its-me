@@ -1184,10 +1184,15 @@ a.dl-val:hover { color: var(--amber-bright); }
 
 .jp-quick-row {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.4rem;
   overflow-x: auto;
-  padding: 0.45rem 0.85rem;
+  padding: 0.55rem 0.85rem;
   border-top: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.jp-quick-row::-webkit-scrollbar {
+  display: none;
 }
 
 .jp-chip {
